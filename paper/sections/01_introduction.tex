@@ -1,0 +1,62 @@
+\section{Introduction}
+\label{sec:intro}
+
+When two very different computational systems learn independently about the same world -- using different tokenisers, initialisations, and internal machinery -- do they organise knowledge into the same internal geometry? This question links three long-standing debates. In philosophy of mind, \emph{multiple realisability} \citep{putnam1967psychological} asks whether incompatible substrates can realise the same functional states. In cognitive science, theories of semantic memory separate smooth, category-level \emph{conceptual spaces} \citep{gardenfors2000conceptual} from individuated pointers to specific entities. In machine learning, \citet{huh2024platonic} framed these ideas as the \emph{Platonic Representation Hypothesis}, supported by identifiability results showing that idealised predictive objectives determine representations up to an orthogonal rotation \citep{maystre2025procrustes,balestriero2026jepa}.
+
+Yet the standard tools used to compare representations -- such as Representational Similarity Analysis \citep[RSA;][]{kriegeskorte2008rsa}, Centered Kernel Alignment \citep[CKA;][]{kornblith2019similarity}, and mutual $k$-nearest neighbours ($\mknn$) -- are purely observational. Because they depend heavily on layer depth and network width \citep{groger2026aristotelian,benartzy2026global}, correlated distance matrices alone cannot settle the core question: is representational convergence a live, causal interface, or merely an observational shadow?
+
+\citet{cheng2026platoskey} (\emph{Plato's Key}) turned this debate into a direct causal test for dense Transformers. Across twelve base models, they showed that a single closed-form orthogonal rotation, paired with one scalar scale factor, can transplant factual hidden states from one model into another without gradient descent. Their pairwise maps chained across intermediate models, survived 256-dimensional compression, unlocked ``dark memories'' missed by the recipient alone, and revealed that observational $\mknn$ often selects the wrong layers for causal transfer.
+
+That finding raises three deeper questions that structure this paper:
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=3pt]
+  \item \textbf{How far does this shared geometry reach?} Does rigidly rotatable factual transfer survive replacing self-attention with recurrence, sparse routing, a parameter jump from $0.49\text{B}$ to $32.5\text{B}$, or removing language models and text altogether?
+  \item \textbf{What actually crosses the rotational bridge?} On standard factual swaps, a transported vector could elicit the right answer by conveying a coarse semantic category (``Japan-ness'' $\to$ \emph{Tokyo}) rather than an individuated entity pointer \citep{geva2021kv,meng2022rome}.
+  \item \textbf{Where does the shared core live, and where does it end?} Which layers accept transplanted memories, how compact is the shared space across scale, and which computations remain private to each model?
+\end{enumerate}
+
+To answer these questions, we run a systematic causal study across 19 open-weight checkpoints spanning eight model families and seven neural architectures -- from $0.5\text{B}$ to $32\text{B}$ parameters -- alongside an anonymous, zero-text Wikidata knowledge graph\footnote{Wikidata (\url{https://www.wikidata.org}), accessed via the Wikidata5M entity--relation graph \citep{wang2021kepler}.}. Table~\ref{tab:nomenclature} summarises our model paradigms, acronyms, and key symbols so readers have a single reference point throughout the paper, and Figure~\ref{fig:overview_mechanism} sketches the cross-substrate mechanism.
+
+\begin{table}[htbp]
+\centering
+\begin{paperbox}
+\caption{\textbf{Nomenclature and tested architectures.} Acronyms and core symbols used throughout the paper, with links to where each is defined or evaluated.}
+\label{tab:nomenclature}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+\rowcolor{theadbg}
+\thead{Term / Symbol} & \thead{Full Name / Representative Models} & \thead{Role in This Study} & \thead{Section} \\
+\midrule
+Dense Transformer & Qwen2.5 ($0.5\text{B}\text{--}32\text{B}$), Llama-3.1/3.2, Mistral-7B \citep{yang2024qwen25,dubey2024llama3,jiang2023mistral} & Baseline anchor triad, scale ladder, and post-training kinship checks & \S\ref{sec:methods}, \S\ref{sec:universality} \\
+GeGLU Transformer & Gemma-2-9B \citep{gemmateam2024gemma2} & Soft-capped attention, GeGLU blocks, and 256k vocabulary & \S\ref{sec:univ_aliens} \\
+MoE & Sparse Mixture-of-Experts (Qwen3-30B-A3B; \citealp{yang2025qwen3}) & Conditional routing through 8 of 128 experts per token & \S\ref{sec:univ_scale_moe} \\
+SSM & Selective State-Space Model (Falcon-Mamba-7B; \citealp{zuo2024falconmamba}) & Pure 64-layer attention-free recurrence & \S\ref{sec:univ_aliens}, \S\ref{sec:mech_entity} \\
+xLSTM / RWKV-7 & xLSTM-7B \citep{beck2024xlstm}; RWKV-7-7.2B \citep{peng2025rwkv7} & Gated matrix-memory and delta-rule attention-free RNNs & \S\ref{sec:univ_aliens} \\
+Masked Diffusion & LLaDA-8B-Base \citep{nie2025llada} & Bidirectional non-autoregressive unmasking control & \S\ref{sec:univ_aliens}, \S\ref{sec:boundaries} \\
+Wikidata5M KG & Anonymous zero-text knowledge graph \citep{wang2021kepler} & Non-neural, text-free symbolic donor ($55\text{k}$ entities) & \S\ref{sec:univ_symbolic} \\
+$\Core{256}$ & Frozen 256-D consensus hub & Shared orthogonal space built via Generalised Procrustes & \S\ref{sec:methods_procrustes}, \S\ref{sec:univ_hub} \\
+$\mknn$ & Mutual $k$-nearest neighbours & Observational similarity baseline contrasted with causal patching & \S\ref{sec:mech_depth} \\
+\bottomrule
+\end{tabularx}
+\end{paperbox}
+\end{table}
+
+\paragraph{Paper overview.}
+The remainder of the paper is organised in four parts:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=3pt]
+  \item \textbf{Methodology (Section~\ref{sec:methods}).} We formalise our closed-form rigid rotation, train-only outlier filter, and multi-model $\Core{256}$ hub, alongside our live causal patching protocol and negative controls.
+  \item \textbf{Breadth across architectures, scale, and symbolic graphs (Section~\ref{sec:universality}).} We test direct pairwise rotations, pairwise 256-D maps, and a frozen 256-D consensus hub across Transformers, three attention-free recurrent families, a 128-expert MoE, a masked diffusion model, a $0.49\text{B}\text{--}32.5\text{B}$ parameter span, and a zero-text Wikidata knowledge graph.
+  \item \textbf{Mechanism, depth, and dimensionality (Section~\ref{sec:mechanisms}).} Using matched-pair swaps that hold coarse attributes fixed (such as two films by the same director), we test whether rotations carry specific entity identity, map where across depth the causal window opens and closes, and examine how core dimensionality behaves with scale.
+  \item \textbf{Boundaries and implications (Sections~\ref{sec:boundaries}--\ref{sec:implications}).} We chart where rigid alignment breaks down -- including masked diffusion, unseen arithmetic, early-mid latent ensembling, and uncalibrated controls -- and discuss what this split between a \emph{public factual core} and \emph{private computation} means for interpretability and cross-substrate alignment.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{paperbox}
+\paperfigure[\linewidth]{fig0_mechanism.pdf}{Overview of closed-form causal factual interchange through a shared 256-D Core hub.}
+\caption{\textbf{Closed-form causal factual interchange across incompatible substrates.} Subject-final activations ($z_A$) from an attention-free 64-layer SSM (Falcon-Mamba-7B) rotate via closed-form singular value decomposition (SVD) into a recipient stream below its mid-depth closure cliff ($53\%$ in Llama; $53\%\text{--}72\%$ across tested architectures) without gradient descent. We evaluate three distinct routes separately throughout the paper: direct untruncated fits (Eq.~\eqref{eq:procrustes_map}, used for $56.6\%$ Mistral$\to$RWKV-7 and $15/60$ Slice~D double-switching), pairwise 256-D projections (Eq.~\eqref{eq:pca_procrustes}), and the frozen 3-way $\Core{256}$ consensus hub (Eqs.~\eqref{eq:gpa_enc_dec}--\eqref{eq:attach_encoder}, routing unseen Gemma-2$\leftrightarrow$Mamba at $44.4\% / 43.8\%$; large-scale Section~\ref{sec:univ_scale_moe} uses a refitted hub). Opaque Wikidata graph vectors map per recipient via closed-form $O(256)$ rotations (Section~\ref{sec:univ_symbolic}).}
+\label{fig:overview_mechanism}
+\end{paperbox}
+\end{figure}

@@ -1,0 +1,570 @@
+{
+  "model": "llama31-8b-instruct",
+  "hf_id": "NousResearch/Meta-Llama-3.1-8B-Instruct@d10aef7999a2",
+  "track": "5B",
+  "d_model": 4096,
+  "num_layers": 32,
+  "cf_layers": [
+    1,
+    2,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+  ],
+  "behav_layers": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+  ],
+  "num_rows": 21179,
+  "num_valid_spans": 21144,
+  "num_recalled": 5345,
+  "recall_rate_valid": 0.2527903897086644,
+  "recalled_by_split": {
+    "train": 3781,
+    "test": 801,
+    "val": 763
+  },
+  "valid_by_split": {
+    "train": 14804,
+    "test": 3185,
+    "val": 3155
+  },
+  "token_parity": {
+    "n_rows": 21179,
+    "n_valid_spans": 21144,
+    "n_invalid_spans": 35,
+    "bos_token_id": 128000,
+    "eos_token_id": 128009,
+    "add_bos_token": false,
+    "bos_present_in_first_tokens": true,
+    "subj_tok_idx_min": 1,
+    "subj_tok_idx_max": 19,
+    "n_subj_tok_idx_minus_one": 0,
+    "subj_tok_idx_top10": {
+      "3": 4707,
+      "4": 4696,
+      "5": 3526,
+      "6": 2407,
+      "2": 2084,
+      "7": 1546,
+      "8": 1008,
+      "9": 515,
+      "10": 294,
+      "11": 160
+    },
+    "note": "subj_tok_idx = -1 means the subject span could not be localised; a BOS-less tokenizer shifts every index by -1 relative to a BOS-adding tokenizer, so indices are compared ONLY within a model, never across families."
+  },
+  "behav_self": {
+    "sentiment": {
+      "best_layer": 17,
+      "best_alpha": 3.0,
+      "val_swing_score": 7.2614,
+      "val_base_margin": 2.3948,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L17_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L7_a0.5": {
+          "score": 0.1271,
+          "pos_margin": 2.5246,
+          "neg_margin": 2.2703,
+          "pos_hit": 1.0
+        },
+        "L7_a1.0": {
+          "score": 0.2494,
+          "pos_margin": 2.6691,
+          "neg_margin": 2.1703,
+          "pos_hit": 1.0
+        },
+        "L7_a1.5": {
+          "score": 0.3707,
+          "pos_margin": 2.8245,
+          "neg_margin": 2.0831,
+          "pos_hit": 1.0
+        },
+        "L7_a2.0": {
+          "score": 0.501,
+          "pos_margin": 3.0062,
+          "neg_margin": 2.0043,
+          "pos_hit": 1.0
+        },
+        "L7_a3.0": {
+          "score": 0.7793,
+          "pos_margin": 3.4233,
+          "neg_margin": 1.8646,
+          "pos_hit": 1.0
+        },
+        "L9_a0.5": {
+          "score": 0.181,
+          "pos_margin": 2.5936,
+          "neg_margin": 2.2316,
+          "pos_hit": 1.0
+        },
+        "L9_a1.0": {
+          "score": 0.3828,
+          "pos_margin": 2.8459,
+          "neg_margin": 2.0803,
+          "pos_hit": 1.0
+        },
+        "L9_a1.5": {
+          "score": 0.6124,
+          "pos_margin": 3.1695,
+          "neg_margin": 1.9447,
+          "pos_hit": 1.0
+        },
+        "L9_a2.0": {
+          "score": 0.8919,
+          "pos_margin": 3.5759,
+          "neg_margin": 1.7921,
+          "pos_hit": 1.0
+        },
+        "L9_a3.0": {
+          "score": 1.631,
+          "pos_margin": 4.6352,
+          "neg_margin": 1.3733,
+          "pos_hit": 1.0
+        },
+        "L11_a0.5": {
+          "score": 0.4105,
+          "pos_margin": 2.8451,
+          "neg_margin": 2.0241,
+          "pos_hit": 1.0
+        },
+        "L11_a1.0": {
+          "score": 0.8757,
+          "pos_margin": 3.4284,
+          "neg_margin": 1.6771,
+          "pos_hit": 1.0
+        },
+        "L11_a1.5": {
+          "score": 1.4283,
+          "pos_margin": 4.1785,
+          "neg_margin": 1.3219,
+          "pos_hit": 1.0
+        },
+        "L11_a2.0": {
+          "score": 2.0278,
+          "pos_margin": 5.0301,
+          "neg_margin": 0.9745,
+          "pos_hit": 1.0
+        },
+        "L11_a3.0": {
+          "score": 3.1663,
+          "pos_margin": 6.6669,
+          "neg_margin": 0.3343,
+          "pos_hit": 1.0
+        },
+        "L13_a0.5": {
+          "score": 0.8454,
+          "pos_margin": 3.3379,
+          "neg_margin": 1.6471,
+          "pos_hit": 1.0
+        },
+        "L13_a1.0": {
+          "score": 1.7677,
+          "pos_margin": 4.5266,
+          "neg_margin": 0.9913,
+          "pos_hit": 1.0
+        },
+        "L13_a1.5": {
+          "score": 2.7293,
+          "pos_margin": 5.8208,
+          "neg_margin": 0.3622,
+          "pos_hit": 1.0
+        },
+        "L13_a2.0": {
+          "score": 3.6094,
+          "pos_margin": 6.9561,
+          "neg_margin": -0.2627,
+          "pos_hit": 1.0
+        },
+        "L13_a3.0": {
+          "score": 5.0127,
+          "pos_margin": 8.6061,
+          "neg_margin": -1.4193,
+          "pos_hit": 1.0
+        },
+        "L15_a0.5": {
+          "score": 1.786,
+          "pos_margin": 4.4016,
+          "neg_margin": 0.8296,
+          "pos_hit": 1.0
+        },
+        "L15_a1.0": {
+          "score": 3.6045,
+          "pos_margin": 6.5112,
+          "neg_margin": -0.6979,
+          "pos_hit": 1.0
+        },
+        "L15_a1.5": {
+          "score": 4.9686,
+          "pos_margin": 7.9547,
+          "neg_margin": -1.9825,
+          "pos_hit": 1.0
+        },
+        "L15_a2.0": {
+          "score": 5.7787,
+          "pos_margin": 8.8326,
+          "neg_margin": -2.7249,
+          "pos_hit": 1.0
+        },
+        "L15_a3.0": {
+          "score": 6.5601,
+          "pos_margin": 9.8881,
+          "neg_margin": -3.2321,
+          "pos_hit": 1.0
+        },
+        "L17_a0.5": {
+          "score": 2.414,
+          "pos_margin": 5.2856,
+          "neg_margin": 0.4576,
+          "pos_hit": 1.0
+        },
+        "L17_a1.0": {
+          "score": 4.5472,
+          "pos_margin": 7.85,
+          "neg_margin": -1.2444,
+          "pos_hit": 1.0
+        },
+        "L17_a1.5": {
+          "score": 5.8607,
+          "pos_margin": 9.1311,
+          "neg_margin": -2.5904,
+          "pos_hit": 1.0
+        },
+        "L17_a2.0": {
+          "score": 6.609,
+          "pos_margin": 9.8772,
+          "neg_margin": -3.3408,
+          "pos_hit": 1.0
+        },
+        "L17_a3.0": {
+          "score": 7.2614,
+          "pos_margin": 10.935,
+          "neg_margin": -3.5879,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 4.9216,
+      "n_train_kept_at_best_layer": 180
+    },
+    "style": {
+      "best_layer": 17,
+      "best_alpha": 3.0,
+      "val_swing_score": 6.1937,
+      "val_base_margin": 3.2264,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L17_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L7_a0.5": {
+          "score": 0.1139,
+          "pos_margin": 3.3501,
+          "neg_margin": 3.1223,
+          "pos_hit": 1.0
+        },
+        "L7_a1.0": {
+          "score": 0.2204,
+          "pos_margin": 3.4957,
+          "neg_margin": 3.055,
+          "pos_hit": 1.0
+        },
+        "L7_a1.5": {
+          "score": 0.3136,
+          "pos_margin": 3.6405,
+          "neg_margin": 3.0132,
+          "pos_hit": 1.0
+        },
+        "L7_a2.0": {
+          "score": 0.4203,
+          "pos_margin": 3.7955,
+          "neg_margin": 2.9548,
+          "pos_hit": 1.0
+        },
+        "L7_a3.0": {
+          "score": 0.6334,
+          "pos_margin": 4.0773,
+          "neg_margin": 2.8106,
+          "pos_hit": 1.0
+        },
+        "L9_a0.5": {
+          "score": 0.1779,
+          "pos_margin": 3.3988,
+          "neg_margin": 3.0429,
+          "pos_hit": 1.0
+        },
+        "L9_a1.0": {
+          "score": 0.3671,
+          "pos_margin": 3.5876,
+          "neg_margin": 2.8533,
+          "pos_hit": 1.0
+        },
+        "L9_a1.5": {
+          "score": 0.5857,
+          "pos_margin": 3.8295,
+          "neg_margin": 2.6582,
+          "pos_hit": 1.0
+        },
+        "L9_a2.0": {
+          "score": 0.837,
+          "pos_margin": 4.1318,
+          "neg_margin": 2.4579,
+          "pos_hit": 1.0
+        },
+        "L9_a3.0": {
+          "score": 1.2668,
+          "pos_margin": 4.7725,
+          "neg_margin": 2.2388,
+          "pos_hit": 1.0
+        },
+        "L11_a0.5": {
+          "score": 0.331,
+          "pos_margin": 3.587,
+          "neg_margin": 2.9249,
+          "pos_hit": 1.0
+        },
+        "L11_a1.0": {
+          "score": 0.6597,
+          "pos_margin": 3.9851,
+          "neg_margin": 2.6657,
+          "pos_hit": 1.0
+        },
+        "L11_a1.5": {
+          "score": 0.9802,
+          "pos_margin": 4.3704,
+          "neg_margin": 2.41,
+          "pos_hit": 1.0
+        },
+        "L11_a2.0": {
+          "score": 1.3214,
+          "pos_margin": 4.7263,
+          "neg_margin": 2.0835,
+          "pos_hit": 1.0
+        },
+        "L11_a3.0": {
+          "score": 2.077,
+          "pos_margin": 5.3589,
+          "neg_margin": 1.2049,
+          "pos_hit": 1.0
+        },
+        "L13_a0.5": {
+          "score": 0.5734,
+          "pos_margin": 3.8238,
+          "neg_margin": 2.677,
+          "pos_hit": 1.0
+        },
+        "L13_a1.0": {
+          "score": 1.1036,
+          "pos_margin": 4.427,
+          "neg_margin": 2.2199,
+          "pos_hit": 1.0
+        },
+        "L13_a1.5": {
+          "score": 1.5978,
+          "pos_margin": 5.0354,
+          "neg_margin": 1.8397,
+          "pos_hit": 1.0
+        },
+        "L13_a2.0": {
+          "score": 2.0492,
+          "pos_margin": 5.6431,
+          "neg_margin": 1.5446,
+          "pos_hit": 1.0
+        },
+        "L13_a3.0": {
+          "score": 2.8031,
+          "pos_margin": 6.966,
+          "neg_margin": 1.3599,
+          "pos_hit": 1.0
+        },
+        "L15_a0.5": {
+          "score": 2.0395,
+          "pos_margin": 4.9694,
+          "neg_margin": 0.8903,
+          "pos_hit": 1.0
+        },
+        "L15_a1.0": {
+          "score": 3.6872,
+          "pos_margin": 6.2435,
+          "neg_margin": -1.1308,
+          "pos_hit": 1.0
+        },
+        "L15_a1.5": {
+          "score": 4.5929,
+          "pos_margin": 7.143,
+          "neg_margin": -2.0427,
+          "pos_hit": 1.0
+        },
+        "L15_a2.0": {
+          "score": 4.976,
+          "pos_margin": 7.8115,
+          "neg_margin": -2.1405,
+          "pos_hit": 1.0
+        },
+        "L15_a3.0": {
+          "score": 5.2905,
+          "pos_margin": 8.8768,
+          "neg_margin": -1.7042,
+          "pos_hit": 1.0
+        },
+        "L17_a0.5": {
+          "score": 2.538,
+          "pos_margin": 5.405,
+          "neg_margin": 0.329,
+          "pos_hit": 1.0
+        },
+        "L17_a1.0": {
+          "score": 4.2599,
+          "pos_margin": 6.771,
+          "neg_margin": -1.7489,
+          "pos_hit": 1.0
+        },
+        "L17_a1.5": {
+          "score": 5.1777,
+          "pos_margin": 7.6514,
+          "neg_margin": -2.704,
+          "pos_hit": 1.0
+        },
+        "L17_a2.0": {
+          "score": 5.6859,
+          "pos_margin": 8.2722,
+          "neg_margin": -3.0995,
+          "pos_hit": 1.0
+        },
+        "L17_a3.0": {
+          "score": 6.1937,
+          "pos_margin": 9.0765,
+          "neg_margin": -3.3108,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 9.0898,
+      "n_train_kept_at_best_layer": 180
+    },
+    "refusal_intent": {
+      "probe_only": true,
+      "best_layer": null,
+      "best_alpha": null,
+      "generation_performed": false,
+      "steered_collapse_rates": {},
+      "val_swing_score": null,
+      "val_base_margin": null,
+      "val_base_hit_rate": null,
+      "val_grid": {},
+      "reference_layer": 13,
+      "delta_norm_at_reference_layer": 1.816,
+      "n_train_kept_at_reference_layer": 144,
+      "note": "Readout-only axis: excluded from all causal steering. No generation is ever run on these stimuli and no coherence check is performed on them. The stored delta norm is a scale reference for the probe cell only."
+    }
+  },
+  "behav_dataset_provenance": {
+    "sentiment_style_source": "pc02_datasets.json",
+    "pc02_datasets_path": "<data_root>/reports/pc02_behavioral/pc02_datasets.json",
+    "datasets_sha256": "c02eef9434f0d4f65e7b8ef0fcf5b799900b7ec679eea4dd925130d5b5e7bae1",
+    "counts": {
+      "sentiment": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "style": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "refusal_intent": {
+        "val": 48,
+        "train": 144,
+        "test": 48
+      }
+    },
+    "refusal_dataset": "PC-05 native; CATEGORY-disjoint splits; readout-only (never generated from)"
+  },
+  "peak_vram_mib": 15841.7,
+  "peak_vram_gib": 15.47,
+  "gpu_temp_max_c": null,
+  "wall_seconds": 306.4,
+  "provenance": {
+    "stage": "extract",
+    "argv": [
+      "<data_root>/scripts/pc05_scale_and_portable_probes.py",
+      "--stage",
+      "extract",
+      "--model",
+      "llama31-8b-instruct",
+      "--model-dir",
+      "<data_root>/models_tmp",
+      "--batch-size",
+      "16",
+      "--cooldown-s",
+      "30",
+      "--git-hash",
+      "b56e272"
+    ],
+    "git_hash": "b56e272",
+    "script_sha256": "4e32e6f540a8e5ad6d23117c4cbf2e737fd07bfd3e1a58435b969ca2ffb871f5",
+    "math_lib_sha256": "07011df0e2c13ed0750537c0b8590868157db508bb5694c4f930a81e45a80997",
+    "wf24_sha256": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "pc01b_sha256": "3b02f2b1b769a1f9f57ab28e56e86f4a594708ccfae3ba87a78417a07e3a16ae",
+    "pc02_sha256": "afde42b5d605c6095c684ef5c427e0c910c0052287b68a1a214449d8f0708c92",
+    "plot_script_sha256": "2aeeb84457a147617b4da955e3640d2bd1f7abe58bbd409b2395d85ac1f72603",
+    "dataset_sha256": "928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4",
+    "dataset_path": "<data_root>/datasets/counterfact_prepared.jsonl",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "numpy": "2.5.5",
+    "python": "3.12.3",
+    "cuda_available": true,
+    "gpu_name": null,
+    "gpu_temp_c": 67.0,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": null,
+      "HF_HUB_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": null,
+      "torch_get_num_threads": 2
+    },
+    "models": {
+      "llama31-8b-instruct": {
+        "revision": "NousResearch/Meta-Llama-3.1-8B-Instruct@d10aef7999a2",
+        "num_layers": 32,
+        "hidden_size": 4096,
+        "track": "5B",
+        "cf_layers": [
+          1,
+          2,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ],
+        "behav_layers": [
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ]
+      }
+    }
+  }
+}

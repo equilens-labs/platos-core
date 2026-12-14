@@ -1,0 +1,63 @@
+platos-core
+Copyright (c) 2026 Jordi Arranz-Garcia (Equilens Research)
+Author: Jordi Arranz-Garcia <jo@equilens.io> (ORCID: 0009-0000-6772-1046)
+Repository: https://github.com/equilens-labs/platos-core
+SPDX-License-Identifier: MIT (code) and CC-BY-4.0 (paper, figures, documentation)
+
+------------------------------------------------------------------------------
+Redistribution stance
+------------------------------------------------------------------------------
+This repository ships research code, mathematical primitives, split manifests,
+raw numerical evaluation summaries, and paper source only. It redistributes
+ZERO upstream model weights and ZERO third-party dataset text. Any released
+numerical artifacts (canonical hub rotations, PCA bases, split indices,
+evaluation summary JSONs) are low-dimensional derived statistics or row
+indices — never model weights and never verbatim benchmark text.
+
+------------------------------------------------------------------------------
+All 19 pinned upstream models evaluated in the flagship paper
+(8 families, 7 architectures, 0.49B–32.5B [~66x span]; fetched by users from
+upstream Hugging Face hubs at exact pinned revisions; never hosted here)
+------------------------------------------------------------------------------
+| Model                        | Architecture                       | Pinned HF repo@commit                                         | Upstream License                                    |
+|------------------------------|------------------------------------|---------------------------------------------------------------|-----------------------------------------------------|
+| Qwen2.5-0.5B                 | Dense Transformer (24L, d=896)     | Qwen/Qwen2.5-0.5B@060db6499f32                                | Apache-2.0                                          |
+| Qwen2.5-1.5B                 | Dense Transformer (28L, d=1536)    | Qwen/Qwen2.5-1.5B@8faed761d45a                                | Apache-2.0                                          |
+| Qwen2.5-3B                   | Dense Transformer (36L, d=2048)    | Qwen/Qwen2.5-3B@3aab1f1954e9                                  | Apache-2.0                                          |
+| Qwen2.5-7B                   | Dense Transformer (28L, d=3584)    | Qwen/Qwen2.5-7B@d14972939875                                  | Apache-2.0                                          |
+| Qwen2.5-7B-Instruct          | Dense Transformer (Instruct)       | Qwen/Qwen2.5-7B-Instruct@a09a35458c70                         | Apache-2.0                                          |
+| Qwen2.5-14B                  | Dense Transformer (48L, d=5120)    | Qwen/Qwen2.5-14B@97e1e76335b7                                 | Apache-2.0                                          |
+| Qwen2.5-32B                  | Dense Transformer (64L, d=5120)    | Qwen/Qwen2.5-32B@1818d35814b8                                 | Apache-2.0                                          |
+| Qwen3-30B-A3B-Base           | 128-Exp. Sparse MoE (48L, d=2048)  | Qwen/Qwen3-30B-A3B-Base@1b75feb79f60                          | Apache-2.0                                          |
+| Llama-3.2-3B                 | Pruned/Distilled Transformer       | unsloth/Llama-3.2-3B@d4446454d87d                             | Meta Llama 3.2 Community License                    |
+| Llama-3.1-8B                 | Dense Transformer (32L, d=4096)    | NousResearch/Meta-Llama-3.1-8B@1f47e50cdbe8                   | Meta Llama 3.1 Community License                    |
+| Llama-3.1-8B-Instruct        | Dense Transformer (Instruct)       | NousResearch/Meta-Llama-3.1-8B-Instruct@d10aef7999a2          | Meta Llama 3.1 Community License                    |
+| DeepSeek-R1-Distill-Llama-8B | CoT-SFT Distilled Llama Variant    | deepseek-ai/DeepSeek-R1-Distill-Llama-8B@6a6f4aa41979         | MIT                                                 |
+| Mistral-7B-v0.3              | Dense Transformer (32L, d=4096)    | mistralai/Mistral-7B-v0.3@caa1feb0e54d                        | Apache-2.0                                          |
+| Mistral-7B-Instruct-v0.3     | Dense Transformer (Instruct)       | mistralai/Mistral-7B-Instruct-v0.3@c170c708c41d               | Apache-2.0                                          |
+| Gemma-2-9B                   | GeGLU, Soft-Cap (42L, d=3584)      | unsloth/gemma-2-9b@9145841c83ad                               | Gemma Terms of Use                                  |
+| Falcon-Mamba-7B              | Pure 64L SSM (0% attention)        | tiiuae/falcon-mamba-7b@080ad94b3619                           | TII Falcon-Mamba License 2.0 (Apache-2.0 with AUP)  |
+| xLSTM-7B                     | Gated Matrix-Memory RNN (0% attn)  | NX-AI/xLSTM-7b@9dc507bd0939                                   | NXAI Community License                              |
+| RWKV7-G1j-7.2B               | Delta-Rule RNN (0% attention)      | fla-hub/RWKV7-G1j-7.2B-20260831@018fa2a2434f                  | Apache-2.0                                          |
+| LLaDA-8B-Base                | Bidirectional Masked Diffusion     | GSAI-ML/LLaDA-8B-Base@0f2787f2d87e                            | MIT                                                 |
+
+------------------------------------------------------------------------------
+Upstream datasets (referenced via pinned commits & split hashes; not hosted)
+------------------------------------------------------------------------------
+| Dataset     | Pinned HF repo@commit                                                  | Upstream License                                           |
+|-------------|------------------------------------------------------------------------|------------------------------------------------------------|
+| CounterFact | NeelNanda/counterfact-tracing@c945b082ca08d0a8f3ba227fb78404a09614c36e | MIT                                                        |
+| Wikidata5M  | intfloat/wikidata5m@6b2b09672129e280c0c9da97ab58154e9d535e6b           | CC-BY-4.0 (Wikidata CC0 / Wikipedia CC-BY-SA-4.0 upstream) |
+
+Prepared CounterFact split SHA-256:
+  928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4
+  (21,179 rows across 33 relations; 20,342 unique subjects split strictly
+   subject-disjoint with seed=20261202: 14,239 train / 3,051 val / 3,052 test)
+
+------------------------------------------------------------------------------
+Safety and read-only scope
+------------------------------------------------------------------------------
+The harmful-topic probe suite uses an abstract analytical taxonomy with zero
+actionable harmful instructions and is strictly read-only (hard-excluded from
+all steering and generation paths). Published steering axes cover benign
+Sentiment and Writing Style only.

@@ -1,0 +1,67 @@
+"""platos_core — Closed-form rigid Procrustes alignment and canonical Core_256 primitives."""
+from __future__ import annotations
+
+from .platos_key_math import (
+    AffineMap,
+    CanonicalCore,
+    CanonicalNode,
+    PCATruncatedMap,
+    ProcrustesMap,
+    cluster_bootstrap_diff,
+    compose_procrustes,
+    compute_mknn,
+    filter_norm_outliers,
+    filter_norm_outliers_multi,
+    fit_generalized_procrustes,
+    fit_pca_procrustes,
+    fit_procrustes,
+    fit_ridge_affine_sweep,
+    holm_bonferroni,
+    mcnemar_and_bootstrap,
+    paired_margin_stats,
+    random_orthogonal_map,
+    random_pca_span_map,
+    random_span_preserving_map,
+    recenter_pca_procrustes_map,
+    recenter_procrustes_map,
+    two_way_cluster_bootstrap_diff,
+)
+from .artifacts import (
+    ArtifactManifestError,
+    load_core_hub_npz,
+    sha256_file,
+    verify_manifest,
+)
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "__version__",
+    "AffineMap",
+    "ArtifactManifestError",
+    "CanonicalCore",
+    "CanonicalNode",
+    "PCATruncatedMap",
+    "ProcrustesMap",
+    "cluster_bootstrap_diff",
+    "compose_procrustes",
+    "compute_mknn",
+    "filter_norm_outliers",
+    "filter_norm_outliers_multi",
+    "fit_generalized_procrustes",
+    "fit_pca_procrustes",
+    "fit_procrustes",
+    "fit_ridge_affine_sweep",
+    "holm_bonferroni",
+    "load_core_hub_npz",
+    "mcnemar_and_bootstrap",
+    "paired_margin_stats",
+    "random_orthogonal_map",
+    "random_pca_span_map",
+    "random_span_preserving_map",
+    "recenter_pca_procrustes_map",
+    "recenter_procrustes_map",
+    "sha256_file",
+    "two_way_cluster_bootstrap_diff",
+    "verify_manifest",
+]

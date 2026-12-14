@@ -1,0 +1,23 @@
+{
+  "source_parquet": "<data_root>/datasets/counterfact-tracing.parquet",
+  "source_sha256": "e271168e2173195b0c6a5d7cd4083f1c6e2ee1432b57e62e54073cbe823dc64b",
+  "seed": 20261202,
+  "min_rel_count": 100,
+  "raw_rows": 21919,
+  "skipped_span": 1,
+  "retained_rows": 21179,
+  "retained_relations": 33,
+  "unique_subjects": 20342,
+  "subject_split_counts": {
+    "train": 14239,
+    "val": 3051,
+    "test": 3052
+  },
+  "row_split_counts": {
+    "train": 14827,
+    "test": 3191,
+    "val": 3161
+  },
+  "output_jsonl": "<data_root>/datasets/counterfact_prepared.jsonl",
+  "output_sha256": "928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4"
+}

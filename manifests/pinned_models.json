@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Complete catalogue of all 19 pinned Hugging Face open-weight checkpoints (8 families, 7 architectures, 0.49B--32.5B) and 2 upstream benchmark datasets evaluated in Paper 1. Zero model weights and zero upstream dataset text are redistributed.",
+  "runtime_environment": {
+    "precision": "bfloat16",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "hardware_class": "single 24 GiB NVIDIA RTX 3090 (offline mode)"
+  },
+  "model_count": 19,
+  "models": [
+    {
+      "slug": "qwen25-05b",
+      "name": "Qwen2.5-0.5B",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-0.5B",
+      "commit": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "commit_short": "060db6499f32",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 24,
+      "d_model": 896,
+      "params_b": 0.49,
+      "active_params_b": 0.49,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P5",
+      "phases": [
+        "P5",
+        "P9"
+      ]
+    },
+    {
+      "slug": "qwen25-15b",
+      "name": "Qwen2.5-1.5B",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-1.5B",
+      "commit": "8faed761d45a263340a0528343f099c05c9a4323",
+      "commit_short": "8faed761d45a",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 28,
+      "d_model": 1536,
+      "params_b": 1.54,
+      "active_params_b": 1.54,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P5",
+      "phases": [
+        "P5",
+        "P9"
+      ]
+    },
+    {
+      "slug": "qwen25-3b",
+      "name": "Qwen2.5-3B",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-3B",
+      "commit": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+      "commit_short": "3aab1f1954e9",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 36,
+      "d_model": 2048,
+      "params_b": 3.09,
+      "active_params_b": 3.09,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P5",
+      "phases": [
+        "P5",
+        "P9"
+      ]
+    },
+    {
+      "slug": "qwen25-7b",
+      "name": "Qwen2.5-7B",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-7B",
+      "commit": "d149729398750b98c0af14eb82c78cfe92750796",
+      "commit_short": "d14972939875",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 28,
+      "d_model": 3584,
+      "params_b": 7.6,
+      "active_params_b": 7.6,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P1--P6",
+      "phases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P16",
+        "P17"
+      ]
+    },
+    {
+      "slug": "qwen25-7b-instruct",
+      "name": "Qwen2.5-7B-Instruct",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "commit": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "commit_short": "a09a35458c70",
+      "architecture": "Dense Transformer (Instruct)",
+      "layers": 28,
+      "d_model": 3584,
+      "params_b": 7.6,
+      "active_params_b": 7.6,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P5",
+      "phases": [
+        "P5"
+      ]
+    },
+    {
+      "slug": "llama32-3b",
+      "name": "Llama-3.2-3B",
+      "family": "Llama-3",
+      "repo": "unsloth/Llama-3.2-3B",
+      "commit": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+      "commit_short": "d4446454d87d",
+      "architecture": "Pruned/Distilled Transformer",
+      "layers": 28,
+      "d_model": 3072,
+      "params_b": 3.21,
+      "active_params_b": 3.21,
+      "tokenizer_bos": "128k BPE (<BOS>)",
+      "table9_phases": "P2, P5",
+      "phases": [
+        "P2",
+        "P5"
+      ]
+    },
+    {
+      "slug": "llama31-8b",
+      "name": "Llama-3.1-8B",
+      "family": "Llama-3",
+      "repo": "NousResearch/Meta-Llama-3.1-8B",
+      "commit": "1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+      "commit_short": "1f47e50cdbe8",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 8.0,
+      "active_params_b": 8.0,
+      "tokenizer_bos": "128k BPE (<BOS>)",
+      "table9_phases": "P1--P6",
+      "phases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P6b",
+        "P9",
+        "P16",
+        "P17"
+      ]
+    },
+    {
+      "slug": "llama31-8b-instruct",
+      "name": "Llama-3.1-8B-Instruct",
+      "family": "Llama-3",
+      "repo": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "commit": "d10aef7999a2b5ba950ab3974312feeedbfe0b77",
+      "commit_short": "d10aef7999a2",
+      "architecture": "Dense Transformer (Instruct)",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 8.0,
+      "active_params_b": 8.0,
+      "tokenizer_bos": "128k BPE (<BOS>)",
+      "table9_phases": "P2, P5",
+      "phases": [
+        "P2",
+        "P5"
+      ]
+    },
+    {
+      "slug": "r1-distill-llama-8b",
+      "name": "R1-Distill-Llama-8B",
+      "family": "Llama-3",
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "commit": "6a6f4aa4197940add57724a7707d069478df56b1",
+      "commit_short": "6a6f4aa41979",
+      "architecture": "CoT-SFT Distilled Llama Variant",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 8.0,
+      "active_params_b": 8.0,
+      "tokenizer_bos": "128k BPE (BOS-less*)",
+      "table9_phases": "P2",
+      "phases": [
+        "P2"
+      ]
+    },
+    {
+      "slug": "mistral-7b-v03",
+      "name": "Mistral-7B-v0.3",
+      "family": "Mistral",
+      "repo": "mistralai/Mistral-7B-v0.3",
+      "commit": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+      "commit_short": "caa1feb0e54d",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 7.2,
+      "active_params_b": 7.2,
+      "tokenizer_bos": "32k SPM (<BOS>)",
+      "table9_phases": "P1--P4, P6",
+      "phases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P9",
+        "P16",
+        "P17"
+      ]
+    },
+    {
+      "slug": "mistral-7b-instruct-v03",
+      "name": "Mistral-7B-Instruct-v0.3",
+      "family": "Mistral",
+      "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+      "commit": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "commit_short": "c170c708c41d",
+      "architecture": "Dense Transformer (Instruct)",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 7.2,
+      "active_params_b": 7.2,
+      "tokenizer_bos": "32k SPM (<BOS>)",
+      "table9_phases": "P5",
+      "phases": [
+        "P5"
+      ]
+    },
+    {
+      "slug": "gemma2-9b",
+      "name": "Gemma-2-9B",
+      "family": "Gemma-2",
+      "repo": "unsloth/gemma-2-9b",
+      "commit": "9145841c83add11c48155cd7bb87d8656703f997",
+      "commit_short": "9145841c83ad",
+      "architecture": "GeGLU, Local/Global, Soft-Cap",
+      "layers": 42,
+      "d_model": 3584,
+      "params_b": 9.2,
+      "active_params_b": 9.2,
+      "tokenizer_bos": "256k SPM (<BOS>)",
+      "table9_phases": "P6",
+      "phases": [
+        "P6",
+        "P17"
+      ]
+    },
+    {
+      "slug": "falcon-mamba-7b",
+      "name": "Falcon-Mamba-7B",
+      "family": "Falcon-Mamba",
+      "repo": "tiiuae/falcon-mamba-7b",
+      "commit": "080ad94b3619e2c2d0afa59bafdc6113465b7006",
+      "commit_short": "080ad94b3619",
+      "architecture": "Pure 64L SSM (Zero Attention)",
+      "layers": 64,
+      "d_model": 4096,
+      "params_b": 7.3,
+      "active_params_b": 7.3,
+      "tokenizer_bos": "65k BPE (uncached)",
+      "table9_phases": "P6",
+      "phases": [
+        "P6",
+        "P6b",
+        "P17"
+      ]
+    },
+    {
+      "slug": "qwen25-14b",
+      "name": "Qwen2.5-14B",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-14B",
+      "commit": "97e1e76335b7017d8f67c08a19d103c0504298c9",
+      "commit_short": "97e1e76335b7",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 48,
+      "d_model": 5120,
+      "params_b": 14.7,
+      "active_params_b": 14.7,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P9",
+      "phases": [
+        "P9"
+      ]
+    },
+    {
+      "slug": "qwen3-30b-a3b-base",
+      "name": "Qwen3-30B-A3B-Base",
+      "family": "Qwen3-MoE",
+      "repo": "Qwen/Qwen3-30B-A3B-Base",
+      "commit": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+      "commit_short": "1b75feb79f60",
+      "architecture": "128-Expert Sparse MoE (8 active)",
+      "layers": 48,
+      "d_model": 2048,
+      "params_b": 30.5,
+      "active_params_b": 3.3,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P9",
+      "phases": [
+        "P9"
+      ]
+    },
+    {
+      "slug": "qwen25-32b",
+      "name": "Qwen2.5-32B",
+      "family": "Qwen2.5",
+      "repo": "Qwen/Qwen2.5-32B",
+      "commit": "1818d35814b8319459f4bd55ed1ac8709630f003",
+      "commit_short": "1818d35814b8",
+      "architecture": "Dense Transformer (GQA, SwiGLU)",
+      "layers": 64,
+      "d_model": 5120,
+      "params_b": 32.5,
+      "active_params_b": 32.5,
+      "tokenizer_bos": "151k BPE (BOS-less)",
+      "table9_phases": "P9",
+      "phases": [
+        "P9"
+      ]
+    },
+    {
+      "slug": "xlstm-7b",
+      "name": "xLSTM-7B",
+      "family": "xLSTM",
+      "repo": "NX-AI/xLSTM-7b",
+      "commit": "9dc507bd0939cf372a4a4f667335651d8e49dddb",
+      "commit_short": "9dc507bd0939",
+      "architecture": "Gated Matrix-Memory RNN (0% Attn)",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 7.0,
+      "active_params_b": 7.0,
+      "tokenizer_bos": "50k BPE (uncached)",
+      "table9_phases": "P16",
+      "phases": [
+        "P16"
+      ]
+    },
+    {
+      "slug": "rwkv7-7b",
+      "name": "RWKV7-G1j-7.2B",
+      "family": "RWKV-7",
+      "repo": "fla-hub/RWKV7-G1j-7.2B-20260831",
+      "commit": "018fa2a2434fa315cbb24a75b49bee60e0cca6c3",
+      "commit_short": "018fa2a2434f",
+      "architecture": "Delta-Rule RNN (0% Attn)",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 7.2,
+      "active_params_b": 7.2,
+      "tokenizer_bos": "65k World",
+      "table9_phases": "P16",
+      "phases": [
+        "P16"
+      ]
+    },
+    {
+      "slug": "llada-8b",
+      "name": "LLaDA-8B-Base",
+      "family": "LLaDA",
+      "repo": "GSAI-ML/LLaDA-8B-Base",
+      "commit": "0f2787f2d87eac5eed8a087d5ecd24277e6255b2",
+      "commit_short": "0f2787f2d87e",
+      "architecture": "Bidirectional Masked Diffusion",
+      "layers": 32,
+      "d_model": 4096,
+      "params_b": 8.0,
+      "active_params_b": 8.0,
+      "tokenizer_bos": "126k Llama-3 BPE",
+      "table9_phases": "P16",
+      "phases": [
+        "P16"
+      ]
+    }
+  ],
+  "dataset_count": 2,
+  "datasets": [
+    {
+      "slug": "counterfact-tracing",
+      "repo": "NeelNanda/counterfact-tracing",
+      "repo_type": "dataset",
+      "commit": "c945b082ca08d0a8f3ba227fb78404a09614c36e",
+      "source_parquet_sha256": "e271168e2173195b0c6a5d7cd4083f1c6e2ee1432b57e62e54073cbe823dc64b",
+      "prepared_jsonl_sha256": "928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4",
+      "split_seed": 20261202,
+      "min_rel_count": 100,
+      "retained_rows": 21179,
+      "retained_relations": 33,
+      "unique_subjects": 20342,
+      "subject_split_counts": {
+        "train": 14239,
+        "val": 3051,
+        "test": 3052
+      },
+      "row_split_counts": {
+        "train": 14827,
+        "val": 3161,
+        "test": 3191
+      },
+      "redistributed_text": false,
+      "split_manifest": "manifests/counterfact_split_indices.json",
+      "phases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P16",
+        "P17"
+      ]
+    },
+    {
+      "slug": "wikidata5m",
+      "repo": "intfloat/wikidata5m",
+      "repo_type": "dataset",
+      "commit": "6b2b09672129e280c0c9da97ab58154e9d535e6b",
+      "files": [
+        {
+          "path": "wikidata5m_alias.tar.gz",
+          "bytes": 197449751,
+          "sha256": "0330f580c9f7a57cbad949ac380835fdd2a2e14d96cc0f13fc435401d6b463a8"
+        },
+        {
+          "path": "wikidata5m_transductive.tar.gz",
+          "bytes": 168258214,
+          "sha256": "383160990b41c0905fc03f4a8afbb9b12be1ca3591e026bde6cdc94a59542597"
+        }
+      ],
+      "excluded_files": [
+        "wikidata5m_inductive.tar.gz",
+        "wikidata5m_text.txt.gz"
+      ],
+      "role": "Zero-Text Symbolic KG Triples + QID Alias Table (wikidata5m_text.txt.gz excluded)",
+      "redistributed_text": false,
+      "phases": [
+        "P17"
+      ]
+    }
+  ]
+}

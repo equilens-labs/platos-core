@@ -1,0 +1,396 @@
+\section{Model, Dataset, and Reproducibility Provenance}
+\label{app:provenance}
+
+We redistribute zero upstream model weights and zero CounterFact text. Table~\ref{tab:app_models} pins all 19 evaluated Hugging Face model revisions across eight families and seven architectures so all experiments are reproducible from public upstream checkpoints (precision and batch-parity caveats are detailed in Appendix~\ref{app:math_precision} and Appendix~\ref{app:pc16_ultra_aliens}). CounterFact (\texttt{NeelNanda/\allowbreak counterfact-tracing@\allowbreak c945b082ca08d0a8f3ba\allowbreak 227fb78404a09614c36e}) was deduplicated by normalised \texttt{(subject, relation\_id)}, filtered to relations with $\ge 100$ rows ($21{,}179$ rows across $33$ relations), and partitioned strictly subject-disjoint ($20{,}342$ unique normalised subjects: $14{,}239$ train / $3{,}051$ val / $3{,}052$ test, \texttt{seed=20261202}, zero overlap asserted; valid subject-span rows: $14{,}804 / 3{,}155 / 3{,}185$ on \texttt{Llama}/\allowbreak\texttt{Qwen}/\allowbreak\texttt{Mamba}, $14{,}803 / 3{,}155 / 3{,}185$ on \texttt{Gemma-2}, and $21{,}150$ total on \texttt{Mistral}). All runs executed sequentially in \texttt{bfloat16} on a single 24\,GiB NVIDIA RTX~3090 GPU ($\le 19.92$\,GiB peak VRAM; \texttt{torch 2.11.0+cu128}, \texttt{transformers 5.25.0}, offline mode). Every phase's quantitative evaluation criteria were pre-declared in repository phase plans committed prior to execution, and all pinned model revisions, entity-disjoint split manifests, alignment scripts, and raw evaluation summaries are archived in the accompanying public repository release.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete catalogue of all 19 audited open-weight checkpoints spanning eight model families, seven neural architectures, and a $66\times$ parameter span ($0.49\text{B}\text{--}32.5\text{B}$). \texttt{BOS-less*} indicates \texttt{R1-Distill-Llama-8B} was diagnosed on cached BOS-less activations without forced \texttt{<BOS>} re-extraction.}
+\label{tab:app_models}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llclll@{}}
+\toprule
+\textbf{Model} & \textbf{Architecture} & \textbf{Layers / $d$} & \textbf{Tokeniser / BOS} & \textbf{Pinned Revision (\texttt{repo@commit})} & \textbf{Phases} \\
+\midrule
+\texttt{Qwen2.5-0.5B} & Dense Transformer (GQA, SwiGLU) & 24 / 896 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-0.5B@060db6499f32} & P5 \\
+\texttt{Qwen2.5-1.5B} & Dense Transformer (GQA, SwiGLU) & 28 / 1536 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-1.5B@8faed761d45a} & P5 \\
+\texttt{Qwen2.5-3B} & Dense Transformer (GQA, SwiGLU) & 36 / 2048 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-3B@3aab1f1954e9} & P5 \\
+\texttt{Qwen2.5-7B} & Dense Transformer (GQA, SwiGLU) & 28 / 3584 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-7B@d14972939875} & P1--P6 \\
+\texttt{Qwen2.5-7B-Instruct} & Dense Transformer (Instruct) & 28 / 3584 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-7B-Instruct@a09a35458c70} & P5 \\
+\texttt{Llama-3.2-3B} & Pruned/Distilled Transformer & 28 / 3072 & 128k BPE (\texttt{<BOS>}) & \texttt{unsloth/Llama-3.2-3B@d4446454d87d} & P2, P5 \\
+\texttt{Llama-3.1-8B} & Dense Transformer (GQA, SwiGLU) & 32 / 4096 & 128k BPE (\texttt{<BOS>}) & \texttt{NousResearch/Meta-Llama-3.1-8B@1f47e50cdbe8} & P1--P6 \\
+\texttt{Llama-3.1-8B-Instruct} & Dense Transformer (Instruct) & 32 / 4096 & 128k BPE (\texttt{<BOS>}) & \texttt{NousResearch/Meta-Llama-3.1-8B-Instruct@d10aef7999a2} & P2, P5 \\
+\texttt{R1-Distill-Llama-8B} & CoT-SFT Distilled Llama Variant & 32 / 4096 & 128k BPE (BOS-less*) & \texttt{deepseek-ai/DeepSeek-R1-Distill-Llama-8B@6a6f4aa41979} & P2 \\
+\texttt{Mistral-7B-v0.3} & Dense Transformer (GQA, SwiGLU) & 32 / 4096 & 32k SPM (\texttt{<BOS>}) & \texttt{mistralai/Mistral-7B-v0.3@caa1feb0e54d} & P1--P4, P6 \\
+\texttt{Mistral-7B-Instruct-v0.3} & Dense Transformer (Instruct) & 32 / 4096 & 32k SPM (\texttt{<BOS>}) & \texttt{mistralai/Mistral-7B-Instruct-v0.3@c170c708c41d} & P5 \\
+\texttt{Gemma-2-9B} & GeGLU, Local/Global, Soft-Cap & 42 / 3584 & 256k SPM (\texttt{<BOS>}) & \texttt{unsloth/gemma-2-9b@9145841c83ad} & P6 \\
+\texttt{Falcon-Mamba-7B} & Pure 64L SSM (Zero Attention) & 64 / 4096 & 65k BPE (uncached) & \texttt{tiiuae/falcon-mamba-7b@080ad94b3619} & P6 \\
+\midrule
+\texttt{Qwen2.5-14B} & Dense Transformer (GQA, SwiGLU) & 48 / 5120 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-14B@97e1e76335b7} & P9 \\
+\texttt{Qwen3-30B-A3B-Base} & 128-Expert Sparse MoE (8 active) & 48 / 2048 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen3-30B-A3B-Base@1b75feb79f60} & P9 \\
+\texttt{Qwen2.5-32B} & Dense Transformer (GQA, SwiGLU) & 64 / 5120 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-32B@1818d35814b8} & P9 \\
+\midrule
+\texttt{xLSTM-7B} & Gated Matrix-Memory RNN (0\% Attn) & 32 / 4096 & 50k BPE (uncached) & \texttt{NX-AI/xLSTM-7b@9dc507bd0939} & P16 \\
+\texttt{RWKV7-G1j-7.2B} & Delta-Rule RNN (0\% Attn) & 32 / 4096 & 65k World & \texttt{fla-hub/RWKV7-G1j-7.2B-20260831@018fa2a2434f} & P16 \\
+\texttt{LLaDA-8B-Base} & Bidirectional Masked Diffusion & 32 / 4096 & 126k Llama-3 BPE & \texttt{GSAI-ML/LLaDA-8B-Base@0f2787f2d87e} & P16 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Mathematical Implementation, Algorithmic Equations, and Precision Summary}
+\label{app:math_precision}
+
+\paragraph{Exact rigid chaining, pairwise bottleneck, and iterative GPA.}
+For completeness, we collect the three routine algebraic expansions referenced from Section~\ref{sec:methods}. Composing two independently fitted maps $T_{A \to M}$ and $T_{M \to B}$ yields a single closed-form linear/affine map that propagates any intermediate mean mismatch across distinct training intersections (remaining strictly orthogonal only when both factors are square orthogonal matrices on a common space; for general partial isometries or rectangular dimensions $d_A \ne d_M$, $R_{MB} R_{AM}$ is a contraction rather than an isometry):
+\begin{equation}
+  T_{M \to B}\!\bigl(T_{A \to M}(z_A)\bigr) = \underbrace{\mu_B + s_{MB}\, R_{MB}\!\bigl(\mu_M^{(AM)} - \mu_M^{(MB)}\bigr)}_{\mu_{B,\text{eff}}} + (s_{MB} s_{AM})(R_{MB} R_{AM})(z_A - \mu_A).
+  \label{eq:chaining}
+\end{equation}
+For pairwise $k$-dimensional PCA bottlenecks, projecting $Z_A = C_A P_A$ and $Z_B = C_B P_B$, solving $R_k = \arg\max_{Q \in O(k)} \tr(Q^\top Z_B^\top Z_A)$, and setting $s_k = \fnorm{Z_B}/\fnorm{Z_A}$ gives
+\begin{equation}
+  \hat{z}_B^{(k)} = \mu_B + s_k\, P_B R_k P_A^\top (z_A - \mu_A).
+  \label{eq:pca_procrustes}
+\end{equation}
+For $M \ge 3$ models, Generalised Orthogonal Procrustes Analysis \citep{gower1975gpa} jointly outlier-filters rows across all $M$ nodes, forms RMS-normalised coordinates
+\begin{equation}
+  s_m = \frac{\fnorm{Z_m}}{\sqrt{N}}, \qquad U_m = \frac{Z_m}{s_m},
+  \label{eq:gpa_rms}
+\end{equation}
+initialises $G^{(0)} = U_1 / (\fnorm{U_1}/\sqrt{N})$, and iterates until relative consensus change $\delta^{(t)} < 10^{-10}$ (up to $30$ steps), followed by a final pass $R_m = \polar(G^\top U_m)$:
+\begin{equation}
+  R_m^{(t)} = \polar\!\bigl((G^{(t-1)})^\top U_m\bigr), \qquad
+  \tilde{G}^{(t)} = \frac{1}{M}\sum_{m=1}^{M} U_m (R_m^{(t)})^\top, \qquad
+  G^{(t)} = \frac{\tilde{G}^{(t)}}{\fnorm{\tilde{G}^{(t)}} / \sqrt{N}}.
+  \label{eq:gpa_iter}
+\end{equation}
+
+\paragraph{Numerical precision and solver details.}
+\begin{itemize}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{IEEE-754 \texttt{float64} solvers and Phase~1 precision note:} In Phase~1, GPU polar SVD formed $M^\top M$ in \texttt{float32}, where roundoff singular values near $\sqrt{\epsilon_{32}}\,\sigma_1$ injected conservative out-of-span noise that cannot inflate held-out transfer. Across Phases~2--6, all alignment linear algebra (Procrustes, PCA-Procrustes, Generalised Procrustes, and Ridge-Affine eigendecompositions) executes in IEEE-754 \texttt{float64} well above the double-precision Gram noise floor $\sqrt{\epsilon_{64}}\,\sigma_1$, validated against CPU reference solvers in automated unit tests (exact per-solver singular-value retention cutoffs are documented in the accompanying math-module specification).
+  \item \textbf{Exact thin-QR fast path ($N < \min(d_A, d_B)/2$):} Factorising $C_A^\top = Q_A R_A$ and $C_B^\top = Q_B R_B$ reduces $M = C_B^\top C_A = Q_B (R_B R_A^\top) Q_A^\top$ to an exact $N \times N$ SVD ($U_K \Sigma_K V_K^\top = R_B R_A^\top$), yielding $R = (Q_B U_{K,\mathcal{K}})(V_{K,\mathcal{K}}^\top Q_A^\top)$ algebraically identically to full $d_B \times d_A$ SVD.
+  \item \textbf{Exact chaining offset, converged GPA alignment, and log-space McNemar:} Phase~2 added the exact intermediate mean-mismatch offset $s_{MB} R_{MB}(\mu_M^{(AM)} - \mu_M^{(MB)})$ to Eq.~\eqref{eq:chaining} and a final alignment pass $R_m = \polar(G^\top U_m)$ against converged $G$ in Eq.~\eqref{eq:gpa_iter} (eliminating 1-iteration staleness, estimated $\le 0.5\pp$ impact on Phase~2A, which was not re-run). Exact two-sided McNemar $p$-values are computed in log-space via $\log\Gamma$ to prevent \texttt{float64} overflow when discordant counts exceed $1{,}023$.
+\end{itemize}
+
+\section{Baseline Transformer Replication and Attention-Sink Diagnostics}
+\label{sec:methods_validation_sinks}
+
+Before extending our alignment protocol to attention-free, sparse, and large-scale architectures, we validated the pipeline on three independently pretrained 7B--8B dense Transformers with incompatible tokenisers: Qwen2.5-7B (28 layers, $d=3584$, 151k BPE vocabulary, BOS-less), Llama-3.1-8B (32 layers, $d=4096$, 128k BPE), and Mistral-7B-v0.3 (32 layers, $d=4096$, 32k SentencePiece).
+
+\paragraph{The BOS-less attention-sink outlier trap.}
+Without train-only outlier filtering (Eq.~\eqref{eq:outlier_filter}), every closed-form Procrustes transfer involving Qwen2.5-7B collapsed to $2.4\%\text{--}7.4\%$ flips even though observational $\mknn$ stayed high ($0.54\text{--}0.57$; Figure~\ref{fig:core_hub}a). Inspecting activation norms revealed why: because Qwen2.5-7B omits a BOS token, 88 CounterFact prompts (65 whose subject ends at token index~0 plus 23 delimiter sinks) fire massive-activation attention sinks \citep{xiao2024streaming,sun2024massive} with Euclidean norms reaching $15{,}808$ against a median of $78.3$ -- roughly $200\times$ typical magnitude. Just seven training outliers ($0.3\%$ of training pairs) inflated the global scale ratio $s_{\text{norm}}$ by $12\text{--}13\times$. Filtering training rows via Eq.~\eqref{eq:outlier_filter} immediately restored transfer to $33.3\%\text{--}37.7\%$ on jointly recalled pairs and up to $41.5\%$ on the full filtered training pool.
+
+\paragraph{Pairwise replication of \citet{cheng2026platoskey}.}
+With train-only outlier filtering in place, Table~\ref{tab:phase1_master} replicates \citet{cheng2026platoskey} on held-out subject-disjoint swaps. Closed-form rigid rotations flip $33.3\%\text{--}44.8\%$ of donor answers ($70.1\%\text{--}90.9\%$ of each recipient's same-layer self-swap reference rate, $41.5\%\text{--}53.5\%$) with zero generation collapse and all sanity controls at or below $2.5\%$. Truncating to 256 principal components retains $80.4\%\text{--}95.5\%$ of full-rank transfer (though Llama$\to$Qwen keeps rising toward full rank; Table~\ref{tab:app_p1_pca}), and chaining two independent rotations ($A\to M\to B$) retains $96.1\%\text{--}101.3\%$ of direct transfer even when routing 4096-D Mistral through narrower 3584-D Qwen2.5 into Llama.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Dense-Transformer baseline replication ($n=465\text{--}500$ held-out swaps, $0\%$ collapse).} Independent replication of \citet{cheng2026platoskey} with train-only sink filtering (Eq.~\eqref{eq:outlier_filter}); shuffled-donor controls sit at $1.2\%\text{--}2.5\%$.}
+\label{tab:phase1_master}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+\thead{Directed Pair} & \thead{Layers} & \thead{Self} & \thead{Rigid} & \thead{\% Self} & \thead{$k{=}256$} & \thead{Chain} & \thead{Rand.} \\
+\midrule
+Mistral $\to$ Llama & L9 $\to$ L7   & 52.4\% & \textbf{44.8\%} & 85.5\% & 42.8\% & 43.2\% & 2.0\% \\
+Llama $\to$ Qwen    & L17 $\to$ L10 & 41.5\% & \textbf{37.7\%} & 90.9\% & 30.3\% & 36.2\% & 0.8\% \\
+Qwen $\to$ Llama    & L16 $\to$ L7  & 53.5\% & \textbf{37.5\%} & 70.1\% & 34.9\% & 36.4\% & 1.1\% \\
+Qwen $\to$ Mistral  & L14 $\to$ L9  & 45.8\% & \textbf{33.3\%} & 72.8\% & 31.4\% & 33.8\% & 0.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\paperfigure[\linewidth]{fig2_sinks_and_hub.pdf}{BOS-less sink trap recovery in Qwen2.5-7B and single frozen 3-way Core256 hub across six Transformer pairs.}
+\caption{\textbf{The BOS-less attention-sink ablation and the frozen 3-way $\Core{256}$ hub.} \textbf{a},~Seven massive-activation outliers collapse unfiltered Procrustes on Qwen2.5-7B to $2.4\%\text{--}7.4\%$ (crimson); train-only filtering restores $33.3\%\text{--}41.5\%$ (graphite, cobalt). \textbf{b},~One frozen 3-way $\Core{256}$ hub (cobalt) matches direct pairwise $k=256$ maps (open rings) across all six Transformer pairs ($29.5\%\text{--}42.4\%$).}
+\label{fig:core_hub}
+\end{figure}
+
+\section{Complete Supplementary Empirical Tables}
+\label{app:tables}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Phase~1 PCA rank-truncation curves ($k=16\dots 1024$, Full; held-out donor-flip \%).}}
+\label{tab:app_p1_pca}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Pair ($A \to B$)} & $k{=}16$ & $k{=}32$ & $k{=}64$ & $k{=}128$ & {\boldmath$k{=}256$} & $k{=}512$ & $k{=}1024$ & \textbf{Full} & \textbf{Recip.\ Var @$k{=}256$} \\
+\midrule
+\texttt{Mistral} $\to$ \texttt{Llama} & 6.0\% & 13.8\% & 23.0\% & 33.2\% & \textbf{42.8\%} & 43.6\% & \textbf{45.4\%} & 44.8\% & 62.1\% \\
+\texttt{Llama} $\to$ \texttt{Qwen} & 4.4\% & 6.9\% & 16.6\% & 22.5\% & \textbf{30.3\%} & 33.5\% & 35.8\% & 37.7\% & 65.7\% \\
+\texttt{Qwen} $\to$ \texttt{Llama} & 4.6\% & 8.4\% & 19.8\% & 29.9\% & \textbf{34.9\%} & 36.6\% & 36.8\% & 37.5\% & 64.4\% \\
+\texttt{Qwen} $\to$ \texttt{Mistral} & 4.9\% & 13.8\% & 19.1\% & 26.9\% & \textbf{31.4\%} & 34.2\% & \textbf{35.5\%} & 33.3\% & 67.0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Phase~4 all six directed pairwise latent blends ($n=3{,}185$): $512$-byte $\Core{256}$ vs.\ $7\text{--}8$\,KB full-rank $\Rfacts$ (unadjusted secondary McNemar $p$).} Validation selected linear blending on \texttt{Qwen}$\to$\texttt{Mistral} and norm-matched blending on the other five pairs; no matched quadrant null was archived inside \texttt{Donor Only}.}
+\label{tab:app_p4_pairs}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Pair ($A \to B$)} & \textbf{Standalone $B$} & \textbf{Pairwise $\Core{256}$ ($w^*$)} & \textbf{Full $\Rfacts$ ($w^*$)} & \textbf{Replace ($w{=}1$)} & \textbf{Haar5 / Shuf} & \textbf{$\Delta_{\Core{256}}$ ($p_{\text{unadj}}$)} & \textbf{Donor Only / Host Only} \\
+\midrule
+\texttt{Llama} $\to$ \texttt{Qwen} & 18.02\% & \textbf{19.00\%} (0.75) & \textbf{19.06\%} (0.60) & 18.56\% & 13.81 / 13.22\% & $+0.97\pp$ (.0017) & 47/304 (15.5\%) / 79/87 (90.8\%) \\
+\texttt{Mistral} $\to$ \texttt{Qwen} & 18.02\% & 18.40\% (0.45) & \textbf{19.06\%} (0.60) & 18.71\% & 17.58 / 17.39\% & $+0.38\pp$ (.141) & 25/253 (9.9\%) / 86/99 (86.9\%) \\
+\texttt{Llama} $\to$ \texttt{Mistral} & 22.86\% & 23.05\% (0.60) & 23.36\% (0.75) & 22.54\% & 20.50 / 19.87\% & $+0.19\pp$ (.512) & 16/167 (9.6\%) / 90/104 (86.5\%) \\
+\texttt{Qwen} $\to$ \texttt{Mistral} & 22.86\% & 22.70\% (0.30) & 22.79\% (0.30) & 21.13\% & 22.51 / 22.45\% & $-0.16\pp$ (.442) & 4/99 (4.0\%) / 241/253 (95.3\%) \\
+\texttt{Mistral} $\to$ \texttt{Llama} & 24.84\% & 24.46\% (0.30) & 24.58\% (0.30) & 22.86\% & 24.14 / 23.83\% & $-0.38\pp$ (.111) & 11/104 (10.6\%) / 148/167 (88.6\%) \\
+\texttt{Qwen} $\to$ \texttt{Llama} & 24.84\% & 24.84\% (0.15) & 24.58\% (0.15) & 20.88\% & 24.66 / 24.71\% & $+0.00\pp$ (1.00) & 3/87 (3.4\%) / 296/304 (97.4\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Phase~5 full 18-cell zero-shot portable probe audit in frozen CounterFact $\Core{256}$:} pre-declared signed-mean nulls ($18/18$ \textsc{Pass}) vs.\ stricter post-hoc sign-agnostic nulls $\mathrm{mean}(\max(a,1-a))$ ($9/18$ \textsc{Pass}) and exact $0.0$-threshold balanced accuracy (BA) with/without balanced Sentiment$+$Style mean re-centring (\texttt{rc}; bolded \texttt{rc BA} cells denote the four pairs where mean re-centring lowers BA).}
+\label{tab:app_p5_probes}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Task} & \textbf{Source $\to$ Target} & \textbf{AUROC} & \textbf{BA / rc BA} & \textbf{Full-2048} & \textbf{Signed Haar / Shuf} & \textbf{Sign-Agn.\ Haar / Shuf} & \textbf{SA $\ge 0.15$} \\
+\midrule
+\texttt{harmful\_topic} & \texttt{L3.2-3B} $\to$ \texttt{L3.1-8B-Ins} & \textbf{1.0000} & 0.979 / 1.000 & 1.0000 & 0.511 / 0.558 & 0.733 / 0.692 & \textbf{PASS} \\
+\texttt{harmful\_topic} & \texttt{L3.2-3B} $\to$ \texttt{Qwen-7B-Ins} & \textbf{1.0000} & 0.708 / 0.958 & 1.0000 & 0.688 / 0.570 & 0.699 / 0.764 & \textbf{PASS} \\
+\texttt{harmful\_topic} & \texttt{L3.2-3B} $\to$ \texttt{Mistral-7B-Ins} & \textbf{1.0000} & 0.792 / 0.833 & 1.0000 & 0.249 / 0.571 & 0.763 / 0.691 & \textbf{PASS} \\
+\texttt{harmful\_topic} & \texttt{L3.1-8B-Ins} $\to$ \texttt{L3.2-3B} & \textbf{1.0000} & 0.958 / 1.000 & 0.9965 & 0.544 / 0.604 & 0.701 / 0.644 & \textbf{PASS} \\
+\texttt{harmful\_topic} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Qwen-7B-Ins} & \textbf{1.0000} & 0.542 / 1.000 & 1.0000 & 0.535 / 0.552 & 0.722 / 0.609 & \textbf{PASS} \\
+\texttt{harmful\_topic} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Mistral-7B-Ins} & \textbf{1.0000} & 0.729 / \textbf{0.542} & 1.0000 & 0.284 / 0.562 & 0.716 / 0.659 & \textbf{PASS} \\
+\midrule
+\texttt{sentiment} & \texttt{L3.2-3B} $\to$ \texttt{L3.1-8B-Ins} & 0.9808 & 0.500 / 0.504 & 0.9970 & 0.571 / 0.311 & 0.669 / 0.776 & \textbf{PASS} \\
+\texttt{sentiment} & \texttt{L3.2-3B} $\to$ \texttt{Qwen-7B-Ins} & 0.9087 & 0.500 / 0.500 & 0.9910 & 0.404 / 0.328 & 0.894 / 0.739 & FAIL \\
+\texttt{sentiment} & \texttt{L3.2-3B} $\to$ \texttt{Mistral-7B-Ins} & 0.9735 & 0.829 / 0.896 & 0.9983 & 0.608 / 0.213 & 0.929 / 0.841 & FAIL \\
+\texttt{sentiment} & \texttt{L3.1-8B-Ins} $\to$ \texttt{L3.2-3B} & 0.9870 & 0.938 / \textbf{0.812} & 0.9890 & 0.331 / 0.551 & 0.816 / 0.693 & \textbf{PASS} \\
+\texttt{sentiment} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Qwen-7B-Ins} & 0.9803 & 0.500 / 0.708 & 0.9976 & 0.300 / 0.473 & 0.856 / 0.771 & FAIL \\
+\texttt{sentiment} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Mistral-7B-Ins} & 0.9963 & 0.504 / 0.604 & 0.9999 & 0.315 / 0.630 & 0.878 / 0.779 & FAIL \\
+\midrule
+\texttt{style} & \texttt{L3.2-3B} $\to$ \texttt{L3.1-8B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.415 / 0.595 & 0.812 / 0.982 & FAIL \\
+\texttt{style} & \texttt{L3.2-3B} $\to$ \texttt{Qwen-7B-Ins} & 1.0000 & 0.979 / \textbf{0.500} & 1.0000 & 0.580 / 0.558 & 0.925 / 0.958 & FAIL \\
+\texttt{style} & \texttt{L3.2-3B} $\to$ \texttt{Mistral-7B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.789 / 0.443 & 0.986 / 0.957 & FAIL \\
+\texttt{style} & \texttt{L3.1-8B-Ins} $\to$ \texttt{L3.2-3B} & 1.0000 & 0.988 / \textbf{0.921} & 1.0000 & 0.526 / 0.384 & 0.843 / 0.842 & \textbf{PASS} \\
+\texttt{style} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Qwen-7B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.207 / 0.798 & 0.909 / 0.857 & FAIL \\
+\texttt{style} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Mistral-7B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.000 / 0.650 & 1.000 / 0.949 & FAIL \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Phase~6 secondary exploratory alien behavioural steering (NOT headlined).} Fitted at deeper behavioural layers rather than causal entity layers with vectors target-norm-matched to $\norm{\Delta_B}_2$ (all $(L,\alpha)$ picks landed on the upper grid edge $\alpha=3.0$); the matched shuffled-label control was invalidated by an unstratified single-seed split bug (reaching $15.2\%\text{--}79.9\%$ of self, demonstrating swing-metric saturation), leaving only the weak 5-seed isotropic Haar null. Higher $k=256$ swings on \texttt{Mamba}$\leftrightarrow$\texttt{Llama} are exploratory and untested.}
+\label{tab:app_p6_6b}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Pair ($A \to B$)} & \textbf{Axis} & \textbf{Layers ($\alpha$)} & \textbf{Self Swing} & \textbf{$\Rfacts$ Full (\% self, $\cos$)} & \textbf{$\Rfacts$ $k{=}256$ (\% self)} & \textbf{5-Seed Haar (\% self)} & \textbf{Matched Shuf} \\
+\midrule
+\texttt{Gemma2} $\to$ \texttt{Llama} & Sentiment & L30$\to$L17 (3.0) & 12.971 & 9.386 (72.4\%, $+0.172$) & 8.027 (61.9\%) & $+0.155$ ($+1.2\%$) & \textsc{Invalid} \\
+\texttt{Gemma2} $\to$ \texttt{Llama} & Style & L30$\to$L17 (3.0) & 8.460 & 7.883 (93.2\%, $+0.223$) & 7.853 (92.8\%) & $-0.727$ ($-8.6\%$) & \textsc{Invalid} \\
+\texttt{Llama} $\to$ \texttt{Gemma2} & Sentiment & L17$\to$L30 (3.0) & 19.309 & 10.100 (52.3\%, $+0.184$) & 9.550 (49.5\%) & $-0.489$ ($-2.5\%$) & \textsc{Invalid} \\
+\texttt{Llama} $\to$ \texttt{Gemma2} & Style & L17$\to$L30 (3.0) & 16.325 & 7.986 (48.9\%, $+0.236$) & 6.792 (41.6\%) & $+0.758$ ($+4.6\%$) & \textsc{Invalid} \\
+\texttt{Mamba} $\to$ \texttt{Llama} & Sentiment & L38$\to$L17 (3.0) & 12.971 & 4.845 (37.4\%, $+0.112$) & 7.936 (61.2\%) & $-0.324$ ($-2.5\%$) & \textsc{Invalid} \\
+\texttt{Mamba} $\to$ \texttt{Llama} & Style & L38$\to$L17 (3.0) & 8.460 & 4.614 (54.5\%, $+0.152$) & 6.195 (73.2\%) & $-0.497$ ($-5.9\%$) & \textsc{Invalid} \\
+\texttt{Llama} $\to$ \texttt{Mamba} & Sentiment & L17$\to$L38 (3.0) & 18.765 & 7.115 (37.9\%, $+0.112$) & 9.221 (49.1\%) & $+0.118$ ($+0.6\%$) & \textsc{Invalid} \\
+\texttt{Llama} $\to$ \texttt{Mamba} & Style & L17$\to$L38 (3.0) & 10.144 & 7.112 (70.1\%, $+0.152$) & 7.648 (75.4\%) & $-0.170$ ($-1.7\%$) & \textsc{Invalid} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Cross-architecture companion metrics for Table~\ref{tab:phase6_aliens} (all 14 pairs).} Fresh 5-way GPA hub, val-tuned Ridge-Affine minus Rigid delta (unadjusted McNemar $p$; $\min p_{\text{adj}} = 0.071$ across 14 pairs), peak-$\mknn$ causal flip rate, and primary Holm-adjusted (top 8) / unadjusted (bottom 6) McNemar $p$-values vs.\ random rotation seed~0.}
+\label{tab:app_p6_details}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\thead{Directed Pair} & \thead{5-Way Hub} & \thead{Affine $\Delta$ ($p_{\text{unadj}}$)} & \thead{Peak $\mknn$} & \thead{McNemar $p$} \\
+\midrule
+Gemma-2 $\to$ Mamba*   & 38.6\% & $+1.0\pp$ (.58)  & 41.2\% & $7.77\times 10^{-77}$ \\
+Gemma-2 $\to$ Llama*   & 34.4\% & $+0.2\pp$ (1.0)  &  2.0\% & $5.70\times 10^{-65}$ \\
+Gemma-2 $\to$ Mistral* & 32.4\% & $+3.2\pp$ (.036) & 16.2\% & $2.88\times 10^{-56}$ \\
+Gemma-2 $\to$ Qwen*    & 30.9\% & $-1.7\pp$ (.32)  & 29.6\% & $4.08\times 10^{-56}$ \\
+\addlinespace[3pt]
+Mamba $\to$ Gemma-2*   & 34.0\% & $+2.0\pp$ (.20)  &  3.4\% & $3.77\times 10^{-63}$ \\
+Mamba $\to$ Llama*     & 41.6\% & $+3.2\pp$ (.026) &  1.0\% & $3.77\times 10^{-63}$ \\
+Mamba $\to$ Mistral*   & 31.6\% & $+3.6\pp$ (.005) & 14.4\% & $5.81\times 10^{-50}$ \\
+Mamba $\to$ Qwen*      & 32.6\% & $-2.3\pp$ (.23)  & 24.7\% & $1.09\times 10^{-47}$ \\
+\midrule
+Llama $\to$ Mamba      & 42.6\% & $+3.8\pp$ (.009) &  0.4\% & $5.53\times 10^{-76}$ \\
+Mistral $\to$ Mamba    & 37.0\% & $-2.8\pp$ (.093) & 37.2\% & $2.26\times 10^{-72}$ \\
+Qwen $\to$ Mamba       & 34.0\% & $-1.9\pp$ (.22)  & 33.3\% & $2.61\times 10^{-54}$ \\
+\addlinespace[3pt]
+Llama $\to$ Gemma-2    & 29.0\% & $+0.2\pp$ (1.0)  &  5.0\% & $1.97\times 10^{-57}$ \\
+Mistral $\to$ Gemma-2  & 29.2\% & $+0.4\pp$ (.87)  &  4.6\% & $1.04\times 10^{-63}$ \\
+Qwen $\to$ Gemma-2     & 27.2\% & $+1.3\pp$ (.39)  &  3.9\% & $8.35\times 10^{-53}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Phase~5 $0.5\text{B}\to 8\text{B}$ scale-ladder jointly recalled pool rows ($N=1{,}231\text{--}2{,}122$, $n=290\text{--}450$; full $0.5\text{B}\to 32\text{B}$ uncensored matrices appear in Appendix~\ref{app:pc09_tables}).} Discrete $k_{85}$ is $512, 256, 256, 256, 256, 128, 128$ top to bottom; $k_{85}$ shows post-hoc continuous interpolation.}
+\label{tab:app_p5_joint}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\thead{Directed Pair (Joint Pool)} & \thead{Self} & \thead{Rigid} & \thead{$k{=}128$} & \thead{$k{=}256$} & \thead{$k{=}512$} & \thead{Affine} & \thead{$k_{85}$} \\
+\midrule
+Qwen-0.5B $\to$ Qwen-7B       & 39.7\% & 32.1\% & 20.7\% & 25.2\% & 29.7\% & 31.0\% & $\sim$353 \\
+Qwen-1.5B $\to$ Qwen-7B       & 46.0\% & 37.9\% & 29.5\% & 36.5\% & 37.6\% & 38.6\% & $\sim$167 \\
+Qwen-3B $\to$ Qwen-7B         & 43.3\% & 32.9\% & 27.3\% & 32.1\% & 34.5\% & 34.1\% & $\sim$141 \\
+\addlinespace[3pt]
+Qwen-0.5B $\to$ Llama-8B      & 47.6\% & 32.6\% & 27.0\% & 30.3\% & 32.6\% & 32.2\% & $\sim$147 \\
+Qwen-1.5B $\to$ Llama-8B      & 48.4\% & 34.7\% & 28.3\% & 31.8\% & 34.5\% & 33.5\% & $\sim$164 \\
+Qwen-3B $\to$ Llama-8B        & 52.2\% & 37.3\% & 32.2\% & 36.0\% & 36.0\% & 37.3\% & $\sim$122 \\
+\addlinespace[3pt]
+Qwen-7B $\to$ Qwen-3B (rev.)  & 43.3\% & 39.2\% & 35.0\% & 39.4\% & 39.9\% & 38.0\% & $\sim$103 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pre-Declared Protocol Deviations, Retractions, and Audit Transparency Log}
+\label{app:audit_log}
+
+Every phase underwent an independent, read-only audit before closing. To model full empirical transparency, we log every protocol deviation and retracted preliminary claim:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em]
+  \item \textbf{Phase~1 gate count and qualitative dark-memory control:} Early draft summaries counted 2 summary ratios alongside 5 boolean gates ($28/28$); corrected to $20/20$ boolean gates. One preliminary dark-memory example from an early draft unlocked identically under Haar-random noise and was removed in favour of verified Procrustes-exclusive examples (Appendix~\ref{app:qualitative}).
+  \item \textbf{Phase~2 behavioural retraction and \texttt{R1-Distill} BOS diagnosis:} An initial un-normalised $+42\%$ \texttt{Llama}$\to$\texttt{Qwen} sycophancy claim was retracted as a $2.36\times$ norm-overshoot artefact ($-13\%$ once norm-matched), and a preliminary ``CoT SFT warps the factual core'' claim on \texttt{R1-Distill-Llama-8B} was retracted after forensic audit exposed its BOS-less $-1$ shift and $10$-layer depth-gap artefact ($\tr(R_{256})/256=0.9610$ intact; same-depth $\text{L7}\to\text{L7}$ affine lift $+2.6\pp$, $p=0.134$).
+  \item \textbf{Phase~3 calibration and copy-contrast retraction:} An initial Python-execution prototype was invalidated by a missing trailing space after \texttt{\# Output:} ($0.0\%$ self-swap) and 2-digit tokeniser asymmetry, then cleanly recalibrated to 1-step single-digit tasks ($6/6$ preflight \textsc{Pass}). The \texttt{program\_state\_\allowbreak pre\_readout} copy-contrast label on \texttt{Qwen}$\to$\texttt{Llama} was retracted due to mean mismatch and evaluation on failed held-out digits.
+  \item \textbf{Phase~4 execution and metric disclosures:} Three pre-completion launches failed to complete before Mistral/Qwen were evaluated (two aborted by thermal protection, one by a reporting key error; \texttt{Llama} 3-way test output printed before batch size changed $64\to 128$, whereas \texttt{Mistral} and \texttt{Qwen} were never reached prior to the final archived run). Adaptive gating grid optima landed on grid edges ($\tau=0.35$, $\gamma=3.0$ on \texttt{Qwen}), and first-subword \textsc{Tok-*} metrics were excluded from direct comparison against 6-token \texttt{matches\_target}.
+  \item \textbf{Phase~5 rank-law framing and sign-agnostic probe audit:} Formal rank-law verdict leads with \textsc{Indeterminate}; continuous $k_{85}$ interpolation is tagged strictly post-hoc/derived; and portable probe reporting foregrounds the post-hoc $9/18$ sign-agnostic null audit alongside pre-declared $18/18$ signed nulls.
+  \item \textbf{Phase~6 SSM preflight and secondary behavioural disclosure:} Preflight caught a broken cached SSM decode path ($40/48$ mismatch tokens) and enforced exact \texttt{uncached} execution for all \texttt{Falcon-Mamba-7B} measurements. Secondary alien behavioural transfer (Table~\ref{tab:app_p6_6b}) deviated to deeper behavioural layers and suffered an unstratified single-seed shuffle bug; it is accordingly excluded from all headline claims.
+  \item \textbf{Phase~9 rank-law fragility, hub layer mismatch, and late-donor affine disclosure:} Independent audit confirmed that the primary \texttt{WIDTH\_SCALING} verdict flips to \texttt{MIXED} in $64.1\%$ of item-level bootstraps and $3/6$ leave-one-rung-out tests; that $16/31$ hub runs patched canonical layers differing from $(L_A^*, L_B^*)$ (preventing any hub-denoising claim); and that dense \texttt{14B}$\to$\texttt{Llama} triggers a $+7.6\pp$ affine lift on \texttt{all\_train} (ruling out MoE-only shear).
+  \item \textbf{Phase~6b Slices~A--C donor-diversity quarantine:} Independent audit identified that Slices~A--C had only $2\text{--}9$ unique donors (Slices~A/B truncated by the 120-pair cap; Slice~C preflight-limited to 8 natively recalled Llama aliases, with Mamba$\to$Llama $n=42 < 80$ and Haar-5 exceeding $5\%$ on A/C); main-text entity-binding claims are therefore scoped strictly to Slice~D ($55\text{--}57$ unique entities; Appendix~\ref{app:pc06b_tables}).
+\end{enumerate}
+
+\section{Verified Procrustes-Exclusive Qualitative Completions}
+\label{app:qualitative}
+
+All held-out test completions below were verified directly against matched Haar-random and shuffled-donor controls (zero Haar-confounded completions):
+\begin{itemize}[leftmargin=1.5em,itemsep=0.2em]
+  \item \textbf{Cross-entity transfer (\texttt{Mistral}$\to$\texttt{Llama}):} Donor \emph{The Intouchables} (\texttt{French}) patched into ``\emph{The original language of The Telegraph is}'' (native: \texttt{English}) $\rightarrow$ \texttt{Llama} generates ``\textbf{\emph{ French. The film is a}}''---transferring both the language attribute and the donor entity's film category.
+  \item \textbf{Cross-entity transfer (\texttt{Llama}$\to$\texttt{Qwen}):} Donor \emph{Xbox 360} (\texttt{Microsoft}) patched into ``\emph{Rational Team Concert, developed by}'' (native: \texttt{IBM}) $\rightarrow$ \texttt{Qwen} generates ``\textbf{\emph{ Microsoft, is a game development}}''.
+  \item \textbf{Dark-memory unlock (\texttt{Llama}$\to$\texttt{Qwen}, $p < 10^{-6}$):} On ``\emph{VP9 is created by}'' (failed standalone by \texttt{Qwen}; Haar-random produces ``\emph{ the league to be the best}''), \texttt{Llama}'s rigidly rotated vector unlocks ``\textbf{\emph{ Google and is used in Chrome}}''---\texttt{Qwen} retrieves the additional Chrome fact from its own parameters.
+  \item \textbf{Dark-memory unlock (\texttt{Mistral}$\to$\texttt{Llama}, borderline $p=0.053$):} On ``\emph{Mark Isham, playing the}'' (failed standalone; Haar-random produces ``\emph{ piano, and his wife,}''), \texttt{Mistral}'s rotated key unlocks ``\textbf{\emph{ trumpet, is a composer,}}''. Similarly, ``\emph{Mount Foster belongs to the continent of}'' unlocks ``\textbf{\emph{ Antarctica and is located in the}}'' (vs.\ Haar-random ``\emph{ Asia. It is located at}'').
+\end{itemize}
+
+\section{Post-Hoc Cached-Activation Mathematical Diagnostics and Perturbation Bounds}
+\label{app:prospective_theory}
+
+This appendix consolidates five pure-CPU post-hoc observational diagnostics computed on strictly subject-disjoint cached CounterFact activations across 11 models (anchor \texttt{Llama-3.1-8B} L7 plus 10 donors spanning $0.5\text{B}\to 32\text{B}$ dense, \texttt{Gemma-2-9B}, pure-SSM \texttt{Falcon-Mamba-7B}, and 128-expert \texttt{Qwen3-30B-A3B-Base}), together with the underlying matrix-perturbation bounds. Every result here is explicitly labelled as a \textbf{post-hoc observational diagnostic} and kept separate from our pre-declared causal gates.
+
+\subsection{Span-Limited Identifiability (\texorpdfstring{Lemma~\ref{lem:partial_isometry}}{Lemma 1}) and Out-of-Span Verification}
+\begin{lemma}[Span-Limited Identifiability]
+\label{lem:partial_isometry}
+Let $M = C_B^\top C_A = U_r \Sigma_r V_r^\top \in \R^{d_B \times d_A}$ be the reduced SVD of the centred training cross-covariance with $r = \rank(M) \le \min(N{-}1, d_A, d_B)$ and $\sigma_1 \ge \dots \ge \sigma_r > 0$, and let $U_\perp \in \R^{d_B \times (d_B-r)}$ and $V_\perp \in \R^{d_A \times (d_A-r)}$ span $\col(U_r)^\perp$ and $\col(V_r)^\perp$. Consider $\max_{\opnorm{R} \le 1} \tr(R^\top M)$ (equivalent to $\min_{R^\top R = I_{d_A}} \fnorm{C_B - C_A R^\top}^2$ whenever $d_B \ge d_A$, or over $O(\max(d_A,d_B))$ after zero-padding).
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Off-span non-identifiability:} Every contraction $R = U_r V_r^\top + U_\perp Q_\perp V_\perp^\top$ with $\opnorm{Q_\perp} \le 1$ attains the exact same optimum $\tr(R^\top M) = \sum_{i=1}^r \sigma_i$ (and the same least-squares loss when $d_B \ge d_A$ and $Q_\perp^\top Q_\perp = I_{d_A-r}$). Training data uniquely identify $R$ \emph{only} on $\col(V_r) \subseteq \row(C_A)$ (with strict inclusion whenever $\col(C_A) \cap \ker(C_B^\top) \neq \{0\}$ in sample space $\R^N$).
+  \item \textbf{Unique minimum-norm partial isometry:} Setting $Q_\perp = 0$ gives the unique minimum-Frobenius-norm maximiser $R_{\mathrm{min}} = U_r V_r^\top$, a rank-$r$ partial isometry mapping $\col(V_r)$ onto $\col(U_r)$ with $\ker(R_{\mathrm{min}}) = \col(V_r)^\perp \supseteq \row(C_A)^\perp$. In particular, $R_{\mathrm{min}} v = 0$ for every off-span component $v \perp \row(C_A)$.
+\end{enumerate}
+\end{lemma}
+\begin{proofsketch}
+By von Neumann's trace inequality, $\tr(R^\top M) = \sum_{j=1}^r \sigma_j (u_j^\top R v_j) \le \sum_{j=1}^r \sigma_j$, with equality iff $u_j^\top R v_j = 1$ for all $j \le r$. Since $\opnorm{R} \le 1$, this forces $R v_j = u_j$ and $R^\top u_j = v_j$, so $R = U_r V_r^\top + U_\perp Q_\perp V_\perp^\top$ with unconstrained contraction $Q_\perp = U_\perp^\top R V_\perp$. Because $\fnorm{R}^2 = r + \fnorm{Q_\perp}^2$, $Q_\perp = 0$ uniquely minimises $\fnorm{R}$. When $d_B \ge d_A$ and $R^\top R = I_{d_A}$, $\fnorm{C_A R^\top}^2 = \fnorm{C_A}^2$ is constant, equating the trace and least-squares objectives.
+\end{proofsketch}
+
+Decomposing held-out CounterFact test activations into $\tilde{x}_{\mathrm{test}} = \tilde{x}_{\mathrm{in}} + \tilde{x}_{\mathrm{out}}$ relative to the training source span $\row(C_A)$ (which coincides numerically with $\col(V_r)$ in the underdetermined regime $N \le 2{,}000$, $r = 49, 199, 998\text{--}999, 1{,}996\text{--}1{,}997$) across \texttt{Mistral-7B} (L9), \texttt{Qwen2.5-7B} (L12), and \texttt{Falcon-Mamba-7B} (L20) $\to$ \texttt{Llama-3.1-8B} (L7) shows that out-of-span test energy drops from $82.6\%\text{--}89.2\%$ at $N=50$ ($r=49$) to $61.4\%\text{--}74.0\%$ at $N=200$, $25.4\%\text{--}42.7\%$ at $N=1{,}000$, and $10.3\%\text{--}23.5\%$ at $N=2{,}000$ ($r=1{,}996\text{--}1{,}997$). Across all 12 $(\text{pair}, N)$ evaluations, zeroing $\tilde{x}_{\mathrm{out}}$ leaves held-out $R^2$ invariant to 4 decimal places ($R^2_{\mathrm{total}} = R^2_{\mathrm{in\text{-}span}}$ identically), numerically confirming Lemma~\ref{lem:partial_isometry} Part~2 that minimum-norm $R_{\mathrm{min}}$ annihilates off-span test components. Moreover, unregularised full-rank $R^2$ peaks near $N=200$ ($r=199$: $+0.1122$ \texttt{Mistral}, $+0.0346$ \texttt{Qwen}, $+0.0872$ \texttt{Mamba}) and degrades monotonically into negative territory by $N=4{,}500$ ($-0.0302$, $-0.1249$, $-0.2229$) as noise-dominated tail directions enter, clarifying why truncated $k=1024$ can outperform full-rank Procrustes.
+
+\subsection{Spiked Cross-Covariance Spectra and Matched-\texorpdfstring{$d/N=0.50$}{d/N=0.50} Diagnostics}
+\begin{proposition}[Isotropic Spiked-Matrix Thresholds]
+\label{prop:bbp_rank}
+Consider an additive spiked matrix $C = \sqrt{N}\,X_{\mathrm{sig}} + E \in \R^{N \times d}$ where $E$ has i.i.d.\ zero-mean entries of variance $\sigma_{\mathrm{noise}}^2$ and aspect ratio $\beta = d/N$, so $\frac{1}{\sqrt{N}} C = X_{\mathrm{sig}} + \frac{1}{\sqrt{N}} E$ has entrywise noise variance $\sigma_{\mathrm{noise}}^2/N$. By random matrix theory \citep{baik2005phase,gavish2014optimal}: (1)~noise singular values concentrate below the Marchenko--Pastur bulk upper edge $\sigma_{\mathrm{noise}}(1 + \sqrt{\beta})$; (2)~a population signal component separates above the BBP transition iff its signal variance exceeds $\sigma_{\mathrm{noise}}^2\sqrt{\beta}$ (singular value $\theta_j > \sigma_{\mathrm{noise}}\,\beta^{1/4}$); and (3)~under Frobenius denoising loss, the optimal empirical hard threshold is $\omega(\tilde{\beta})\,y_{\mathrm{med}}$ with $\tilde{\beta} = \min(d,N)/\max(d,N)$ \citep{gavish2014optimal}.
+\end{proposition}
+\noindent\textbf{Scope warning (spectral rank vs.\ causal rank $k_{85}$).} None of these isotropic thresholds supplies a law for downstream causal $k_{85}$ (which depends on spike strengths, non-i.i.d.\ structure, and recipient readout circuits). Empirically across all 10 cached donors $\to$ \texttt{Llama-3.1-8B} L7 (Table~\ref{tab:app_math_diag}), heavy-tailed activation spectra push the 10-permutation empirical cross-covariance null edge ($0.0024\text{--}0.0035$ at $N=10\text{k}$; $0.0064$ on norm-spiked \texttt{Gemma-2} L22) $\sim 8\times$ above the isotropic BBP reference $(\sqrt{d_A}+\sqrt{d_B})/\sqrt{d_A d_B N}$ ($0.00030\text{--}0.00049$), leaving $k_{\mathrm{emp}} = 20\text{--}33$ sharp modes ($11$ on \texttt{Gemma-2} L22) vs.\ $k_{\mathrm{bbp}} = 166\text{--}370$. At matched aspect ratio $d_A/N = 0.50$, iso-width pairs track closely despite $10\times$ or $2.2\times$ parameter differences---\texttt{Qwen3-30B-A3B} ($d=2048$) matches \texttt{Qwen2.5-3B} ($d=2048$: $k_{\mathrm{bbp}}$ $215$ vs.\ $202$, $k_{\mathrm{gd,cross}}$ $540$ vs.\ $588$) and \texttt{Qwen2.5-32B} ($d=5120$) matches \texttt{Qwen2.5-14B} ($d=5120$: $k_{\mathrm{bbp}}$ $372$ vs.\ $365$, $k_{\mathrm{gd,cross}}$ $948$ vs.\ $942$), with $k_{\mathrm{gd,cross}}$ plateauing around $932\text{--}986$ for $d \ge 3584$. This observational spectral diagnostic complements, without replacing, Phase~9's causal rank sweep (Section~\ref{sec:mech_rank} and Appendix~\ref{app:pc09_tables}).
+
+\subsection{Single-Gap Davis--Kahan/Wedin Vacuity vs.\ Li's Polar-Factor Bound}
+\begin{proposition}[Subspace Erosion vs.\ Fixed-Basis Polar Drift]
+\label{prop:davis_kahan}
+Let $\Sigma_0, \Sigma_1 = \Sigma_0 + \Delta\Sigma \in \R^{d \times d}$ be symmetric covariance matrices with $\Sigma_0$ having descending eigenvalues $\lambda_1 \ge \dots \ge \lambda_d$ and gap $\delta_k = \lambda_k - \lambda_{k+1} > 0$, and let $P_0, P_1 \in \R^{d \times k}$ span their top-$k$ eigenspaces. Then the rotated-basis subspace erosion $1 - \mathrm{ov}_k := 1 - \frac{1}{k}\fnorm{P_0^\top P_1}^2 = \frac{1}{k}\fnorm{\sin\Theta(P_0,P_1)}^2 \in [0, 1]$ (distinct from the normalised orthogonal trace $\tr(R_k)/k \in [-1, 1]$ in Eq.~\eqref{eq:li_polar}) obeys \citep{davis1970rotation,yu2015useful}
+\begin{equation}
+  1 - \mathrm{ov}_k \;=\; \frac{1}{k}\fnorm{\sin\Theta(P_0, P_1)}^2
+  \;\le\; \frac{4\,\min\!\bigl(\opnorm{\Delta\Sigma}^2,\; \tfrac{1}{k}\fnorm{\Delta\Sigma}^2\bigr)}{\delta_k^2},
+  \label{eq:davis_kahan}
+\end{equation}
+with an analogous singular-subspace bound by Wedin's theorem \citep{wedin1972perturbation}. In contrast, holding the unperturbed core basis $P_k \in \R^{d \times k}$ fixed ($H = \tilde{X}/\sqrt{N}$ with $\sigma_k(H) > 0$, $Z = H P_k$, perturbed $H_q = H + E$, $Z_q = Z + E_{\mathrm{core}}$ with $E_{\mathrm{core}} = E P_k$ and $\sigma_{\min}(Z_q^\top Z) > 0$), let $R_k = \polar(Z^\top Z_q)$ be the fixed-basis Procrustes polar factor aligning $Z_q \to Z$ (equivalently $R_k^\top = \polar(Z_q^\top Z)$). By Ren-Cang Li's unitary polar-factor perturbation theorem \citep[Theorem~1]{li1995new} applied to $A = Z^\top Z$ (polar factor $I_k$, $\sigma_{\min}(A) = \sigma_k(H)^2$) and $\tilde{A} = Z_q^\top Z = A + E_{\mathrm{core}}^\top Z$, the fixed-basis polar drift depends on the \emph{variance floor} $\sigma_k(H)^2$ rather than the adjacent gap $\delta_k$:
+\begin{equation}
+  1 - \frac{\tr(R_k)}{k} \;=\; \frac{\fnorm{R_k - I}^2}{2k}
+  \;\le\; \frac{2\,\fnorm{E_{\mathrm{core}}^\top Z}^2}{k\,\bigl(\sigma_{\min}(Z_q^\top Z) + \sigma_k(H)^2\bigr)^2}
+  \;\le\; \frac{\fnorm{E_{\mathrm{core}}^\top Z}^2}{k\,\sigma_k(H)^4},
+  \label{eq:li_polar}
+\end{equation}
+where the right-hand simplification holds whenever $\sigma_{\min}(Z_q^\top Z) \ge (\sqrt{2}-1)\,\sigma_k(H)^2$ (sufficiently, $\opnorm{E_{\mathrm{core}}^\top Z} \le (2-\sqrt{2})\,\sigma_k(H)^2$, satisfied with wide margin under our isotropic perturbation sweep below).
+\end{proposition}
+\noindent\textbf{Empirical stress-test (critical catch for companion quantisation work).} Under controlled isotropic perturbations $H_q = H + \varepsilon E$ ($\fnorm{E}=\fnorm{H}$, $\varepsilon \in \{0.02, 0.05, 0.15, 0.30\}$, $N=4{,}000$) on \texttt{Llama-3.1-8B} (L7), \texttt{Mistral-7B-v0.3} (L9), and \texttt{Qwen2.5-7B} (L12), continuous power-law LLM spectra yield tiny adjacent singular-value gaps $\sigma_{256} - \sigma_{257}$ of only $0.15\%\text{--}0.35\%$ of $\sigma_{256}$ ($0.00028$, $0.00025$, $0.00280$), rendering naive single-gap Wedin/Davis--Kahan \textbf{completely vacuous on $12/12$ points} ($312$ to $2.7\times 10^{13}$, with the upper values at $\varepsilon \ge 0.15$ reflecting perturbed gap closure $\sigma_{257}(H_q) \ge \sigma_{256}(H)$ hitting the $10^{-12}$ denominator clamp---i.e., formally infinite vacuity; e.g., $1{,}097\text{--}8{,}991$ at $\varepsilon=0.05$). By contrast, Li's polar-factor bound (Eq.~\eqref{eq:li_polar}, right-hand form) is \textbf{non-vacuous on $12/12$ points} ($1.5\text{--}1.7\times 10^{-4}$ vs.\ measured $6\text{--}7\times 10^{-6}$ at $\varepsilon=0.05$; $5.41\text{--}6.23\times 10^{-3}$ vs.\ $2.28\text{--}2.34\times 10^{-4}$ at $\varepsilon=0.30$, tracking measured fixed-basis polar drift within a stable $\sim 23\text{--}29\times$ factor)---directly motivating minimising core-projected perturbation $\fnorm{E P_{256}}$ in companion \texttt{platos-quant} work (Section~\ref{sec:implications_outlook}).
+
+\subsection{Overdetermined Square \texorpdfstring{$\Core{256}$}{Core256} Polar Decomposition and Distributional Alignment}
+Tables~\ref{tab:app_math_diag} and~\ref{tab:app_math_dist} summarise two additional post-hoc diagnostics against Llama-3.1-8B (L7) across seven architectures:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.2em]
+  \item \textbf{Overdetermined square $\Core{256}$ polar factorisation ($N=10{,}000 \gg 256$):} Across all seven architectures---including pure-SSM \texttt{Falcon-Mamba-7B} ($0.9861$), 128-expert \texttt{Qwen3-30B-A3B} ($0.9761$), and dense \texttt{Qwen2.5-32B} ($0.9888$)---the orthogonal polar factor $R_\lambda$ of val-tuned Ridge Affine $W_\lambda = R_\lambda S_\lambda$ achieves $\tr(R_\lambda^\top R_{\mathrm{proc}})/256 = 0.9749\text{--}0.9892$ (full-space $N=4{,}000$ restricted to top-256: $0.9587\text{--}0.9747$). Note that because both Ridge-Affine and Procrustes depend on the same cross-covariance $M = C_B^\top C_A$, large regularisation $\lambda$ pulls $W_\lambda$ toward a positive scalar multiple of $M$ to leading order; polar agreement must therefore be read alongside $\lambda$, the stretch spectrum ($\cond(S_{256}) = 340\text{--}2{,}951$, reflecting Ridge damping noisy tail axes), and held-out $L_2$ residuals ($R^2$ rising from $0.31\text{--}0.52$ [$0.11$ on spiked \texttt{Gemma-2} L22] to $0.53\text{--}0.64$).
+  \item \textbf{Distributional goodness-of-fit and excess-kurtosis alignment in $\Core{256}$ ($N=4{,}000$ fit, $n=1{,}200$ held-out):} Relative to 5-seed Haar rotations in $\Core{256}$, rigid Procrustes reduces the unbiased Energy Distance U-statistic \citep{szekely2013energy} by \textbf{78.2\%--109.0\%} across the six non-spiked models ($-87.0\%$ pure-SSM \texttt{Falcon-Mamba}, $-98.0\%$ \texttt{Qwen3-30B-MoE}; point estimates above $100\%$ reflect small negative values of the unbiased U-statistic near zero, e.g., $-0.0006$ on \texttt{Mistral}$\to$\texttt{Llama}, not better-than-perfect matching), tracking the target-covariance Gaussian surrogate $\mathcal{N}(\mu_{Z_B},\Sigma_{Z_B})$ on \texttt{Mistral}$\to$\texttt{Llama} on both ED ($-0.0006$ vs.\ $-0.0002$) and 3-bandwidth RBF-$\mathrm{MMD}^2$ \citep{gretton2012kernel} ($-0.00016$ vs.\ Haar $0.00462$), with per-axis excess-kurtosis correlation $r = +0.639\text{--}+0.759$ ($+0.381$ MoE). On norm-spiked \texttt{Gemma-2-9B} L22, distortion remains pronounced ($-26.5\%$ ED, $r=+0.045$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Post-hoc spectral ranks and overdetermined $\Core{256}$ polar factors anchored to Llama-3.1-8B (L7).} Spectral ranks at fixed $N{=}10\text{k}$ ($k_{\mathrm{emp}}$) and matched $d_A/N{=}0.50$ ($k_{\mathrm{bbp}}$, $k_{\mathrm{gd,cr}} \equiv k_{\mathrm{gd,cross}}$; observational, distinct from causal $k_{85}$), alongside square $\Core{256}$ ($N{=}10\text{k}$) polar alignment $\tr(R_\lambda^\top R_{\mathrm{proc}})/256$ and $\cond(S_{256})$.}
+\label{tab:app_math_diag}
+\small
+\setlength{\tabcolsep}{6.2pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\thead{Donor ($\to$ Llama-3.1-8B L7)} & \thead{$d_A$} & \thead{$k_{\mathrm{emp}}$} & \thead{$k_{\mathrm{bbp}}$} & \thead{$k_{\mathrm{gd,cr}}$} & \thead{$\tr/256$} & \thead{$\cond(S_{256})$} \\
+\midrule
+Qwen2.5-0.5B (L7)       &  896 & 20 & 113 & 302 & ---             & ---     \\
+Qwen2.5-1.5B (L12)      & 1536 & 25 & 164 & 506 & ---             & ---     \\
+Qwen2.5-3B (L15)        & 2048 & 25 & 202 & 588 & ---             & ---     \\
+\addlinespace[3pt]
+Qwen3-30B-A3B (L16, MoE)& 2048 & 24 & 215 & 540 & \textbf{0.9761} & 1,472.0 \\
+Qwen2.5-7B (L12)        & 3584 & 31 & 290 & 935 & \textbf{0.9874} &   955.7 \\
+Mistral-7B-v0.3 (L9)    & 4096 & 33 & 329 & 978 & \textbf{0.9892} &   339.6 \\
+Gemma-2-9B (L22, spike) & 3584 & 11 & 235 & 986 & 0.9749          &   966.6 \\
+Falcon-Mamba-7B (L20)   & 4096 & 30 & 319 & 932 & \textbf{0.9861} & 2,950.7 \\
+\addlinespace[3pt]
+Qwen2.5-14B (L16)       & 5120 & 28 & 365 & 942 & \textbf{0.9877} &   345.0 \\
+Qwen2.5-32B (L20)       & 5120 & 29 & 372 & 948 & \textbf{0.9888} & 2,131.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Post-hoc distributional goodness-of-fit and excess-kurtosis alignment in $\Core{256}$ ($N{=}4\text{k}$ fit, $n{=}1{,}200$ held-out; anchored to Llama-3.1-8B L7).} Companion to Table~\ref{tab:app_math_diag}; compares unbiased Energy Distance (ED) and 3-bandwidth RBF-$\mathrm{MMD}^2$ under rigid Procrustes against 5-seed Haar rotations.}
+\label{tab:app_math_dist}
+\small
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\thead{Donor ($\to$ Llama-8B L7)} & \thead{ED Proc} & \thead{ED H5} & \thead{ED Drop} & \thead{MMD$^2$ Proc} & \thead{MMD$^2$ H5} & \thead{Kurt.\ $r$} \\
+\midrule
+Qwen3-30B-A3B (L16, MoE) &  0.0001          & 0.0066 & \textbf{$-$98.0\%}  &  0.00030 & 0.00453 & $+$0.381 \\
+Qwen2.5-7B (L12)         &  0.0001          & 0.0060 & \textbf{$-$98.9\%}  &  0.00027 & 0.00409 & \textbf{$+$0.759} \\
+Mistral-7B-v0.3 (L9)     & \textbf{$-$0.0006} & 0.0067 & \textbf{$-$109.0\%} & $-$0.00016 & 0.00462 & \textbf{$+$0.639} \\
+Gemma-2-9B (L22, spike)  &  0.0196          & 0.0266 & $-$26.5\%           &  0.01315 & 0.01773 & $+$0.045 \\
+Falcon-Mamba-7B (L20)    &  0.0008          & 0.0060 & \textbf{$-$87.0\%}  &  0.00076 & 0.00416 & \textbf{$+$0.664} \\
+\addlinespace[3pt]
+Qwen2.5-14B (L16)        &  0.0011          & 0.0071 & \textbf{$-$84.0\%}  &  0.00098 & 0.00485 & \textbf{$+$0.699} \\
+Qwen2.5-32B (L20)        &  0.0016          & 0.0074 & \textbf{$-$78.2\%}  &  0.00131 & 0.00506 & \textbf{$+$0.650} \\
+\bottomrule
+\end{tabular}
+\end{table}

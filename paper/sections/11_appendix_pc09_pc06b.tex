@@ -1,0 +1,169 @@
+\section{Complete Large-Scale and Sparse MoE Matrices (Phase~9)}
+\label{app:pc09_tables}
+
+Tables~\ref{tab:app_pc09_joint}--\ref{tab:app_pc09_rank} archive all 31 pre-registered directed pairs from our $0.5\text{B}\to 32\text{B}$ dense and 128-expert Sparse MoE (\texttt{Qwen3-30B-A3B-Base}) sweep ($6$ recipients, $51$ condition-blocks including $20$ dual-condition \texttt{all\_train} sensitivity runs; derangement audit $0/0/0$ violations in $51/51$ blocks; 8-token collapse $\le 2.5\%$ throughout). All $12/12$ primary pairs pass on code-registered \texttt{joint} (Track~9A Holm $p \le 5.94\times 10^{-39}$; Track~9B Holm $p \le 6.24\times 10^{-39}$), and $18/19$ secondary pairs clear every threshold (\texttt{Qwen-0.5B}$\to$\texttt{Qwen-14B} is partial at $47.0\%$ of self-swap). Because $16/31$ frozen 3-way hub runs patched canonical layers (\texttt{SYM\_LAYERS}: Llama~L7, Mistral~L9, Qwen~L12) differing from the pairwise optimal layers $(L_A^*, L_B^*)$, and the hub never significantly beat direct full-rank rigid on any of the 31 pairs (e.g., \texttt{30B-MoE}$\to$\texttt{Llama-8B} hub $36.4\%$ at L7 vs.\ rigid $33.4\%$ at L5, McNemar $p=0.142$, reversing to $-8.8\pp$ on \texttt{all\_train}), we do not claim multi-family hub denoising.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete 31-pair large-scale dense and 128-expert Sparse MoE matrix (\texttt{joint} primary condition).} Asterisks (*) mark the 12 primary gated pairs ($6$ dense Track~9A, $6$ MoE Track~9B); $\dagger$ marks the sole secondary partial pair (\texttt{0.5B}$\to$\texttt{14B}, $47.0\%$ of self). Hub entries marked $\ddagger$ used a layer differing from $(L_A^*, L_B^*)$.}
+\label{tab:app_pc09_joint}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcrrrrrrrrr@{}}
+\toprule
+Directed Pair & Layers & $n_{\text{te}}$ & Self & Rigid & \% Self & Aff.\ $\Delta$ & $k{=}256$ & Hub 256 & Haar/Shuf & $k_{85}$ \\
+\midrule
+Qwen-0.5B $\to$ Llama-8B & L7$\to$L11 & 307 & 40.1\% & 29.3\% & 73.2\% & +1.6 & 28.0\% & 31.3\%$^\ddagger$ & 1.8/1.3 & 132.5 \\
+Qwen-1.5B $\to$ Llama-8B & L14$\to$L7 & 403 & 50.1\% & 36.2\% & 72.3\% & +0.7 & 32.5\% & 33.2\% & 1.7/1.5 & 193.2 \\
+Qwen-3B $\to$ Llama-8B & L21$\to$L7 & 450 & 49.6\% & 39.6\% & 79.8\% & -2.0 & 37.1\% & 35.6\% & 1.3/0.7 & 178.2 \\
+Qwen-7B $\to$ Llama-8B & L14$\to$L7 & 475 & 53.3\% & 37.9\% & 71.1\% & +1.1 & 36.6\% & 37.3\%$^\ddagger$ & 2.1/2.3 & 124.3 \\
+Qwen-14B $\to$ Llama-8B* & L40$\to$L7 & 500 & 54.8\% & 42.0\% & 76.6\% & +2.2 & 36.6\% & 38.6\% & 2.0/2.4 & 236.3 \\
+Qwen-32B $\to$ Llama-8B* & L46$\to$L11 & 485 & 49.5\% & 39.2\% & 79.2\% & -0.8 & 34.4\% & 36.9\%$^\ddagger$ & 2.2/2.5 & 229.7 \\
+30B-MoE $\to$ Llama-8B* & L28$\to$L5 & 500 & 52.2\% & 33.4\% & 64.0\% & +5.8 & 25.6\% & 36.4\%$^\ddagger$ & 1.9/1.6 & 324.0 \\
+Qwen-0.5B $\to$ Qwen-7B & L10$\to$L8 & 290 & 40.0\% & 27.2\% & 68.1\% & +1.7 & 26.9\% & 25.5\%$^\ddagger$ & 1.2/1.4 & 168.5 \\
+Qwen-1.5B $\to$ Qwen-7B & L8$\to$L8 & 383 & 42.3\% & 33.7\% & 79.6\% & +0.0 & 31.3\% & 32.6\%$^\ddagger$ & 1.4/0.8 & 121.5 \\
+Qwen-3B $\to$ Qwen-7B & L13$\to$L8 & 411 & 41.4\% & 36.5\% & 88.2\% & -1.2 & 32.6\% & 32.1\%$^\ddagger$ & 1.1/1.2 & 218.1 \\
+Qwen-14B $\to$ Qwen-7B* & L40$\to$L8 & 444 & 45.7\% & 35.8\% & 78.3\% & +2.7 & 29.9\% & 28.4\%$^\ddagger$ & 1.4/0.7 & 271.4 \\
+Qwen-32B $\to$ Qwen-7B* & L34$\to$L8 & 423 & 41.8\% & 35.5\% & 84.8\% & +1.9 & 27.4\% & 32.9\%$^\ddagger$ & 1.7/1.4 & 308.5 \\
+30B-MoE $\to$ Qwen-7B* & L36$\to$L8 & 451 & 43.9\% & 29.9\% & 68.2\% & +4.2 & 24.6\% & 29.7\%$^\ddagger$ & 0.8/1.8 & 285.3 \\
+30B-MoE $\to$ Mistral-7B* & L40$\to$L9 & 500 & 46.0\% & 35.0\% & 76.1\% & +1.4 & 28.8\% & 29.4\% & 1.6/2.2 & 300.6 \\
+Qwen-14B $\to$ Mistral-7B & L40$\to$L9 & 500 & 45.8\% & 39.8\% & 86.9\% & +3.6 & 36.0\% & 34.8\% & 1.7/1.8 & 213.1 \\
+Qwen-32B $\to$ Mistral-7B & L20$\to$L9 & 477 & 47.4\% & 35.2\% & 74.3\% & -2.1 & 32.7\% & 37.3\% & 1.7/2.5 & 133.2 \\
+\midrule
+Llama-8B $\to$ Qwen-14B* & L17$\to$L16 & 500 & 49.2\% & 44.0\% & 89.4\% & +1.8 & 34.0\% & 36.2\%$^\ddagger$ & 2.3/1.4 & 406.7 \\
+Qwen-7B $\to$ Qwen-14B & L10$\to$L16 & 444 & 54.5\% & 37.4\% & 68.6\% & +2.5 & 34.7\% & 30.2\%$^\ddagger$ & 1.8/1.4 & 195.3 \\
+Qwen-3B $\to$ Qwen-14B & L21$\to$L16 & 418 & 52.4\% & 41.4\% & 79.0\% & -2.6 & 34.2\% & 33.0\% & 2.4/1.0 & 307.5 \\
+Qwen-0.5B $\to$ Qwen-14B$^\dagger$ & L7$\to$L12 & 290 & 52.1\% & 24.5\% & 47.0\% & +3.1 & 19.7\% & 17.2\% & 1.7/1.0 & 310.5 \\
+30B-MoE $\to$ Qwen-14B & L40$\to$L20 & 472 & 46.0\% & 36.2\% & 78.8\% & +0.2 & 30.7\% & 32.4\% & 2.1/1.7 & 258.3 \\
+Llama-8B $\to$ 30B-MoE* & L17$\to$L12 & 500 & 51.0\% & 46.0\% & 90.2\% & -0.6 & 37.8\% & 39.4\%$^\ddagger$ & 1.3/1.0 & 280.4 \\
+Mistral-7B $\to$ 30B-MoE* & L17$\to$L12 & 500 & 51.4\% & 45.8\% & 89.1\% & -1.6 & 39.0\% & 36.8\%$^\ddagger$ & 1.4/2.4 & 254.6 \\
+Qwen-7B $\to$ 30B-MoE* & L12$\to$L12 & 451 & 50.3\% & 41.9\% & 83.3\% & -2.4 & 36.6\% & 37.9\% & 1.6/1.6 & 228.9 \\
+Qwen-3B $\to$ 30B-MoE & L21$\to$L12 & 430 & 50.5\% & 41.4\% & 82.0\% & -3.0 & 37.9\% & 36.3\% & 1.0/1.9 & 193.6 \\
+Qwen-14B $\to$ 30B-MoE & L40$\to$L24 & 472 & 39.8\% & 37.5\% & 94.2\% & -3.0 & 36.0\% & 32.0\% & 1.3/0.9 & 203.4 \\
+Llama-8B $\to$ Qwen-32B* & L15$\to$L24 & 485 & 50.7\% & 46.2\% & 91.1\% & -1.2 & 37.7\% & 42.9\%$^\ddagger$ & 2.9/1.9 & 357.5 \\
+Qwen-7B $\to$ Qwen-32B & L16$\to$L24 & 423 & 51.3\% & 41.6\% & 81.1\% & +1.9 & 36.9\% & 35.9\%$^\ddagger$ & 2.5/1.9 & 214.4 \\
+Qwen-3B $\to$ Qwen-32B & L18$\to$L20 & 398 & 53.3\% & 37.7\% & 70.8\% & +2.0 & 33.7\% & 32.2\% & 2.0/2.0 & 215.2 \\
+Qwen-0.5B $\to$ Qwen-32B & L5$\to$L24 & 265 & 48.3\% & 32.5\% & 67.2\% & +2.3 & 33.2\% & 34.0\% & 1.6/2.3 & 89.0 \\
+30B-MoE $\to$ Qwen-32B & L36$\to$L28 & 469 & 47.8\% & 36.5\% & 76.3\% & +2.1 & 30.7\% & 33.1\% & 1.7/2.6 & 269.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Full-training-pool (\texttt{all\_train}) sensitivity matrix across all 20 dual-condition Phase~9 pairs ($n_{\text{te}}{=}500$ recipient-recalled swaps).} Note that \texttt{all\_train} evaluates on up to $n_{\text{te}}{=}500$ recipient-recalled swaps rather than the smaller jointly recalled subset of Table~\ref{tab:app_pc09_joint} (e.g., $n_{\text{te}}{=}500$ vs.\ $307$ on \texttt{0.5B}$\to$\texttt{Llama}), so cross-table rate shifts reflect both training pool and test-set composition. Highlights three contrasts: dense \texttt{14B}$\to$\texttt{Llama} triggers the largest affine lift ($+7.6\pp$, $p=7.56\times 10^{-7}$) whilst \texttt{30B-MoE}$\to$\texttt{Llama} drops to $+2.4\pp$ (n.s.); two outgoing MoE pairs fall below $75\%$ $k{=}256$ retention ($66.2\%, 62.4\%$); and the 3-way hub trails untruncated rigid fits on $20/20$ pairs.}
+\label{tab:app_pc09_alltrain}
+\scriptsize
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Directed Pair & Full Rigid & $k{=}256$ Ret.\ & $k_{85}$ & Aff.\ $\Delta$ (McN $p$) & Hub 256 & Hub $-$ Full \\
+\midrule
+Qwen-0.5B $\to$ Llama-8B & 23.0\% & 93.0\% & 118.8 & +1.2\pp\ (0.362) & 19.8\% & -3.2\pp \\
+Qwen-1.5B $\to$ Llama-8B & 29.8\% & 89.3\% & 121.4 & +0.8\pp\ (0.597) & 27.0\% & -2.8\pp \\
+Qwen-3B $\to$ Llama-8B & 31.0\% & 92.9\% & 184.7 & +3.0\pp\ (0.049) & 28.4\% & -2.6\pp \\
+Qwen-7B $\to$ Llama-8B & 37.4\% & 81.8\% & 382.7 & -1.2\pp\ (0.451) & 30.8\% & -6.6\pp \\
+Qwen-14B $\to$ Llama-8B & 40.2\% & 80.6\% & 299.2 & +7.6\pp\ ($7.6\!\times\!10^{-7}$) & 33.0\% & -7.2\pp \\
+Qwen-32B $\to$ Llama-8B & 39.0\% & 89.2\% & 232.3 & +2.0\pp\ (0.154) & 29.2\% & -9.8\pp \\
+30B-MoE $\to$ Llama-8B & 40.2\% & 66.2\% & 477.3 & +2.4\pp\ (0.119) & 31.4\% & -8.8\pp \\
+Qwen-0.5B $\to$ Qwen-7B & 21.4\% & 75.7\% & 546.0 & +0.2\pp\ (1.000) & 18.4\% & -3.0\pp \\
+Qwen-1.5B $\to$ Qwen-7B & 30.4\% & 78.9\% & 371.7 & -0.6\pp\ (0.711) & 26.6\% & -3.8\pp \\
+Qwen-3B $\to$ Qwen-7B & 34.4\% & 76.7\% & 438.0 & +1.0\pp\ (0.487) & 28.0\% & -6.4\pp \\
+Qwen-14B $\to$ Qwen-7B & 38.6\% & 72.5\% & 410.0 & +1.8\pp\ (0.233) & 28.4\% & -10.2\pp \\
+Qwen-32B $\to$ Qwen-7B & 37.2\% & 74.2\% & 399.9 & +0.4\pp\ (0.878) & 28.6\% & -8.6\pp \\
+30B-MoE $\to$ Qwen-7B & 34.6\% & 62.4\% & 414.2 & +1.8\pp\ (0.253) & 23.0\% & -11.6\pp \\
+30B-MoE $\to$ Mistral-7B & 33.8\% & 82.8\% & 271.6 & +0.8\pp\ (0.557) & 26.6\% & -7.2\pp \\
+Llama-8B $\to$ Qwen-14B & 47.0\% & 69.4\% & 522.5 & +1.6\pp\ (0.243) & 30.6\% & -16.4\pp \\
+Qwen-3B $\to$ Qwen-14B & 35.4\% & 72.3\% & 462.3 & -1.6\pp\ (0.200) & 25.8\% & -9.6\pp \\
+Llama-8B $\to$ 30B-MoE & 46.8\% & 81.2\% & 289.9 & -3.4\pp\ (0.040) & 36.2\% & -10.6\pp \\
+Qwen-3B $\to$ 30B-MoE & 35.0\% & 82.9\% & 274.3 & -0.6\pp\ (0.780) & 29.2\% & -5.8\pp \\
+Llama-8B $\to$ Qwen-32B & 44.2\% & 77.4\% & 340.3 & -1.2\pp\ (0.405) & 35.6\% & -8.6\pp \\
+Qwen-3B $\to$ Qwen-32B & 33.2\% & 77.1\% & 450.4 & +0.0\pp\ (1.000) & 24.8\% & -8.4\pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Uncensored causal rank $k_{85}$ ($k \le 2{,}048$) across all four $0.5\text{B}\to 32\text{B}$ ladders plus 30B-MoE, with item-level bootstrap 95\% CIs ($B{=}1{,}000$).} Consistent capacity inflation ($32\text{B}/14\text{B} > 1.40$ at fixed $d{=}5120$) is not supported across the four ladders (point ratios $0.78\text{--}1.14$; composite pre-registered \texttt{CAPACITY\_SCALING} bootstrap rate $\le 3.8\%$, though the \texttt{joint} Qwen-7B 95\% CI $[0.73, 1.70]$ includes $1.40$), whilst width-versus-ceiling scaling remains unresolved (primary ladder flips to \texttt{MIXED} in $64.1\%$ of bootstraps and $3/6$ leave-one-rung-out tests).}
+\label{tab:app_pc09_rank}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrcccc@{}}
+\toprule
+Donor & $d$ & Params & $\to$Llama (\texttt{all}) & $\to$Llama (\texttt{joint}) & $\to$Q7B (\texttt{all}) & $\to$Q7B (\texttt{joint}) \\
+\midrule
+Qwen-0.5B & 896 & 0.49B & 118.8 [85, 231] & 132.5 [101, 205] & 546.0 [243, 737] & 168.5 [54, 222] \\
+Qwen-1.5B & 1536 & 1.54B & 121.4 [102, 315] & 193.2 [124, 291] & 371.7 [237, 633] & 121.5 [71, 246] \\
+Qwen-3B & 2048 & 3.09B & 184.7 [127, 245] & 178.2 [130, 225] & 438.0 [271, 706] & 218.1 [162, 533] \\
+Qwen-7B & 3584 & 7.60B & 382.7 [201, 447] & 124.3 [105, 176] & --- & --- \\
+Qwen-14B & 5120 & 14.7B & 299.2 [236, 384] & 236.3 [188, 385] & 410.0 [316, 633] & 271.4 [197, 380] \\
+Qwen-32B & 5120 & 32.5B & 232.4 [205, 278] & 229.7 [183, 287] & 399.9 [321, 460] & 308.5 [239, 377] \\
+30B-MoE & 2048 & 30.5B (3.3B) & 477.3 (2.58$\times$ 3B) & 324.0 (1.82$\times$ 3B) & 414.2 (0.95$\times$ 3B) & 285.3 (1.31$\times$ 3B) \\
+\midrule
+Point verdict & --- & --- & WIDTH ($\beta_d{=}0.57$) & FIXED ($\beta_d{=}0.21$) & MIXED ($\beta_d{=}-0.11$) & MIXED ($\beta_d{=}0.40$) \\
+32B / 14B ratio & --- & --- & 0.777 [0.60, 1.04] & 0.972 [0.59, 1.35] & 0.975 [0.58, 1.33] & 1.137 [0.73, 1.70] \\
+Boot MIXED / CAP & --- & --- & 64.1\% / 0.0\% & 34.7\% / 0.0\% & 90.3\% / 0.0\% & 64.4\% / 3.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complete Entity-Binding Battery (Slices A--D) and Audit Disclosures}
+\label{app:pc06b_tables}
+
+To test entity-level binding across incompatible architectures, we evaluated four slices on the frozen pair \texttt{Llama-3.1-8B (L7)} $\leftrightarrow$ \texttt{Falcon-Mamba-7B (L20)} using a CounterFact-fitted rigid map ($N=2{,}400$ train rows, zero training on the evaluation bank of $149$ CounterFact-disjoint entities): Slice~A (cross-relation, known relations), Slice~B (held-out relations), Slice~C (surface-disjoint aliases), and Slice~D (matched same-donor-answer double-switches; Section~\ref{sec:mech_entity}). The pre-registered overall battery verdict was \textsc{Boundary} ($5/8$ slice $\times$ direction cells passing strictly zero-shot). Crucially, independent audit identified that Slices~A--C evaluated only $2\text{--}9$ unique donor entities (Slices~A/B truncated by the 120-pair cap in deterministic entity order; Slice~C limited by Llama's native recall of only $8$ alias prompts, leaving Mamba$\to$Llama Slice~C at $n=42 < 80$ pre-registered minimum), and two Mamba$\to$Llama cells (A and C) exceeded the $5\%$ Haar-5 mean gate ($6.5\%$ and $6.7\%$) due to elevated answer priors on low-diversity targets (e.g., $11/42$ items expecting \texttt{English}). Consequently, Slices~A--C are archived here for completeness and are \emph{not} cited as population-level generalisation evidence; the main-text claim rests strictly on Slice~D ($55\text{--}57$ unique entities).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete per-arm entity-binding hit rates across Slices A--D and both directions (\texttt{Llama-3.1-8B L7} $\leftrightarrow$ \texttt{Falcon-Mamba-7B L20}).} Raw zero-shot \texttt{full\_rigid} is primary; secondary transductive \texttt{\_rc} uses un-re-centred controls. $^\dagger$Below pre-registered $n \ge 80$ target; $^\ddagger$Slice~D uses crossed same-answer siblings as its wrong-donor check.}
+\label{tab:app_pc06b_all}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Direction & Slice & $n$ (clust.) & Self & Rigid & \_rc & $k{=}256$ & L0 & Wrong & Haar & Gate \\
+\midrule
+Llama $\to$ Mamba & A & 120 (5) & 78.3\% & 52.5\% & 61.7\% & 54.2\% & 28.3\% & 0.0\% & 2.2\% & PASS \\
+Llama $\to$ Mamba & B & 120 (3) & 100.0\% & 40.0\% & 45.8\% & 20.0\% & 0.0\% & 1.7\% & 0.5\% & PASS \\
+Llama $\to$ Mamba & C & 79 (3) & 62.0\% & 58.2\% & 51.9\% & 58.2\% & 0.0\% & 0.0\% & 0.0\% & PASS \\
+Llama $\to$ Mamba & D & 118 (55) & 87.3\% & 33.9\% & 37.3\% & 9.3\% & 2.5\% & 0.0\%$^\ddagger$ & 1.5\% & FAIL (ds) \\
+\addlinespace[3pt]
+Mamba $\to$ Llama & A & 120 (9) & 99.2\% & 98.3\% & 99.2\% & 81.7\% & 45.8\% & 0.0\% & 6.5\% & FAIL (Haar) \\
+Mamba $\to$ Llama & B & 120 (3) & 90.8\% & 40.8\% & 47.5\% & 40.0\% & 0.0\% & 1.7\% & 0.7\% & PASS \\
+Mamba $\to$ Llama & C & 42$^\dagger$ (2) & 81.0\% & 100.0\% & 100.0\% & 97.6\% & 26.2\% & 2.4\% & 6.7\% & FAIL (Haar) \\
+Mamba $\to$ Llama & D & 120 (57) & 85.0\% & 45.8\% & 51.7\% & 24.2\% & 4.2\% & 2.5\%$^\ddagger$ & 0.0\% & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Slice~D matched-pair double-switch summary across both directions.} Reports exact double-switch rate (both distinct donor answers elicited on the identical host prompt), at-least-one-arm switch rate, and same-output collapse rate. ``Untruncated rigid'' has rank $\le 2{,}399 < 4{,}096$ ($N{=}2{,}400$ centred anchors); because per-pair binary overlap between untruncated and $k{=}256$ outcomes was not archived and general single-arm transfer also drops sharply ($55/120 \to 29/120$), the $25.0\% \to 11.7\%$ difference is reported descriptively.}
+\label{tab:app_pc06b_sliced}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\thead{Mamba $\to$ Llama ($n{=}60$)}} & \multicolumn{3}{c}{\thead{Llama $\to$ Mamba ($n{=}59$)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\thead{Condition} & \thead{Double} & \thead{Any-1} & \thead{Same-Out} & \thead{Double} & \thead{Any-1} & \thead{Same-Out} \\
+\midrule
+Unpatched host & 0.0\% & 0.0\% & 100.0\% & 0.0\% & 0.0\% & 100.0\% \\
+Self-swap ceiling & 71.7\% & 98.3\% & 3.3\% & 76.3\% & 98.3\% & 3.4\% \\
+Untruncated rigid (0-shot) & 25.0\% & 66.7\% & 13.3\% & 6.8\% & 61.0\% & 22.0\% \\
+Untruncated rigid (re-cent., 2nd) & 31.7\% & 71.7\% & 18.3\% & 15.3\% & 59.3\% & 15.3\% \\
+$k{=}256$ (strictly 0-shot) & 11.7\% & 36.7\% & 30.0\% & 0.0\% & 18.6\% & 25.4\% \\
+$k{=}256$ (re-centred, 2nd) & 10.0\% & 50.0\% & 25.0\% & 3.4\% & 30.5\% & 15.3\% \\
+L0 embedding Procrustes & 0.0\% & 8.3\% & 55.0\% & 0.0\% & 5.1\% & 35.6\% \\
+Crossed same-answer sibling & 0.0\% & 5.0\% & 13.3\% & 0.0\% & 0.0\% & 22.0\% \\
+Haar-5 random rotation & 0.0\% & --- & 57.7\% & 0.0\% & --- & 33.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Statistical and control disclosures.} (i)~Holm--Bonferroni adjustments in the battery are applied within each slice $\times$ direction cell to raw \texttt{full\_rigid} tests; McNemar contrasts against Haar pair against \texttt{haar5\_full\_seed0} whilst the $\le 5\%$ gate uses the 5-seed mean. (ii)~Donor-clustered sign-flip permutation tests ($10{,}000$ permutations, Monte-Carlo floor $p \le 1.0\times 10^{-4}$) operate on per-arm hits ($n_{\text{clust}} = 57$ Mamba$\to$Llama, $55$ Llama$\to$Mamba), whereas pair-level double-switch exact McNemar tests ($p=6.10\times 10^{-5}$, within-cell Holm $p=1.22\times 10^{-4}$) do not cluster across recurring group entities/hosts because per-item binary double-switch vectors were not persisted. (iii)~Secondary \texttt{\_rc} comparisons used un-re-centred controls; raw zero-shot \texttt{full\_rigid} clears all Mamba$\to$Llama Slice~D gates without \texttt{\_rc}. (iv)~The CounterFact-fitted L0 embedding control lacked an independent retrieval-fidelity check, and \texttt{source\_answer\_intrusion\_rate} was $0.0\%$ across all arms including controls (low-power metric), so excluding pure answer-level transfer rests strictly on Slice~D's identical-$A_{\text{source}}$ matched-pair design.

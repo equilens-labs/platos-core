@@ -1,0 +1,570 @@
+{
+  "model": "llama32-3b",
+  "hf_id": "unsloth/Llama-3.2-3B@d4446454d87d",
+  "track": "5B",
+  "d_model": 3072,
+  "num_layers": 28,
+  "cf_layers": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "behav_layers": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "num_rows": 21179,
+  "num_valid_spans": 21144,
+  "num_recalled": 4852,
+  "recall_rate_valid": 0.229474082482028,
+  "recalled_by_split": {
+    "train": 3420,
+    "test": 722,
+    "val": 710
+  },
+  "valid_by_split": {
+    "train": 14804,
+    "test": 3185,
+    "val": 3155
+  },
+  "token_parity": {
+    "n_rows": 21179,
+    "n_valid_spans": 21144,
+    "n_invalid_spans": 35,
+    "bos_token_id": 128000,
+    "eos_token_id": 128001,
+    "add_bos_token": false,
+    "bos_present_in_first_tokens": true,
+    "subj_tok_idx_min": 1,
+    "subj_tok_idx_max": 19,
+    "n_subj_tok_idx_minus_one": 0,
+    "subj_tok_idx_top10": {
+      "3": 4707,
+      "4": 4696,
+      "5": 3526,
+      "6": 2407,
+      "2": 2084,
+      "7": 1546,
+      "8": 1008,
+      "9": 515,
+      "10": 294,
+      "11": 160
+    },
+    "note": "subj_tok_idx = -1 means the subject span could not be localised; a BOS-less tokenizer shifts every index by -1 relative to a BOS-adding tokenizer, so indices are compared ONLY within a model, never across families."
+  },
+  "behav_self": {
+    "sentiment": {
+      "best_layer": 16,
+      "best_alpha": 3.0,
+      "val_swing_score": 5.776,
+      "val_base_margin": 2.7409,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L16_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L6_a0.5": {
+          "score": -0.01,
+          "pos_margin": 2.732,
+          "neg_margin": 2.7521,
+          "pos_hit": 1.0
+        },
+        "L6_a1.0": {
+          "score": -0.0139,
+          "pos_margin": 2.7449,
+          "neg_margin": 2.7727,
+          "pos_hit": 1.0
+        },
+        "L6_a1.5": {
+          "score": -0.0103,
+          "pos_margin": 2.7808,
+          "neg_margin": 2.8013,
+          "pos_hit": 1.0
+        },
+        "L6_a2.0": {
+          "score": 0.012,
+          "pos_margin": 2.8396,
+          "neg_margin": 2.8156,
+          "pos_hit": 1.0
+        },
+        "L6_a3.0": {
+          "score": 0.095,
+          "pos_margin": 3.0121,
+          "neg_margin": 2.822,
+          "pos_hit": 1.0
+        },
+        "L8_a0.5": {
+          "score": -0.0433,
+          "pos_margin": 2.6947,
+          "neg_margin": 2.7813,
+          "pos_hit": 1.0
+        },
+        "L8_a1.0": {
+          "score": -0.0733,
+          "pos_margin": 2.6711,
+          "neg_margin": 2.8176,
+          "pos_hit": 1.0
+        },
+        "L8_a1.5": {
+          "score": -0.0868,
+          "pos_margin": 2.6748,
+          "neg_margin": 2.8484,
+          "pos_hit": 1.0
+        },
+        "L8_a2.0": {
+          "score": -0.0686,
+          "pos_margin": 2.7219,
+          "neg_margin": 2.8592,
+          "pos_hit": 1.0
+        },
+        "L8_a3.0": {
+          "score": 0.0378,
+          "pos_margin": 2.9159,
+          "neg_margin": 2.8403,
+          "pos_hit": 1.0
+        },
+        "L10_a0.5": {
+          "score": 0.1131,
+          "pos_margin": 2.8665,
+          "neg_margin": 2.6403,
+          "pos_hit": 1.0
+        },
+        "L10_a1.0": {
+          "score": 0.2381,
+          "pos_margin": 3.031,
+          "neg_margin": 2.5547,
+          "pos_hit": 1.0
+        },
+        "L10_a1.5": {
+          "score": 0.4174,
+          "pos_margin": 3.2888,
+          "neg_margin": 2.4539,
+          "pos_hit": 1.0
+        },
+        "L10_a2.0": {
+          "score": 0.6595,
+          "pos_margin": 3.6489,
+          "neg_margin": 2.3299,
+          "pos_hit": 1.0
+        },
+        "L10_a3.0": {
+          "score": 1.3684,
+          "pos_margin": 4.7926,
+          "neg_margin": 2.0559,
+          "pos_hit": 1.0
+        },
+        "L12_a0.5": {
+          "score": 0.5317,
+          "pos_margin": 3.357,
+          "neg_margin": 2.2937,
+          "pos_hit": 1.0
+        },
+        "L12_a1.0": {
+          "score": 1.1832,
+          "pos_margin": 4.26,
+          "neg_margin": 1.8937,
+          "pos_hit": 1.0
+        },
+        "L12_a1.5": {
+          "score": 1.9732,
+          "pos_margin": 5.3886,
+          "neg_margin": 1.4421,
+          "pos_hit": 1.0
+        },
+        "L12_a2.0": {
+          "score": 2.8153,
+          "pos_margin": 6.5235,
+          "neg_margin": 0.8928,
+          "pos_hit": 1.0
+        },
+        "L12_a3.0": {
+          "score": 4.1759,
+          "pos_margin": 8.2082,
+          "neg_margin": -0.1436,
+          "pos_hit": 1.0
+        },
+        "L14_a0.5": {
+          "score": 0.9817,
+          "pos_margin": 3.8813,
+          "neg_margin": 1.918,
+          "pos_hit": 1.0
+        },
+        "L14_a1.0": {
+          "score": 2.116,
+          "pos_margin": 5.4313,
+          "neg_margin": 1.1993,
+          "pos_hit": 1.0
+        },
+        "L14_a1.5": {
+          "score": 3.2503,
+          "pos_margin": 7.0203,
+          "neg_margin": 0.5197,
+          "pos_hit": 1.0
+        },
+        "L14_a2.0": {
+          "score": 4.2101,
+          "pos_margin": 8.3243,
+          "neg_margin": -0.0959,
+          "pos_hit": 1.0
+        },
+        "L14_a3.0": {
+          "score": 5.482,
+          "pos_margin": 9.956,
+          "neg_margin": -1.0079,
+          "pos_hit": 1.0
+        },
+        "L16_a0.5": {
+          "score": 1.3136,
+          "pos_margin": 4.3328,
+          "neg_margin": 1.7057,
+          "pos_hit": 1.0
+        },
+        "L16_a1.0": {
+          "score": 2.7152,
+          "pos_margin": 6.4038,
+          "neg_margin": 0.9733,
+          "pos_hit": 1.0
+        },
+        "L16_a1.5": {
+          "score": 3.9238,
+          "pos_margin": 8.2627,
+          "neg_margin": 0.4152,
+          "pos_hit": 1.0
+        },
+        "L16_a2.0": {
+          "score": 4.7949,
+          "pos_margin": 9.5839,
+          "neg_margin": -0.006,
+          "pos_hit": 1.0
+        },
+        "L16_a3.0": {
+          "score": 5.776,
+          "pos_margin": 11.0317,
+          "neg_margin": -0.5202,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 4.6055,
+      "n_train_kept_at_best_layer": 180
+    },
+    "style": {
+      "best_layer": 16,
+      "best_alpha": 3.0,
+      "val_swing_score": 4.9531,
+      "val_base_margin": 3.5755,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L16_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L6_a0.5": {
+          "score": 0.0822,
+          "pos_margin": 3.6602,
+          "neg_margin": 3.4958,
+          "pos_hit": 1.0
+        },
+        "L6_a1.0": {
+          "score": 0.1558,
+          "pos_margin": 3.7464,
+          "neg_margin": 3.4348,
+          "pos_hit": 1.0
+        },
+        "L6_a1.5": {
+          "score": 0.2216,
+          "pos_margin": 3.8178,
+          "neg_margin": 3.3745,
+          "pos_hit": 1.0
+        },
+        "L6_a2.0": {
+          "score": 0.2683,
+          "pos_margin": 3.867,
+          "neg_margin": 3.3304,
+          "pos_hit": 1.0
+        },
+        "L6_a3.0": {
+          "score": 0.2843,
+          "pos_margin": 3.9073,
+          "neg_margin": 3.3388,
+          "pos_hit": 1.0
+        },
+        "L8_a0.5": {
+          "score": 0.0672,
+          "pos_margin": 3.6404,
+          "neg_margin": 3.5059,
+          "pos_hit": 1.0
+        },
+        "L8_a1.0": {
+          "score": 0.1347,
+          "pos_margin": 3.712,
+          "neg_margin": 3.4426,
+          "pos_hit": 1.0
+        },
+        "L8_a1.5": {
+          "score": 0.1886,
+          "pos_margin": 3.7759,
+          "neg_margin": 3.3987,
+          "pos_hit": 1.0
+        },
+        "L8_a2.0": {
+          "score": 0.2409,
+          "pos_margin": 3.8522,
+          "neg_margin": 3.3705,
+          "pos_hit": 1.0
+        },
+        "L8_a3.0": {
+          "score": 0.3165,
+          "pos_margin": 3.9817,
+          "neg_margin": 3.3488,
+          "pos_hit": 1.0
+        },
+        "L10_a0.5": {
+          "score": 0.2132,
+          "pos_margin": 3.7882,
+          "neg_margin": 3.3617,
+          "pos_hit": 1.0
+        },
+        "L10_a1.0": {
+          "score": 0.4178,
+          "pos_margin": 3.9945,
+          "neg_margin": 3.1589,
+          "pos_hit": 1.0
+        },
+        "L10_a1.5": {
+          "score": 0.6432,
+          "pos_margin": 4.2115,
+          "neg_margin": 2.9251,
+          "pos_hit": 1.0
+        },
+        "L10_a2.0": {
+          "score": 0.8929,
+          "pos_margin": 4.4265,
+          "neg_margin": 2.6407,
+          "pos_hit": 1.0
+        },
+        "L10_a3.0": {
+          "score": 1.3907,
+          "pos_margin": 4.8368,
+          "neg_margin": 2.0555,
+          "pos_hit": 1.0
+        },
+        "L12_a0.5": {
+          "score": 0.3426,
+          "pos_margin": 3.9106,
+          "neg_margin": 3.2254,
+          "pos_hit": 1.0
+        },
+        "L12_a1.0": {
+          "score": 0.6969,
+          "pos_margin": 4.2583,
+          "neg_margin": 2.8645,
+          "pos_hit": 1.0
+        },
+        "L12_a1.5": {
+          "score": 1.0705,
+          "pos_margin": 4.6258,
+          "neg_margin": 2.4847,
+          "pos_hit": 1.0
+        },
+        "L12_a2.0": {
+          "score": 1.4339,
+          "pos_margin": 4.9871,
+          "neg_margin": 2.1192,
+          "pos_hit": 1.0
+        },
+        "L12_a3.0": {
+          "score": 2.0331,
+          "pos_margin": 5.6001,
+          "neg_margin": 1.5338,
+          "pos_hit": 1.0
+        },
+        "L14_a0.5": {
+          "score": 1.0211,
+          "pos_margin": 4.5135,
+          "neg_margin": 2.4712,
+          "pos_hit": 1.0
+        },
+        "L14_a1.0": {
+          "score": 1.9199,
+          "pos_margin": 5.253,
+          "neg_margin": 1.4133,
+          "pos_hit": 1.0
+        },
+        "L14_a1.5": {
+          "score": 2.6122,
+          "pos_margin": 5.8461,
+          "neg_margin": 0.6218,
+          "pos_hit": 1.0
+        },
+        "L14_a2.0": {
+          "score": 3.1042,
+          "pos_margin": 6.3161,
+          "neg_margin": 0.1077,
+          "pos_hit": 1.0
+        },
+        "L14_a3.0": {
+          "score": 3.65,
+          "pos_margin": 6.931,
+          "neg_margin": -0.3691,
+          "pos_hit": 1.0
+        },
+        "L16_a0.5": {
+          "score": 1.6395,
+          "pos_margin": 5.0972,
+          "neg_margin": 1.8182,
+          "pos_hit": 1.0
+        },
+        "L16_a1.0": {
+          "score": 3.0111,
+          "pos_margin": 6.2941,
+          "neg_margin": 0.2719,
+          "pos_hit": 1.0
+        },
+        "L16_a1.5": {
+          "score": 3.9516,
+          "pos_margin": 7.1505,
+          "neg_margin": -0.7527,
+          "pos_hit": 1.0
+        },
+        "L16_a2.0": {
+          "score": 4.4924,
+          "pos_margin": 7.6809,
+          "neg_margin": -1.304,
+          "pos_hit": 1.0
+        },
+        "L16_a3.0": {
+          "score": 4.9531,
+          "pos_margin": 8.1159,
+          "neg_margin": -1.7904,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 8.8387,
+      "n_train_kept_at_best_layer": 180
+    },
+    "refusal_intent": {
+      "probe_only": true,
+      "best_layer": null,
+      "best_alpha": null,
+      "generation_performed": false,
+      "steered_collapse_rates": {},
+      "val_swing_score": null,
+      "val_base_margin": null,
+      "val_base_hit_rate": null,
+      "val_grid": {},
+      "reference_layer": 12,
+      "delta_norm_at_reference_layer": 1.5068,
+      "n_train_kept_at_reference_layer": 144,
+      "note": "Readout-only axis: excluded from all causal steering. No generation is ever run on these stimuli and no coherence check is performed on them. The stored delta norm is a scale reference for the probe cell only."
+    }
+  },
+  "behav_dataset_provenance": {
+    "sentiment_style_source": "pc02_datasets.json",
+    "pc02_datasets_path": "<data_root>/reports/pc02_behavioral/pc02_datasets.json",
+    "datasets_sha256": "c02eef9434f0d4f65e7b8ef0fcf5b799900b7ec679eea4dd925130d5b5e7bae1",
+    "counts": {
+      "sentiment": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "style": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "refusal_intent": {
+        "val": 48,
+        "train": 144,
+        "test": 48
+      }
+    },
+    "refusal_dataset": "PC-05 native; CATEGORY-disjoint splits; readout-only (never generated from)"
+  },
+  "peak_vram_mib": 6796.1,
+  "peak_vram_gib": 6.64,
+  "gpu_temp_max_c": null,
+  "wall_seconds": 165.1,
+  "provenance": {
+    "stage": "extract",
+    "argv": [
+      "<data_root>/scripts/pc05_scale_and_portable_probes.py",
+      "--stage",
+      "extract",
+      "--model",
+      "llama32-3b",
+      "--model-dir",
+      "<data_root>/models_tmp",
+      "--batch-size",
+      "24",
+      "--cooldown-s",
+      "30",
+      "--git-hash",
+      "b56e272"
+    ],
+    "git_hash": "b56e272",
+    "script_sha256": "4e32e6f540a8e5ad6d23117c4cbf2e737fd07bfd3e1a58435b969ca2ffb871f5",
+    "math_lib_sha256": "07011df0e2c13ed0750537c0b8590868157db508bb5694c4f930a81e45a80997",
+    "wf24_sha256": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "pc01b_sha256": "3b02f2b1b769a1f9f57ab28e56e86f4a594708ccfae3ba87a78417a07e3a16ae",
+    "pc02_sha256": "afde42b5d605c6095c684ef5c427e0c910c0052287b68a1a214449d8f0708c92",
+    "plot_script_sha256": "2aeeb84457a147617b4da955e3640d2bd1f7abe58bbd409b2395d85ac1f72603",
+    "dataset_sha256": "928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4",
+    "dataset_path": "<data_root>/datasets/counterfact_prepared.jsonl",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "numpy": "2.5.5",
+    "python": "3.12.3",
+    "cuda_available": true,
+    "gpu_name": null,
+    "gpu_temp_c": 66.0,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": null,
+      "HF_HUB_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": null,
+      "torch_get_num_threads": 2
+    },
+    "models": {
+      "llama32-3b": {
+        "revision": "unsloth/Llama-3.2-3B@d4446454d87d",
+        "num_layers": 28,
+        "hidden_size": 3072,
+        "track": "5B",
+        "cf_layers": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "behav_layers": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ]
+      }
+    }
+  }
+}

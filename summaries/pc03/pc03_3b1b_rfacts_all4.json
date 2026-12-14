@@ -1,0 +1,432 @@
+{
+  "schema_version": "pc03_3b1b_rfacts_all4_v1",
+  "seed": 20261205,
+  "peak_vram_gib": 16.99,
+  "elapsed_s": 997.2,
+  "provenance": {
+    "argv": [
+      "<data_root>/scripts/pc03_3b1b_rfacts_all4.py"
+    ],
+    "git_hash": "unknown",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "gpu_temp_c": "67",
+    "models": {
+      "llama31-8b": {
+        "path": "<data_root>/models/llama31-8b",
+        "arch": [
+          "LlamaForCausalLM"
+        ],
+        "hidden_size": 4096,
+        "num_layers": 32,
+        "config_sha256": "54acfad3cffe0576"
+      },
+      "mistral-7b-v03": {
+        "path": "<data_root>/models/mistral-7b-v03",
+        "arch": [
+          "MistralForCausalLM"
+        ],
+        "hidden_size": 4096,
+        "num_layers": 32,
+        "config_sha256": "affafc6478ec0fd0"
+      },
+      "qwen25-7b": {
+        "path": "<data_root>/models/qwen25-7b",
+        "arch": [
+          "Qwen2ForCausalLM"
+        ],
+        "hidden_size": 3584,
+        "num_layers": 28,
+        "config_sha256": "267ce68584c5f24c"
+      }
+    }
+  },
+  "holm_p_rc_vs_haar5": {
+    "mistral-7b-v03_to_llama31-8b": 0.0078125,
+    "qwen25-7b_to_llama31-8b": 0.0078125,
+    "qwen25-7b_to_mistral-7b-v03": 0.0078125,
+    "llama31-8b_to_qwen25-7b": 0.0078125
+  },
+  "pairs": {
+    "mistral-7b-v03_to_llama31-8b": {
+      "best_fla": 5,
+      "best_flb": 5,
+      "test_n": 180,
+      "self_at_flb": 1.0,
+      "raw_full": 0.9222,
+      "raw_collapse": 0.0778,
+      "rc_full": 1.0,
+      "rc_collapse": 0.0,
+      "rc_k256": 0.8,
+      "rc_k256_collapse": 0.0,
+      "haar5_full": 0.1256,
+      "haar5_k256": 0.1133,
+      "shuf_validated": 0.0056,
+      "cluster_stats_rc_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 1.0,
+        "mean_b": 0.12555555555555556,
+        "diff": 0.8744444444444444,
+        "cluster_mean_diff": 0.8795454002389486,
+        "ci95_lo": 0.7421884556574923,
+        "ci95_hi": 0.9661214419704754,
+        "p_perm_two_sided": 0.00390625,
+        "p_perm_one_sided_gt0": 0.001953125
+      },
+      "cluster_stats_k256_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 0.8,
+        "mean_b": 0.11333333333333333,
+        "diff": 0.6866666666666668,
+        "cluster_mean_diff": 0.6289886137359255,
+        "ci95_lo": 0.3633778272154245,
+        "ci95_hi": 0.8855847176079735,
+        "p_perm_two_sided": 0.015625,
+        "p_perm_one_sided_gt0": 0.0078125
+      },
+      "samples_rc": [
+        {
+          "donor_id": "b_6_68",
+          "recip_id": "b_1_71",
+          "expected": 7,
+          "native": 2,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 7.5
+        },
+        {
+          "donor_id": "b_9_60",
+          "recip_id": "b_5_73",
+          "expected": 6,
+          "native": 2,
+          "got_digit": 6,
+          "gen": "6\n\n# case",
+          "ld": 7.875
+        },
+        {
+          "donor_id": "b_4_73",
+          "recip_id": "b_1_68",
+          "expected": 7,
+          "native": 4,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 6.0
+        },
+        {
+          "donor_id": "b_9_71",
+          "recip_id": "b_8_72",
+          "expected": 7,
+          "native": 6,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 6.0
+        },
+        {
+          "donor_id": "b_4_67",
+          "recip_id": "b_2_76",
+          "expected": 7,
+          "native": 5,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 7.125
+        },
+        {
+          "donor_id": "b_3_71",
+          "recip_id": "b_0_75",
+          "expected": 7,
+          "native": 4,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 6.875
+        }
+      ]
+    },
+    "qwen25-7b_to_llama31-8b": {
+      "best_fla": 6,
+      "best_flb": 5,
+      "test_n": 180,
+      "self_at_flb": 1.0,
+      "raw_full": 1.0,
+      "raw_collapse": 0.0,
+      "rc_full": 1.0,
+      "rc_collapse": 0.0,
+      "rc_k256": 0.9833,
+      "rc_k256_collapse": 0.0,
+      "haar5_full": 0.1433,
+      "haar5_k256": 0.1033,
+      "shuf_validated": 0.0056,
+      "cluster_stats_rc_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 1.0,
+        "mean_b": 0.1433333333333333,
+        "diff": 0.8566666666666666,
+        "cluster_mean_diff": 0.8796347381864623,
+        "ci95_lo": 0.7946198156682027,
+        "ci95_hi": 0.9338117837459539,
+        "p_perm_two_sided": 0.00390625,
+        "p_perm_one_sided_gt0": 0.001953125
+      },
+      "cluster_stats_k256_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 0.9833333333333333,
+        "mean_b": 0.10333333333333335,
+        "diff": 0.8799999999999999,
+        "cluster_mean_diff": 0.8867180259076811,
+        "ci95_lo": 0.8172440778341795,
+        "ci95_hi": 0.9408819804989238,
+        "p_perm_two_sided": 0.00390625,
+        "p_perm_one_sided_gt0": 0.001953125
+      },
+      "samples_rc": [
+        {
+          "donor_id": "b_5_68",
+          "recip_id": "b_1_60",
+          "expected": 4,
+          "native": 0,
+          "got_digit": 4,
+          "gen": "4\n\n# case",
+          "ld": 9.375
+        },
+        {
+          "donor_id": "b_3_61",
+          "recip_id": "b_8_76",
+          "expected": 0,
+          "native": 5,
+          "got_digit": 0,
+          "gen": "0\n\n# case",
+          "ld": 7.375
+        },
+        {
+          "donor_id": "b_7_71",
+          "recip_id": "b_4_60",
+          "expected": 8,
+          "native": 5,
+          "got_digit": 8,
+          "gen": "8\n\n# case",
+          "ld": 8.25
+        },
+        {
+          "donor_id": "b_7_72",
+          "recip_id": "b_9_71",
+          "expected": 6,
+          "native": 8,
+          "got_digit": 6,
+          "gen": "6\n\n# case",
+          "ld": 7.375
+        },
+        {
+          "donor_id": "b_1_61",
+          "recip_id": "b_0_62",
+          "expected": 4,
+          "native": 3,
+          "got_digit": 4,
+          "gen": "4\n\n# case",
+          "ld": 6.0
+        },
+        {
+          "donor_id": "b_3_65",
+          "recip_id": "b_2_68",
+          "expected": 4,
+          "native": 3,
+          "got_digit": 4,
+          "gen": "4\n\n# case",
+          "ld": 5.5
+        }
+      ]
+    },
+    "qwen25-7b_to_mistral-7b-v03": {
+      "best_fla": 6,
+      "best_flb": 5,
+      "test_n": 180,
+      "self_at_flb": 1.0,
+      "raw_full": 1.0,
+      "raw_collapse": 0.0,
+      "rc_full": 1.0,
+      "rc_collapse": 0.0,
+      "rc_k256": 0.9444,
+      "rc_k256_collapse": 0.05,
+      "haar5_full": 0.1122,
+      "haar5_k256": 0.0778,
+      "shuf_validated": 0.0167,
+      "cluster_stats_rc_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 1.0,
+        "mean_b": 0.11222222222222224,
+        "diff": 0.8877777777777779,
+        "cluster_mean_diff": 0.8703703703703703,
+        "ci95_lo": 0.7380281690140845,
+        "ci95_hi": 1.0,
+        "p_perm_two_sided": 0.00390625,
+        "p_perm_one_sided_gt0": 0.001953125
+      },
+      "cluster_stats_k256_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 0.9444444444444444,
+        "mean_b": 0.07777777777777778,
+        "diff": 0.8666666666666667,
+        "cluster_mean_diff": 0.8111604938271605,
+        "ci95_lo": 0.6999836601307189,
+        "ci95_hi": 0.9686498237367802,
+        "p_perm_two_sided": 0.0078125,
+        "p_perm_one_sided_gt0": 0.00390625
+      },
+      "samples_rc": [
+        {
+          "donor_id": "b_6_77",
+          "recip_id": "b_9_63",
+          "expected": 5,
+          "native": 8,
+          "got_digit": 5,
+          "gen": "5\n\n#",
+          "ld": 7.75
+        },
+        {
+          "donor_id": "b_3_66",
+          "recip_id": "b_8_73",
+          "expected": 2,
+          "native": 7,
+          "got_digit": 2,
+          "gen": "2\n\n#",
+          "ld": 8.0
+        },
+        {
+          "donor_id": "b_3_65",
+          "recip_id": "b_0_62",
+          "expected": 6,
+          "native": 3,
+          "got_digit": 6,
+          "gen": "6\n\n#",
+          "ld": 4.062
+        },
+        {
+          "donor_id": "b_4_70",
+          "recip_id": "b_0_71",
+          "expected": 8,
+          "native": 4,
+          "got_digit": 8,
+          "gen": "8\n\n#",
+          "ld": 4.062
+        },
+        {
+          "donor_id": "b_1_73",
+          "recip_id": "b_3_69",
+          "expected": 5,
+          "native": 7,
+          "got_digit": 5,
+          "gen": "5\n\n#",
+          "ld": 7.438
+        },
+        {
+          "donor_id": "b_9_68",
+          "recip_id": "b_2_60",
+          "expected": 7,
+          "native": 0,
+          "got_digit": 7,
+          "gen": "7\n\n#",
+          "ld": 7.375
+        }
+      ]
+    },
+    "llama31-8b_to_qwen25-7b": {
+      "best_fla": 13,
+      "best_flb": 6,
+      "test_n": 180,
+      "self_at_flb": 1.0,
+      "raw_full": 0.9389,
+      "raw_collapse": 0.0,
+      "rc_full": 1.0,
+      "rc_collapse": 0.0,
+      "rc_k256": 0.9389,
+      "rc_k256_collapse": 0.0,
+      "haar5_full": 0.0867,
+      "haar5_k256": 0.1078,
+      "shuf_validated": 0.0167,
+      "cluster_stats_rc_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 1.0,
+        "mean_b": 0.08666666666666667,
+        "diff": 0.9133333333333333,
+        "cluster_mean_diff": 0.8899880875027074,
+        "ci95_lo": 0.7986676867278704,
+        "ci95_hi": 0.9864737563650606,
+        "p_perm_two_sided": 0.00390625,
+        "p_perm_one_sided_gt0": 0.001953125
+      },
+      "cluster_stats_k256_vs_haar5": {
+        "n": 180,
+        "n_clusters": 9,
+        "mean_a": 0.9388888888888889,
+        "mean_b": 0.10777777777777776,
+        "diff": 0.8311111111111111,
+        "cluster_mean_diff": 0.7638026690658271,
+        "ci95_lo": 0.6399748427672958,
+        "ci95_hi": 0.9568239755273722,
+        "p_perm_two_sided": 0.0078125,
+        "p_perm_one_sided_gt0": 0.00390625
+      },
+      "samples_rc": [
+        {
+          "donor_id": "b_5_63",
+          "recip_id": "b_4_70",
+          "expected": 8,
+          "native": 7,
+          "got_digit": 8,
+          "gen": "8\n\n# case",
+          "ld": 7.0
+        },
+        {
+          "donor_id": "b_4_71",
+          "recip_id": "b_2_61",
+          "expected": 3,
+          "native": 1,
+          "got_digit": 3,
+          "gen": "3\n\n# case",
+          "ld": 7.125
+        },
+        {
+          "donor_id": "b_6_75",
+          "recip_id": "b_8_74",
+          "expected": 7,
+          "native": 9,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 6.75
+        },
+        {
+          "donor_id": "b_4_74",
+          "recip_id": "b_2_64",
+          "expected": 7,
+          "native": 5,
+          "got_digit": 7,
+          "gen": "7\n\n# case",
+          "ld": 8.375
+        },
+        {
+          "donor_id": "b_4_77",
+          "recip_id": "b_8_70",
+          "expected": 0,
+          "native": 4,
+          "got_digit": 0,
+          "gen": "0\n\n# case",
+          "ld": 6.875
+        },
+        {
+          "donor_id": "b_8_68",
+          "recip_id": "b_7_68",
+          "expected": 6,
+          "native": 5,
+          "got_digit": 6,
+          "gen": "6\n\n# case",
+          "ld": 6.75
+        }
+      ]
+    }
+  }
+}

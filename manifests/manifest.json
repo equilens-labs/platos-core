@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "description": "SHA-256 integrity manifest for manifests/ (compatible with platos_core.artifacts.verify_manifest).",
+  "files": {
+    "counterfact_split_indices.json": "b98a33bd127e3e951d0f6de619860db75d12c7ebcde1c3149fbde9129e11a3e6",
+    "pinned_models.json": "e9769d50dc5e1ad33ba5585ca82de7a7c326a92da0cde5c280fe4dd71cb7056d"
+  },
+  "entries": {
+    "counterfact_split_indices.json": {
+      "path": "manifests/counterfact_split_indices.json",
+      "sha256": "b98a33bd127e3e951d0f6de619860db75d12c7ebcde1c3149fbde9129e11a3e6",
+      "bytes": 3332505
+    },
+    "pinned_models.json": {
+      "path": "manifests/pinned_models.json",
+      "sha256": "e9769d50dc5e1ad33ba5585ca82de7a7c326a92da0cde5c280fe4dd71cb7056d",
+      "bytes": 12522
+    }
+  }
+}

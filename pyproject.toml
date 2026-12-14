@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platos-core"
+version = "0.1.0"
+description = "Plato's Core: closed-form rigid Procrustes alignment, canonical Core_256 hub, and reproducibility package across 19 models, 7 neural architectures, ~66x scale, and zero-text Wikidata5M."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Jordi Arranz-Garcia", email = "jo@equilens.io" },
+]
+keywords = [
+    "mechanistic-interpretability",
+    "representation-alignment",
+    "generalized-procrustes",
+    "state-space-models",
+    "mixture-of-experts",
+    "masked-diffusion",
+    "knowledge-graphs",
+    "causal-interchange",
+    "large-language-models",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/equilens-labs/platos-core"
+Repository = "https://github.com/equilens-labs/platos-core"
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8"]
+gpu = ["torch>=2.5", "transformers>=4.48"]
+dev = ["pytest>=7.4", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

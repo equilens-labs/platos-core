@@ -1,0 +1,81 @@
+\section{Zero-Text Symbolic Knowledge Graph and Sheaf Diagnostics}
+\label{app:pc17_symbolic}
+
+This appendix provides the complete audited provenance, geometric retrieval matrices, causal arm breakdowns, pre-registration gate audit, and companion sheaf-holonomy diagnostics for Section~\ref{sec:univ_symbolic} (Phases~17, 17b, and Diagnostic~6b).
+
+\subsection{Zero-Text Subgraph Provenance and Transductive Scope}
+We anchored CounterFact subjects deterministically to Wikidata5M \citep{wang2021kepler} (\texttt{intfloat/\allowbreak wikidata5m} at pinned commit \texttt{6b2b0967}; Wikipedia text archive \texttt{wikidata5m\_text.txt.gz} strictly excluded prior to staging). Of $20{,}342$ unique CounterFact subjects, $20{,}007$ matched initially ($19{,}900$ unique alias, $101$ triple-verified, $6$ triple-tiebreak using target strings solely to disambiguate Wikidata IDs before discarding all strings [$0.03\%$]; $68$ ambiguous rejected and $267$ unmatched, accounting for all $20{,}342$ subjects); dropping $8$ cross-split QID collisions and $8$ degree-$<2$ anchors left $19{,}991$ ($98.3\%$) anchored subjects. A hard pre-embedding assertion verified zero text keys on every anchor record.
+
+The bounded subgraph contains $E = 55{,}432$ opaque integer entities and $R = 410$ relations across two regimes: \textbf{Regime~A} ($249{,}000$ training triples + $1{,}000$ held-out link-prediction triples) and \textbf{Regime~B} ($134{,}543$ training triples + $1{,}000$ link-prediction triples with $100\%$ of all 33 CounterFact target relations deleted, verified \texttt{regime\_b\_cf\_relations\_remaining = 0}). After intersecting valid subject spans across all five cached neural architectures and applying train-only $5\times$ median outlier filtering (accounting for the $801$ anchors removed between $19{,}991$ and $19{,}190$), the strictly entity-disjoint split comprises $13{,}425$ train, $2{,}883$ validation, and $2{,}882$ test anchor entities ($\text{train}\cap\text{val}=\text{train}\cap\text{test}=\text{val}\cap\text{test}=\emptyset$). Note that CounterFact itself derives from ParaRel/Wikidata; while our graph donor uses zero text strings, test entities appear in the transductive graph and share Wikidata provenance.
+
+Symbolic coordinates were computed in two ways: (1)~complex unit-circle RotatE \citep{sun2019rotate} ($d_{\mathbb{C}} = 256$, realified $512$-D, 3 seeds $\{42,43,44\}$, achieving held-out link-prediction MRR $0.639\text{--}0.648$ / Hits@10 $77.5\%\text{--}78.5\%$ in Regime~A and $0.558\text{--}0.564$ / $66.4\%\text{--}67.6\%$ in Regime~B); and (2)~parameter-free, zero-SGD spectral SVD (\texttt{S\_Spec}) built from sparse entity-by-context shifted positive pointwise mutual information (SPPMI) factorised via deterministic 64-bit Halko--Martinsson--Tropp randomised SVD \citep{levy2014neural,halko2011finding} ($\dim = 256$). As standard in knowledge-graph embedding benchmarks, graph embedding is \emph{transductive}: all $55{,}432$ integer nodes appear in the zero-text training graph, while every PCA basis, outlier bound, orthogonal rotation $R \in O(256)$, validation rank $k^* = 256$, Ridge regulariser $\lambda$, and patching scale $\alpha$ is estimated strictly on the $13{,}425$ training anchors (and $2{,}883$ validation anchors) with zero access to held-out test activations. Purely inductive embedding of nodes absent from the graph remains untested.
+
+\subsection{Held-Out Geometric Retrieval and Causal Arm Statistics}
+Every retrieval and causal arm is benchmarked against a strict relation- and degree-quartile-stratified entity permutation null (\texttt{C\_perm\_strat}: $100\%$ within-relation rate, $0$ fixed points, $95.5\%$ train / $91.0\%$ test degree-quartile stratified), alongside unstratified permutation (\texttt{C\_perm}) and matched-rank isotropic Gaussian (\texttt{C\_iso}) controls. Tables~\ref{tab:app_pc17_retrieval} and~\ref{tab:app_pc17_causal} report the full $k=256$ retrieval and blind-test ($n=500$) causal matrices across all architectures and arms, using exact centred subspace-preserving patching ($h_{\text{new}} = \mu_B + c_A^{\perp} + \alpha \sigma_B \hat{z}_B B^\top$, zero $\mu_B$ double-counting; validation-locked $\alpha = 1.2$ on Llama, Qwen, and Falcon-Mamba, $\alpha = 1.0$ on Mistral).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{PC-17 held-out geometric retrieval ($k=256$, $n=2{,}882$ unseen entities, rigid $O(256)$ vs.\ validation-tuned Ridge-Affine).} Cross-domain similarity local scaling (CSLS, $k_{\text{csls}}=10$) full-pool and within-relation (W-R) top-1 and top-5 accuracy across five neural architectures; rigid $O(256)$ beats Ridge-Affine on W-R@5 across all five models and both regimes ($20/20$).}
+\label{tab:app_pc17_retrieval}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+\thead{Source} & \thead{Reg.} & \thead{Full R@1} & \thead{Full R@5} & \thead{Cos} & \thead{W-R@1} & \thead{W-R@5} & \thead{Aff.\ W-R@5} \\
+\midrule
+RotatE (5-model mean)      & A & 13.8\% & 35.3\% & 0.359 & 25.6\% & \textbf{54.5\%} & 48.0\% \\
+Zero-SGD SVD (5-model)     & A & 15.7\% & 36.6\% & 0.377 & 26.6\% & \textbf{53.6\%} & 49.7\% \\
+Zero-SGD SVD (5-model)     & B &  7.6\% & 21.6\% & 0.306 & 17.1\% & \textbf{41.8\%} & 38.3\% \\
+RotatE (5-model mean)      & B &  4.7\% & 14.9\% & 0.220 & 11.6\% & \textbf{32.4\%} & 24.3\% \\
+\addlinespace[3pt]
+Stratified null            & A/B & 0.6/0.4\% & 2.9/1.9\% & .20/.12 & 1.3/1.4\% & 6.7/6.7\% & 6.6/6.5\% \\
+Global perm / Iso.         & A & 0.1/0.0\% & 0.2/0.1\% & .00/.00 & 1.1/1.2\% & 5.8/5.9\% & 5.7/5.8\% \\
+Neural ceiling (3-core)    & --- & 91.2\% & 95.7\% & 0.713 & 93.7\% & 98.0\% & --- \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\scriptsize $^\dagger$Paired McNemar tests for Arm~2s-aff vs.\ Arm~2s were not archived. $^\ddagger$Regime~B (RotatE embedding, $114{,}457$ target-relation triples deleted) is tested against the displayed Regime~A stratified null; Holm adjustment over the original 3 Transformers moves Mistral from $p=0.040$ to $0.080$ (leaving Qwen $p_{\text{Holm}}=0.0045$ and post-hoc Mamba $p=1.5\times 10^{-5}$ below $0.05$).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete PC-17 and PC-17b blind-test causal patching arms ($n=500$ matched swaps).} Unadjusted exact McNemar $p$-values (all Holm-adjusted $p \le 1.2\times 10^{-19}$ for RotatE and $\le 5.0\times 10^{-12}$ for zero-SGD SVD) and two-way cluster bootstrap 95\% confidence intervals (1,000 resamples, in pp) compare each primary symbolic arm against \texttt{C\_perm\_strat}. Falcon-Mamba-7B ran in post-hoc extension PC-17b under identical val-locked, uncached SSM settings.}
+\label{tab:app_pc17_causal}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Arm (Rigid $O(256)$ unless noted) & Llama-8B (L7) & Mistral-7B (L9) & Qwen-7B (L12) & Mamba-7B (L20)$^*$ \\
+\midrule
+Arm 0: Unpatched baseline          &  0.0\% &  0.0\% &  0.0\% &  0.0\% \\
+Arm 1: Neural $N_2\to N_1$ ceiling & 34.0\% & 30.2\% & 21.8\% & 32.0\% \\
+\addlinespace[2.5pt]
+Arm 2a: RotatE Rigid $O(256)$      & 26.0\% & 22.6\% & 15.4\% & 24.2\% \\
+\quad vs.\ strat.\ ($p$, CI pp) & $3.5\text{e-}22$ $[+13.0,+27.2]$ & $9.4\text{e-}20$ $[+11.0,+24.0]$ & $6.1\text{e-}20$ $[+8.7,+19.9]$ & $1.3\text{e-}27$ $[+13.5,+27.6]$ \\
+Arm 2b: RotatE Ridge-Affine        & 28.2\% ($p{=}0.19$) & 20.4\% ($p{=}0.10$) & 17.4\% ($p{=}0.13$) & --- \\
+Arm 2s: Zero-SGD SVD Rigid         & 21.2\% & 16.0\% & 14.8\% & 22.6\% \\
+\quad vs.\ strat.\ ($p$, CI pp) & $7.5\text{e-}15$ $[+8.3,+22.0]$ & $5.0\text{e-}12$ $[+5.6,+16.2]$ & $4.2\text{e-}18$ $[+8.1,+18.8]$ & $9.5\text{e-}24$ $[+12.8,+26.1]$ \\
+Arm 2s-aff: Zero-SGD SVD Affine$^\dagger$ & 25.0\% & 19.6\% & 17.4\% & --- \\
+Arm 2c: Regime B (RotatE, 0\% rels)$^\ddagger$ & 8.2\% ($p{=}0.22$) & 8.4\% ($p{=}0.040$) & 5.0\% ($p{=}0.0015$) & 10.0\% ($p{=}1.5\text{e-}5$) \\
+Arm 3: 21-D $L_{\mathcal{F}}$ bus  & 5.0\% & 2.4\% & 2.6\% & --- \\
+\addlinespace[2.5pt]
+Arm 4a: Global perm (\texttt{C\_perm}) & 1.8\% & 1.6\% & 0.4\% & --- \\
+Arm 4b: Stratified null            & 6.2\% & 5.4\% & 1.6\% & 3.8\% \\
+Arm 5: Mean ablation               & 2.0\% & 1.4\% & 0.0\% & 1.4\% \\
+Generation collapse (Arm 2a / 2s)  & 0.0 / 0.0\% & 0.0 / 0.0\% & 0.4 / 0.2\% & 0.0 / 0.0\% \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\scriptsize $^\dagger$Paired McNemar tests for Arm~2s-aff vs.\ Arm~2s were not archived. $^\ddagger$Regime~B (RotatE embedding, $114{,}457$ target-relation triples deleted) is tested against the displayed Regime~A stratified null; Holm adjustment over the original 3 Transformers moves Mistral from $p=0.040$ to $0.080$ (leaving Qwen $p_{\text{Holm}}=0.0045$ and post-hoc Mamba $p=1.5\times 10^{-5}$ below $0.05$).}
+\end{table}
+
+\subsection{Pre-Registered Decision-Matrix Audit and Companion Sheaf Diagnostics}
+\paragraph{Untouched automated verdict audit.}
+In the pre-registered 3-Transformer decision tree, the untouched script emitted \texttt{TIER\_3\_GEOMETRIC\_MIRAGE} even though all three Transformers cleared five of six causal Tier-1 clauses ($70.6\%\text{--}76.5\%$ of neural ceiling, Holm $p \le 1.2\times 10^{-19}$ vs.\ \texttt{C\_perm\_strat}, $p \le 1.3\times 10^{-23}$ vs.\ mean ablation, $\le 0.4\%$ collapse). The sole missed causal clause on Llama and Mistral was the literal $>5.0\times$ ratio over \texttt{C\_perm\_strat} (both achieved $4.19\times$, whereas Qwen cleared at $9.63\times$; $5\times 6.2\% = 31.0\%$ sits at $91\%$ of Llama's $34.0\%$ neural ceiling), while geometric Tier~1 narrowly missed $1.35\times$ triangle holonomy ($0.605$ vs.\ $0.594$) and RotatE's uniform participating count sat at $21$ vs.\ $24$ (zero-SGD SVD cleared at $25$). On post-hoc Falcon-Mamba-7B, both RotatE ($6.37\times$) and zero-SGD SVD ($5.95\times$) cleared the $>5.0\times$ ratio outright.
+
+\paragraph{Sheaf holonomy, rank ordering, and reviewer-trap falsification (Diagnostic~6b).}
+Closed-loop triangle holonomy at $k=256$ places both RotatE ($\varepsilon_{\text{hol}}=0.605$, median eigenangle $21.5^\circ$, round-trip cosine $0.805$) and zero-SGD SVD ($0.606$, $21.6^\circ$, $0.810$) cleanly between neural-only triangles ($0.440$, $7.3^\circ$, $0.916$) and \texttt{C\_perm\_strat} ($0.695$, $33.3^\circ$, $0.718$). In the 4-node Connection Laplacian $L_{\mathcal{F}}$ with symbolic participation gate $p_{S,m} \ge 0.125$, uniform weighting isolates $21$ (RotatE) and $25$ (zero-SGD SVD) ultra-flat cross-paradigm modes beneath the 1st-percentile \texttt{C\_perm\_strat} threshold ($\tau = 0.001284$) versus $9$ for \texttt{C\_perm\_strat} and $0$ for \texttt{C\_perm}. In PC-17b Check~A on Llama-3.1-8B ($n=500$), ordering dimensions by $L_{\mathcal{F}}$ outperforms PCA ordering at compact ranks ($r=21$: $4.2\%$ vs.\ $2.0\%$, $p=0.0074$; $r=64$: $13.0\%$ vs.\ $8.2\%$, $p=3.9\times 10^{-4}$), before PCA catches up at $r=128$ ($19.0\%$ vs.\ $20.2\%$, $p=0.45$) and parity holds through $r=256$ ($26.8\%$ vs.\ $26.0\%$, $p=0.57$; zero-SGD SVD shows the same $r=21\text{--}64$ sheaf lead: $5.2\%$ vs.\ $1.8\%$ and $14.2\%$ vs.\ $9.4\%$).
+
+Finally, companion neural-sheaf trap diagnostics (Diagnostic~6b) confirm two cautions against aggressive low-rank truncation: (1)~truncating $\Core{256}$ down to a 128-D sheaf subspace raises held-out regression $R^2$ by $+9.7\text{--}10.7$ percentage points across 5-way and 11-model graphs, \emph{yet significantly degrades live causal entity flips} on Mistral$\to$Llama ($38.60\% \to 30.80\%$, $-7.80$ percentage points, $p=2.7\times 10^{-7}$) and Qwen$\to$Llama ($35.79\% \to 29.26\%$, $-6.53$ percentage points, $p=3.1\times 10^{-6}$); and (2)~widening the neural fiber from $k=256$ to $k=512$ expands flat modes ($\lambda < 0.05$) from $180$ to $292$ on 7B--32B dense models, $184$ to $306$ on the 5-way cross-architecture graph, and $218$ to $404$ on the 3-way Transformer core, refuting any intrinsic $\sim 128$-D ceiling and justifying $\Core{256}$ for causal transport.

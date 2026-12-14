@@ -1,0 +1,93 @@
+% ============================================================================
+% Shared Non-Layout Preamble (preserves stock unmodified tmlr.sty 100%)
+% ============================================================================
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+
+% Cohesive Swiss Minimalist palette (matching vector figures 1:1)
+\definecolor{swissgraphite}{RGB}{39,39,42}    % #27272A
+\definecolor{swisscobalt}{RGB}{37,99,235}     % #2563EB
+\definecolor{swisscobaltd}{RGB}{29,78,216}    % #1D4ED8
+\definecolor{swisscrimson}{RGB}{225,29,72}    % #E11D48
+\definecolor{slateink}{RGB}{82,82,91}         % #52525B
+\definecolor{softbg}{RGB}{244,244,245}        % #F4F4F5
+\definecolor{softborder}{RGB}{203,213,225}    % #CBD5E1
+\definecolor{cardbg}{RGB}{248,250,252}        % #F8FAFC
+\definecolor{cardborder}{RGB}{226,232,240}    % #E2E8F0
+\definecolor{theadbg}{RGB}{238,242,247}       % #EEF2F7
+
+% Subtle card container inside figure/table floats (does not alter tmlr.sty page geometry)
+\newsavebox{\paperboxcontent}
+\newenvironment{paperbox}{%
+  \begin{lrbox}{\paperboxcontent}%
+  \begin{minipage}{\dimexpr\linewidth-14pt\relax}\centering
+}{%
+  \end{minipage}\end{lrbox}%
+  \setlength{\fboxsep}{6pt}%
+  \setlength{\fboxrule}{0.5pt}%
+  \noindent\fcolorbox{cardborder}{cardbg}{\usebox{\paperboxcontent}}%
+}
+
+\iftmlrpreprint
+  \hypersetup{
+    colorlinks=true,
+    linkcolor=swisscobaltd,
+    citecolor=swisscobaltd,
+    urlcolor=swisscobaltd,
+    pdftitle={Plato's Core: Causal Representational Convergence Across Architectures and Scale},
+    pdfauthor={Jordi Arranz-Garcia}
+  }
+\else
+  \hypersetup{
+    colorlinks=true,
+    linkcolor=swisscobaltd,
+    citecolor=swisscobaltd,
+    urlcolor=swisscobaltd,
+    pdftitle={Plato's Core: Causal Representational Convergence Across Architectures and Scale},
+    pdfauthor={Anonymous authors}
+  }
+\fi
+
+\graphicspath{{figures/}}
+
+% ============================================================================
+% Custom Math Macros, Notation & Theorem Environments
+% ============================================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\fnorm}[1]{\left\lVert #1 \right\rVert_F}
+\newcommand{\opnorm}[1]{\left\lVert #1 \right\rVert_{\mathrm{op}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\polar}{\operatorname{polar}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\mknn}{\mathrm{mKNN}}
+\newcommand{\Core}[1]{\mathrm{Core}_{#1}}
+\newcommand{\Rfacts}{R_{\mathrm{facts}}}
+\newcommand{\Rfactsrc}{R_{\mathrm{facts,rc}}}
+\newcommand{\pp}{\,\text{pp}}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newenvironment{proofsketch}{\par\noindent\textit{Proof.}\;}{\hfill\fboxsep=0pt\fbox{\phantom{\rule{1.1ex}{1.1ex}}}\par\medskip}
+
+\newcommand{\thead}[1]{\textbf{\color{slateink}#1}}
+
+% Clean full-width vector figure loader
+\newcommand{\paperfigure}[3][0.98\linewidth]{%
+  \IfFileExists{figures/#2}{\includegraphics[width=#1]{figures/#2}}{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+    \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.2em}\small\texttt{\detokenize{#2}}\\[0.4em]#3\vspace{1.2em}}}%
+  }}%
+}

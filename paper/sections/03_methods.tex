@@ -1,0 +1,64 @@
+\section{Methodology}
+\label{sec:methods}
+
+Testing whether two distinct architectures share an internal factual geometry requires a deliberately constrained alignment map. A flexible neural translator could learn factual associations or map broad topics to likely answers on its own, masking whether the underlying models truly organise knowledge in the same way. We therefore restrict our primary map to a \emph{rigid orthogonal rotation} paired with a single global scale factor, computed in closed form with zero gradient training. The intuition is geometric: much like rotating and zooming one street map to overlay another drawn at a different angle and scale, a rigid map preserves every internal distance and angle without stretching neighbourhoods or redrawing roads. If such a turn allows a factual hidden state from one model to steer a completely different model, then the retained factual subspace is linearly compatible across architectures up to rotation and global scale.
+
+Below we define our pairwise alignment map and multi-model consensus hub (Section~\ref{sec:methods_procrustes}), followed by our live causal patching protocol and negative controls (Section~\ref{sec:methods_protocol}). Every mean, outlier threshold, principal component basis, rotation matrix, and regularisation weight is estimated strictly on training (or validation) splits and never touches held-out test facts. All quantitative pass/fail criteria were locked prior to test evaluation (full provenance and dense-Transformer baseline diagnostics appear in Appendix~\ref{app:provenance}).
+
+\subsection{Rigid Alignment and Shared Consensus Space}
+\label{sec:methods_procrustes}
+
+To compute a rigid rotation between two models, we collect paired hidden-state vectors for the same $N$ factual prompts in Model~$A$ and Model~$B$, stacked row-wise into matrices $X_A \in \R^{N \times d_A}$ and $X_B \in \R^{N \times d_B}$ (individual activations are column vectors $z \in \R^d$).
+
+Before fitting any map, we filter extreme \emph{attention-sink} outliers \citep{xiao2024streaming,sun2024massive} strictly on training splits. In models lacking a beginning-of-sequence (BOS) token -- notably Qwen2.5-7B -- a small number of tokens absorb excess attention weight and fire with Euclidean norms exceeding $100\times$ typical scale, which severely distorts global variance matching. Discarding training pairs whose norm exceeds five times either model's median prevents this failure (full diagnostic ablation in Appendix~\ref{sec:methods_validation_sinks}):
+\begin{equation}
+  \mathcal{I}_{\text{clean}} = \Bigl\{ i \in \{1,\dots,N\} \;:\; 0 < \norm{x_{A,i}}_2 \le 5\,\mathrm{med}_A \;\land\; 0 < \norm{x_{B,i}}_2 \le 5\,\mathrm{med}_B \Bigr\},
+  \label{eq:outlier_filter}
+\end{equation}
+where $\mathrm{med}_m = \mathrm{median}\{\norm{x_{m,j}}_2 : \norm{x_{m,j}}_2 > 0\}$. Validation and test examples are never removed; in large-scale and ensembling evaluations, rare extreme test vectors exceeding the training threshold fall back safely to the recipient's native activation.
+
+Next, we centre both training clouds by subtracting their means, $C_A = X_A - \mathbf{1}\mu_A^\top$ and $C_B = X_B - \mathbf{1}\mu_B^\top$ over $\mathcal{I}_{\text{clean}}$, and take the thin singular value decomposition (SVD) of their cross-covariance $M = C_B^\top C_A = U \Sigma V^\top$ \citep{schonemann1966procrustes}. Retaining non-zero singular directions $\mathcal{K} = \{i : \sigma_i > \tau \sigma_1\}$ yields the minimum-norm orthogonal rotation $R = U_{\mathcal{K}} V_{\mathcal{K}}^\top \in \R^{d_B \times d_A}$ (computed in 64-bit precision; solver details in Appendix~\ref{app:math_precision}). Pairing $R$ with a single spread-matching scale ratio $s_{\text{norm}} = \fnorm{C_B}/\fnorm{C_A}$ -- avoiding the norm shrinkage of the unprojected trace scale $s_{\text{heur}} = \tr(\Sigma)/\fnorm{C_A}^2$ -- defines our pairwise rigid map:
+\begin{equation}
+  \hat{z}_B = T_{A \to B}(z_A) = \mu_B + s\, R\,(z_A - \mu_A).
+  \label{eq:procrustes_map}
+\end{equation}
+Equation~\eqref{eq:procrustes_map} matches training means exactly, and matches total centred training spread ($\fnorm{s_{\text{norm}} C_A R^\top} = \fnorm{C_B}$) \emph{precisely when $\row(C_A) \subseteq \col(V_{\mathcal{K}})$}, so that the partial isometry $R = U_{\mathcal{K}} V_{\mathcal{K}}^\top$ ($R^\top R = V_{\mathcal{K}} V_{\mathcal{K}}^\top$) acts isometrically on the entire training source span $\row(C_A)$ before global scaling; whenever $\rank(M) < \rank(C_A)$ or singular values below $\tau \sigma_1$ are truncated, orthogonal components inside $\row(C_A)$ are annihilated and $\fnorm{s_{\text{norm}} C_A R^\top} < \fnorm{C_B}$. In either case, Eq.~\eqref{eq:procrustes_map} is not an exact isometry of entire raw hidden spaces, and transported covariance $s^2 R \Sigma_A R^\top$ generally differs from $\Sigma_B$. Composing two independently fitted maps ($A \to M \to B$) collapses algebraically into a single closed-form linear/affine map without running the intermediate model~$M$ at test time (Appendix~\ref{app:math_precision}; remaining strictly rigid only within a common square orthogonal space).
+
+One linear-algebraic property of Eq.~\eqref{eq:procrustes_map} governs both our successes and our empirical limits. Whenever training examples are fewer than hidden width ($N - 1 < \min(d_A, d_B)$), the data uniquely determine $R$ \emph{only} inside the subspace spanned by the training activations ($\col(V_r) \subseteq \row(C_A)$); directions orthogonal to that span are annihilated by $R_{\mathrm{min}} = U_r V_r^\top$ (so we refer to un-truncated $N < d$ maps as \emph{untruncated fits} rather than full-rank isometries). We prove this formally as Lemma~\ref{lem:partial_isometry} in Appendix~\ref{app:prospective_theory} and verify it on held-out facts, where out-of-span energy falls from $83\%\text{--}89\%$ at $N=50$ to $10\%\text{--}24\%$ at $N=2{,}000$ and zeroing off-span components leaves held-out $R^2$ unchanged to four decimal places. As Section~\ref{sec:boundaries} shows, unseen factual entities interpolate inside this span, whereas unseen discrete procedural digits provide a candidate empirical boundary consistent with (though not yet directly proved by) off-span collapse.
+
+To align $M \ge 3$ models simultaneously into a single shared $k$-dimensional coordinate space, we project each model onto its top-$k$ training principal component analysis (PCA) basis $P_m \in \R^{d_m \times k}$, normalise by its root-mean-square (RMS) spread $s_m = \fnorm{C_m P_m}/\sqrt{N}$ to form $U_m = C_m P_m / s_m$, and compute a shared consensus $G \in \R^{N \times k}$ via Generalised Procrustes Analysis \citep[GPA;][]{gower1975gpa} (Appendix~\ref{app:math_precision}). Writing $\polar(A) := U_A V_A^\top$, each model receives closed-form encoder and decoder maps into the canonical hub $\Core{k}$:
+\begin{equation}
+  \mathrm{encode}_m(x) = R_m\!\left(\frac{P_m^\top (x - \mu_m)}{s_m}\right) \in \R^k, \qquad
+  \mathrm{decode}_m(u) = \mu_m + s_m\, P_m R_m^\top u \in \R^{d_m}.
+  \label{eq:gpa_enc_dec}
+\end{equation}
+Once $G$ is frozen, an unseen architecture attaches in one step via a single polar SVD without refitting any existing model:
+\begin{equation}
+  R_{\text{new}} = \polar\!\bigl(G^\top U_{\text{new}}\bigr), \qquad U_{\text{new}} = \frac{C_{\text{new}} P_{\text{new}}}{\fnorm{C_{\text{new}} P_{\text{new}}}/\sqrt{N}}.
+  \label{eq:attach_encoder}
+\end{equation}
+
+Finally, to test whether relaxing orthogonality improves causal transfer, we compare against an unconstrained, validation-tuned Ridge-Affine linear map fitted via exact 64-bit Gram eigendecomposition:
+\begin{equation}
+  W_\lambda = \arg\min_{W \in \R^{d_B \times d_A}} \fnorm{C_A W^\top - C_B}^2 + \lambda \fnorm{W}^2, \qquad
+  \hat{z}_B = \mu_B + \gamma\, W_\lambda (z_A - \mu_A),
+  \label{eq:ridge_affine}
+\end{equation}
+selecting $\lambda$ and optional spread matching $\gamma \in \{1,\, \fnorm{C_B}/\fnorm{C_A W_\lambda^\top}\}$ strictly on validation data. When a frozen factual rotation is transferred to a new prompt distribution (Appendices~\ref{sec:beyond_facts}--\ref{sec:ensembling}), $\Rfactsrc$ denotes keeping the rotation fixed while updating only unlabelled task means and scalar scale.
+
+\subsection{Causal Patching Protocol and Controls}
+\label{sec:methods_protocol}
+
+Geometric alignment is only meaningful if a rotated state from one model can causally steer another. Given a donor model~$A$ and a recipient model~$B$, we evaluate causal transfer on a cleaned version of CounterFact (\texttt{NeelNanda/\allowbreak counterfact-\allowbreak tracing}), comprising $21{,}179$ factual prompts across $33$ relations and $20{,}342$ unique subjects split strictly by subject into $14{,}239$ training, $3{,}051$ validation, and $3{,}052$ test entities (Appendix~\ref{app:provenance}).
+
+Each counterfactual swap pairs two prompts asking the same factual relation about different subjects that both models answer correctly on their own -- for example, \emph{The capital of France is} (donor, answer: \emph{Paris}) and \emph{The capital of Germany is} (recipient, native answer: \emph{Berlin}). Following \citet{meng2022rome} and \citet{geva2023dissecting}, we run the donor prompt through Model~$A$, extract the residual activation at the final token of the subject name (\emph{France}) at layer~$L_A$, rotate it into Model~$B$'s coordinates via Eq.~\eqref{eq:procrustes_map}, and substitute it in place of the recipient's subject token (\emph{Germany}) at layer~$L_B$. Model~$B$ then continues its forward pass and generates a short deterministic completion (six tokens). A transfer succeeds if Model~$B$ outputs the donor's ground-truth answer (\emph{Paris}) cleanly as a standalone token or phrase rather than its original answer (\emph{Berlin}); repetitive or incoherent loops are tracked separately as generation collapse.
+
+Two implementation safeguards ensure fair cross-architecture evaluation. First, on Falcon-Mamba-7B, a preflight equivalence check caught a divergent cached recurrent decode path ($40/48$ mismatched tokens); all Falcon-Mamba runs therefore use exact uncached full-prefix recomputation (\texttt{ssm\_uncached = True}) from the patched state so stale cache carryover cannot masquerade as misalignment. Second, $14\text{B}\text{--}32\text{B}$ models were evaluated via exact layer-by-layer streaming on a single 24\,GiB graphics processor (Appendix~\ref{app:provenance}).
+
+To separate genuine factual alignment from generic activation perturbations, every experiment is checked against three scale-matched negative controls:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Random orthogonal rotations} \citep{mezzadri2007haar} matched identically to $(\mu_A, \mu_B, s_{\text{norm}})$.
+  \item \textbf{Shuffled donors} passed through the real fitted rotation (pairing an unrelated donor entity with the prompt).
+  \item \textbf{Observational $\mknn$ ($k=10$) or early-layer ($\text{L1}\to\text{L1}$) baselines} contrasting surface similarity against live causal transfer.
+\end{enumerate}
+Statistical inference uses exact two-sided McNemar tests \citep{mcnemar1947note}, entity-cluster bootstraps and sign-flip permutations \citep{owen2007pigeonhole}, and Holm--Bonferroni multiplicity correction \citep{holm1979bonferroni}.

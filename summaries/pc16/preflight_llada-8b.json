@@ -1,0 +1,151 @@
+{
+  "stage": "preflight",
+  "model": "llada-8b",
+  "model_dir": "<staging_root>/pc16/llada-8b",
+  "hf_id": "GSAI-ML/LLaDA-8B-Base@0f2787f2d87e",
+  "paradigm": "masked_diffusion",
+  "is_diffusion": true,
+  "is_recurrent": false,
+  "load_meta": {
+    "loader_path": "LLaDAModelLM_in_memory_tf5_patch",
+    "kernel_mode": "llada_bidirectional_sdpa",
+    "model_class": "LLaDAModelLM"
+  },
+  "expected_layer_count": 32,
+  "resolved_layer_count": 32,
+  "container_path": "model.transformer.blocks",
+  "container_element_type": "LLaDALlamaBlock",
+  "embed_path": "get_input_embeddings()",
+  "hidden_size": 4096,
+  "hook_prefill_fired": true,
+  "self_patch_hook_fired": true,
+  "layer_output_type": "tuple",
+  "layer_output_shape": [
+    8,
+    18,
+    4096
+  ],
+  "n_nan_hidden": 0,
+  "n_inf_hidden": 0,
+  "valid_span_rate": 1.0,
+  "n_probe_prompts": 64,
+  "standalone_recall_calib": 0.1406,
+  "generate_mode": "masked_diffusion",
+  "cache_parity": null,
+  "recurrent_batch_parity_ok": null,
+  "recurrent_batch_logit_min_cos": null,
+  "recurrent_batch_tok_mismatch": null,
+  "llada_zero_leakage_verified": true,
+  "llada_calibration": {
+    "steps_1": {
+      "recall": 0.1406,
+      "n": 64
+    },
+    "steps_4": {
+      "recall": 0.1406,
+      "n": 64
+    },
+    "steps_6": {
+      "recall": 0.1406,
+      "n": 64
+    }
+  },
+  "llada_unmask_steps": 6,
+  "llada_bidirectional_diag": {
+    "L4": {
+      "mean_cosine": 0.9322,
+      "median_cosine": 0.9293,
+      "min_cosine": 0.8934,
+      "mean_rel_l2_shift": 0.3668,
+      "procrustes_r2": 0.9813
+    },
+    "L7": {
+      "mean_cosine": 0.89,
+      "median_cosine": 0.8913,
+      "min_cosine": 0.8207,
+      "mean_rel_l2_shift": 0.4558,
+      "procrustes_r2": 0.9623
+    },
+    "L10": {
+      "mean_cosine": 0.8519,
+      "median_cosine": 0.8609,
+      "min_cosine": 0.7313,
+      "mean_rel_l2_shift": 0.5624,
+      "procrustes_r2": 0.9095
+    },
+    "L13": {
+      "mean_cosine": 0.8373,
+      "median_cosine": 0.8391,
+      "min_cosine": 0.7552,
+      "mean_rel_l2_shift": 0.7128,
+      "procrustes_r2": 0.8965
+    },
+    "L16": {
+      "mean_cosine": 0.7952,
+      "median_cosine": 0.8009,
+      "min_cosine": 0.6851,
+      "mean_rel_l2_shift": 0.8211,
+      "procrustes_r2": 0.8407
+    },
+    "L19": {
+      "mean_cosine": 0.7673,
+      "median_cosine": 0.7759,
+      "min_cosine": 0.6502,
+      "mean_rel_l2_shift": 0.88,
+      "procrustes_r2": 0.8463
+    },
+    "L22": {
+      "mean_cosine": 0.71,
+      "median_cosine": 0.719,
+      "min_cosine": 0.6015,
+      "mean_rel_l2_shift": 0.9882,
+      "procrustes_r2": 0.869
+    },
+    "L25": {
+      "mean_cosine": 0.5713,
+      "median_cosine": 0.5585,
+      "min_cosine": 0.4005,
+      "mean_rel_l2_shift": 1.1199,
+      "procrustes_r2": 0.8912
+    },
+    "L28": {
+      "mean_cosine": 0.5116,
+      "median_cosine": 0.4535,
+      "min_cosine": 0.252,
+      "mean_rel_l2_shift": 1.1068,
+      "procrustes_r2": 0.8949
+    }
+  },
+  "peak_vram_gib": 15.16,
+  "gpu_temp_c": 44.0,
+  "elapsed_seconds": 60.0,
+  "provenance": {
+    "git_hash": "58f2cba",
+    "script_sha256": "6221dd712a3f2e8ce5ae24d7be1214a0e2dca86b63febcd961ff473c19c264ac",
+    "math_lib_sha256": "313cf0e7e0b1bcf13f280be50b79a57f6b646b530ae3869b409720b6ce682673",
+    "wf24_sha256": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "counterfact_split_seed": 20261202,
+    "seed": 20261209,
+    "pinned_revisions": {
+      "llada-8b": "GSAI-ML/LLaDA-8B-Base@0f2787f2d87e",
+      "xlstm-7b": "NX-AI/xLSTM-7b@9dc507bd0939",
+      "rwkv7-7b": "fla-hub/RWKV7-G1j-7.2B-20260831@018fa2a2434f",
+      "llama31-8b": "NousResearch/Meta-Llama-3.1-8B@1f47e50cdbe8",
+      "mistral-7b-v03": "mistralai/Mistral-7B-v0.3@caa1feb0e54d",
+      "qwen25-7b": "Qwen/Qwen2.5-7B@d14972939875"
+    },
+    "python_version": "3.12.3",
+    "torch_version": "2.11.0+cu128",
+    "transformers_version": "5.25.0",
+    "omp_num_threads": "1",
+    "openblas_num_threads": "1",
+    "mkl_num_threads": "1",
+    "numexpr_num_threads": "1",
+    "hf_hub_offline": "1",
+    "torch_num_threads": 2,
+    "abort_gpu_temp_c": 85.0,
+    "timestamp_utc": "2026-12-09T13:29:43Z"
+  },
+  "status": "PASS",
+  "failures": []
+}

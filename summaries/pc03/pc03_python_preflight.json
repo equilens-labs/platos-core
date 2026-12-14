@@ -1,0 +1,407 @@
+{
+  "schema_version": "pc03_python_preflight_v2",
+  "dataset_sha256": "9175c336d7f6381d68f2cf3dcf6994119f8fdebb8cb4cc59630c2364b79e95d7",
+  "folds": [
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "seed": 20261205,
+  "peak_vram_gib": 17.58,
+  "elapsed_s": 80.2,
+  "provenance": {
+    "argv": [
+      "<data_root>/scripts/pc03_python_state.py",
+      "--mode",
+      "full",
+      "--resume-from",
+      "<data_root>/reports/pc03_procedural_v2/pc03_python_state_v2_report.json"
+    ],
+    "git_hash": "unknown",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "gpu_temp_c": "45",
+    "models": {
+      "llama31-8b": {
+        "path": "<data_root>/models/llama31-8b",
+        "arch": [
+          "LlamaForCausalLM"
+        ],
+        "hidden_size": 4096,
+        "num_layers": 32,
+        "config_sha256": "54acfad3cffe0576",
+        "tokenizer_class": "TokenizersBackend",
+        "vocab_size": 128256,
+        "digit_tok_ids": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "mistral-7b-v03": {
+        "path": "<data_root>/models/mistral-7b-v03",
+        "arch": [
+          "MistralForCausalLM"
+        ],
+        "hidden_size": 4096,
+        "num_layers": 32,
+        "config_sha256": "affafc6478ec0fd0"
+      },
+      "qwen25-7b": {
+        "path": "<data_root>/models/qwen25-7b",
+        "arch": [
+          "Qwen2ForCausalLM"
+        ],
+        "hidden_size": 3584,
+        "num_layers": 28,
+        "config_sha256": "267ce68584c5f24c",
+        "tokenizer_class": "Qwen2Tokenizer",
+        "vocab_size": 151665,
+        "digit_tok_ids": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    }
+  },
+  "gates": {
+    "3b1a_all3_pass": true,
+    "3b1b_all3_pass": true,
+    "3b1c_all3_localized": false
+  },
+  "models": {
+    "llama31-8b": {
+      "3b1a": {
+        "val_n": 120,
+        "val_recalled": 120,
+        "val_acc": 1.0,
+        "val_step0_digit_rate": 1.0,
+        "val_self_pairs": 120,
+        "best_self_layer": 18,
+        "best_self_rate": 1.0,
+        "self_curve_val": {
+          "0": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "6": 0.0,
+          "8": 0.0,
+          "10": 0.0,
+          "12": 0.0,
+          "14": 0.0,
+          "16": 0.9917,
+          "18": 1.0,
+          "20": 1.0,
+          "22": 1.0,
+          "24": 1.0,
+          "26": 1.0,
+          "28": 1.0,
+          "30": 1.0,
+          "31": 1.0
+        },
+        "preflight_pass": true
+      },
+      "3b1b": {
+        "val_n": 120,
+        "val_recalled": 120,
+        "val_acc": 1.0,
+        "val_step0_digit_rate": 1.0,
+        "val_self_pairs": 120,
+        "best_self_layer": 0,
+        "best_self_rate": 1.0,
+        "self_curve_val": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "6": 1.0,
+          "8": 1.0,
+          "10": 1.0,
+          "12": 0.9833,
+          "14": 0.9583,
+          "16": 0.0417,
+          "18": 0.0,
+          "20": 0.0,
+          "22": 0.0,
+          "24": 0.0,
+          "26": 0.0,
+          "28": 0.0,
+          "30": 0.0,
+          "31": 0.0
+        },
+        "preflight_pass": true
+      },
+      "logit_lens_3b1a": {
+        "n": 120,
+        "l_onset_50pct": 24,
+        "acc_by_layer": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0083,
+          "19": 0.0,
+          "20": 0.0083,
+          "21": 0.0833,
+          "22": 0.0583,
+          "23": 0.4917,
+          "24": 0.6083,
+          "25": 0.9,
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0
+        }
+      },
+      "3b1c_localization": {
+        "status": "settled_in_2step_preflight",
+        "passes_30pct": false,
+        "note": "See summaries/pc03/pc03_python_preflight_2step.json (Llama 6.2%, Mistral 0.0%, Qwen 8.2% -> NO_LOCUS)."
+      }
+    },
+    "mistral-7b-v03": {
+      "3b1a": {
+        "val_n": 120,
+        "val_recalled": 119,
+        "val_acc": 0.9917,
+        "val_step0_digit_rate": 1.0,
+        "val_self_pairs": 119,
+        "best_self_layer": 30,
+        "best_self_rate": 1.0,
+        "self_curve_val": {
+          "0": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "6": 0.0,
+          "8": 0.0,
+          "10": 0.0,
+          "12": 0.0,
+          "14": 0.0,
+          "16": 0.0084,
+          "18": 0.0504,
+          "20": 0.7563,
+          "22": 0.7647,
+          "24": 0.7815,
+          "26": 0.8067,
+          "28": 0.8151,
+          "30": 1.0,
+          "31": 1.0
+        },
+        "preflight_pass": true
+      },
+      "3b1b": {
+        "val_n": 120,
+        "val_recalled": 120,
+        "val_acc": 1.0,
+        "val_step0_digit_rate": 1.0,
+        "val_self_pairs": 120,
+        "best_self_layer": 0,
+        "best_self_rate": 1.0,
+        "self_curve_val": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "6": 0.9833,
+          "8": 0.9833,
+          "10": 0.9917,
+          "12": 0.9833,
+          "14": 0.9833,
+          "16": 0.9083,
+          "18": 0.6417,
+          "20": 0.0,
+          "22": 0.0,
+          "24": 0.0,
+          "26": 0.0,
+          "28": 0.0,
+          "30": 0.0,
+          "31": 0.0
+        },
+        "preflight_pass": true
+      },
+      "logit_lens_3b1a": {
+        "n": 119,
+        "l_onset_50pct": 27,
+        "acc_by_layer": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0168,
+          "23": 0.0756,
+          "24": 0.1261,
+          "25": 0.3025,
+          "26": 0.479,
+          "27": 0.5798,
+          "28": 0.7395,
+          "29": 0.8067,
+          "30": 1.0,
+          "31": 1.0
+        }
+      },
+      "3b1c_localization": {
+        "status": "settled_in_2step_preflight",
+        "passes_30pct": false,
+        "note": "See summaries/pc03/pc03_python_preflight_2step.json (Llama 6.2%, Mistral 0.0%, Qwen 8.2% -> NO_LOCUS)."
+      }
+    },
+    "qwen25-7b": {
+      "3b1a": {
+        "val_n": 120,
+        "val_recalled": 120,
+        "val_acc": 1.0,
+        "val_step0_digit_rate": 1.0,
+        "val_self_pairs": 120,
+        "best_self_layer": 26,
+        "best_self_rate": 1.0,
+        "self_curve_val": {
+          "0": 0.0,
+          "2": 0.0,
+          "4": 0.0,
+          "6": 0.0,
+          "8": 0.0,
+          "10": 0.0,
+          "12": 0.0,
+          "14": 0.0,
+          "16": 0.0,
+          "18": 0.0,
+          "20": 0.0,
+          "22": 0.7333,
+          "24": 0.8917,
+          "26": 1.0,
+          "27": 1.0
+        },
+        "preflight_pass": true
+      },
+      "3b1b": {
+        "val_n": 120,
+        "val_recalled": 120,
+        "val_acc": 1.0,
+        "val_step0_digit_rate": 1.0,
+        "val_self_pairs": 120,
+        "best_self_layer": 0,
+        "best_self_rate": 1.0,
+        "self_curve_val": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "6": 1.0,
+          "8": 1.0,
+          "10": 1.0,
+          "12": 0.9917,
+          "14": 0.9667,
+          "16": 0.925,
+          "18": 0.8833,
+          "20": 0.825,
+          "22": 0.0083,
+          "24": 0.0,
+          "26": 0.0,
+          "27": 0.0
+        },
+        "preflight_pass": true
+      },
+      "logit_lens_3b1a": {
+        "n": 120,
+        "l_onset_50pct": 23,
+        "acc_by_layer": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.075,
+          "23": 0.5583,
+          "24": 0.525,
+          "25": 0.9083,
+          "26": 1.0,
+          "27": 1.0
+        }
+      },
+      "3b1c_localization": {
+        "status": "settled_in_2step_preflight",
+        "passes_30pct": false,
+        "note": "See summaries/pc03/pc03_python_preflight_2step.json (Llama 6.2%, Mistral 0.0%, Qwen 8.2% -> NO_LOCUS)."
+      }
+    }
+  }
+}

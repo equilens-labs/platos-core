@@ -1,0 +1,53 @@
+# Citation File Format (https://citationfileformat.org), v1.2.0
+cff-version: 1.2.0
+message: >-
+  If you use platos-core or our findings in your research, please cite the
+  accompanying flagship paper below.
+title: >-
+  Plato's Core: Causal Representational Convergence Across Architectures and
+  Scale
+abstract: >-
+  Closed-form orthogonal Procrustes alignment, canonical 256-dimensional hub
+  projection, and causal factual interchange reproducibility package spanning
+  19 open-weight checkpoints across 8 model families, 7 neural architectures
+  (dense and GeGLU Transformers, a 128-expert Sparse MoE, pure State-Space
+  Model Falcon-Mamba-7B, xLSTM-7B, RWKV-7-7.2B, and bidirectional masked
+  diffusion LLaDA-8B-Base), a ~66x parameter span (0.49B-32.5B), and an
+  anonymous zero-text Wikidata5M knowledge graph.
+keywords:
+  - mechanistic-interpretability
+  - representation-alignment
+  - generalized-procrustes
+  - state-space-models
+  - mixture-of-experts
+  - masked-diffusion
+  - knowledge-graphs
+  - causal-interchange
+  - large-language-models
+authors:
+  - family-names: Arranz-Garcia
+    given-names: Jordi
+    email: jo@equilens.io
+    affiliation: Equilens Research
+    orcid: https://orcid.org/0009-0000-6772-1046
+repository-code: https://github.com/equilens-labs/platos-core
+url: https://github.com/equilens-labs/platos-core
+date-released: "2026-12-13"
+version: 0.1.0
+license: MIT
+license-url: https://opensource.org/license/mit
+preferred-citation:
+  type: article
+  title: >-
+    Plato's Core: Causal Representational Convergence Across Architectures and
+    Scale
+  authors:
+    - family-names: Arranz-Garcia
+      given-names: Jordi
+      email: jo@equilens.io
+      affiliation: Equilens Research
+      orcid: https://orcid.org/0009-0000-6772-1046
+  year: 2026
+  url: https://github.com/equilens-labs/platos-core
+  journal:
+    name: arXiv

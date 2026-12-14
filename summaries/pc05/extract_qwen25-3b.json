@@ -1,0 +1,568 @@
+{
+  "model": "qwen25-3b",
+  "hf_id": "Qwen/Qwen2.5-3B@3aab1f1954e9",
+  "track": "5A",
+  "d_model": 2048,
+  "num_layers": 36,
+  "cf_layers": [
+    1,
+    2,
+    5,
+    8,
+    10,
+    13,
+    15,
+    18,
+    21
+  ],
+  "behav_layers": [
+    8,
+    10,
+    13,
+    15,
+    18,
+    21
+  ],
+  "num_rows": 21179,
+  "num_valid_spans": 21144,
+  "num_recalled": 3715,
+  "recall_rate_valid": 0.17569996216420733,
+  "recalled_by_split": {
+    "train": 2610,
+    "test": 565,
+    "val": 540
+  },
+  "valid_by_split": {
+    "train": 14804,
+    "test": 3185,
+    "val": 3155
+  },
+  "token_parity": {
+    "n_rows": 21179,
+    "n_valid_spans": 21144,
+    "n_invalid_spans": 35,
+    "bos_token_id": null,
+    "eos_token_id": 151643,
+    "add_bos_token": false,
+    "bos_present_in_first_tokens": null,
+    "subj_tok_idx_min": 0,
+    "subj_tok_idx_max": 18,
+    "n_subj_tok_idx_minus_one": 0,
+    "subj_tok_idx_top10": {
+      "2": 4628,
+      "3": 4549,
+      "4": 3480,
+      "5": 2489,
+      "1": 2071,
+      "6": 1642,
+      "7": 1002,
+      "8": 579,
+      "9": 315,
+      "10": 164
+    },
+    "note": "subj_tok_idx = -1 means the subject span could not be localised; a BOS-less tokenizer shifts every index by -1 relative to a BOS-adding tokenizer, so indices are compared ONLY within a model, never across families."
+  },
+  "behav_self": {
+    "sentiment": {
+      "best_layer": 21,
+      "best_alpha": 3.0,
+      "val_swing_score": 4.8016,
+      "val_base_margin": 4.4676,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L21_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L8_a0.5": {
+          "score": 0.0348,
+          "pos_margin": 4.5025,
+          "neg_margin": 4.433,
+          "pos_hit": 1.0
+        },
+        "L8_a1.0": {
+          "score": 0.0648,
+          "pos_margin": 4.531,
+          "neg_margin": 4.4013,
+          "pos_hit": 1.0
+        },
+        "L8_a1.5": {
+          "score": 0.0968,
+          "pos_margin": 4.5594,
+          "neg_margin": 4.3658,
+          "pos_hit": 1.0
+        },
+        "L8_a2.0": {
+          "score": 0.1357,
+          "pos_margin": 4.5907,
+          "neg_margin": 4.3193,
+          "pos_hit": 1.0
+        },
+        "L8_a3.0": {
+          "score": 0.2136,
+          "pos_margin": 4.6559,
+          "neg_margin": 4.2287,
+          "pos_hit": 1.0
+        },
+        "L10_a0.5": {
+          "score": 0.0528,
+          "pos_margin": 4.5321,
+          "neg_margin": 4.4264,
+          "pos_hit": 1.0
+        },
+        "L10_a1.0": {
+          "score": 0.1009,
+          "pos_margin": 4.5707,
+          "neg_margin": 4.3689,
+          "pos_hit": 1.0
+        },
+        "L10_a1.5": {
+          "score": 0.1477,
+          "pos_margin": 4.626,
+          "neg_margin": 4.3307,
+          "pos_hit": 1.0
+        },
+        "L10_a2.0": {
+          "score": 0.2015,
+          "pos_margin": 4.6803,
+          "neg_margin": 4.2772,
+          "pos_hit": 1.0
+        },
+        "L10_a3.0": {
+          "score": 0.3091,
+          "pos_margin": 4.7967,
+          "neg_margin": 4.1785,
+          "pos_hit": 1.0
+        },
+        "L13_a0.5": {
+          "score": 0.0602,
+          "pos_margin": 4.5346,
+          "neg_margin": 4.4143,
+          "pos_hit": 1.0
+        },
+        "L13_a1.0": {
+          "score": 0.1236,
+          "pos_margin": 4.6072,
+          "neg_margin": 4.3599,
+          "pos_hit": 1.0
+        },
+        "L13_a1.5": {
+          "score": 0.1882,
+          "pos_margin": 4.6792,
+          "neg_margin": 4.3027,
+          "pos_hit": 1.0
+        },
+        "L13_a2.0": {
+          "score": 0.2458,
+          "pos_margin": 4.7454,
+          "neg_margin": 4.2538,
+          "pos_hit": 1.0
+        },
+        "L13_a3.0": {
+          "score": 0.3869,
+          "pos_margin": 4.9219,
+          "neg_margin": 4.148,
+          "pos_hit": 1.0
+        },
+        "L15_a0.5": {
+          "score": 0.0973,
+          "pos_margin": 4.5653,
+          "neg_margin": 4.3707,
+          "pos_hit": 1.0
+        },
+        "L15_a1.0": {
+          "score": 0.1935,
+          "pos_margin": 4.654,
+          "neg_margin": 4.267,
+          "pos_hit": 1.0
+        },
+        "L15_a1.5": {
+          "score": 0.2992,
+          "pos_margin": 4.7428,
+          "neg_margin": 4.1443,
+          "pos_hit": 1.0
+        },
+        "L15_a2.0": {
+          "score": 0.3994,
+          "pos_margin": 4.8311,
+          "neg_margin": 4.0322,
+          "pos_hit": 1.0
+        },
+        "L15_a3.0": {
+          "score": 0.6236,
+          "pos_margin": 5.0199,
+          "neg_margin": 3.7727,
+          "pos_hit": 1.0
+        },
+        "L18_a0.5": {
+          "score": 0.3513,
+          "pos_margin": 4.8246,
+          "neg_margin": 4.1219,
+          "pos_hit": 1.0
+        },
+        "L18_a1.0": {
+          "score": 0.699,
+          "pos_margin": 5.1802,
+          "neg_margin": 3.7822,
+          "pos_hit": 1.0
+        },
+        "L18_a1.5": {
+          "score": 1.042,
+          "pos_margin": 5.5464,
+          "neg_margin": 3.4624,
+          "pos_hit": 1.0
+        },
+        "L18_a2.0": {
+          "score": 1.3804,
+          "pos_margin": 5.9128,
+          "neg_margin": 3.1519,
+          "pos_hit": 1.0
+        },
+        "L18_a3.0": {
+          "score": 2.0283,
+          "pos_margin": 6.7017,
+          "neg_margin": 2.6451,
+          "pos_hit": 1.0
+        },
+        "L21_a0.5": {
+          "score": 1.4058,
+          "pos_margin": 5.8501,
+          "neg_margin": 3.0386,
+          "pos_hit": 1.0
+        },
+        "L21_a1.0": {
+          "score": 2.508,
+          "pos_margin": 6.8391,
+          "neg_margin": 1.823,
+          "pos_hit": 1.0
+        },
+        "L21_a1.5": {
+          "score": 3.3253,
+          "pos_margin": 7.4424,
+          "neg_margin": 0.7918,
+          "pos_hit": 1.0
+        },
+        "L21_a2.0": {
+          "score": 3.9437,
+          "pos_margin": 7.8222,
+          "neg_margin": -0.0652,
+          "pos_hit": 1.0
+        },
+        "L21_a3.0": {
+          "score": 4.8016,
+          "pos_margin": 8.3032,
+          "neg_margin": -1.2999,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 15.4542,
+      "n_train_kept_at_best_layer": 180
+    },
+    "style": {
+      "best_layer": 21,
+      "best_alpha": 3.0,
+      "val_swing_score": 2.047,
+      "val_base_margin": 4.2047,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L21_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L8_a0.5": {
+          "score": 0.04,
+          "pos_margin": 4.2445,
+          "neg_margin": 4.1644,
+          "pos_hit": 1.0
+        },
+        "L8_a1.0": {
+          "score": 0.0791,
+          "pos_margin": 4.2952,
+          "neg_margin": 4.1371,
+          "pos_hit": 1.0
+        },
+        "L8_a1.5": {
+          "score": 0.1132,
+          "pos_margin": 4.339,
+          "neg_margin": 4.1125,
+          "pos_hit": 1.0
+        },
+        "L8_a2.0": {
+          "score": 0.1581,
+          "pos_margin": 4.395,
+          "neg_margin": 4.0787,
+          "pos_hit": 1.0
+        },
+        "L8_a3.0": {
+          "score": 0.2272,
+          "pos_margin": 4.4909,
+          "neg_margin": 4.0366,
+          "pos_hit": 1.0
+        },
+        "L10_a0.5": {
+          "score": 0.0273,
+          "pos_margin": 4.2289,
+          "neg_margin": 4.1742,
+          "pos_hit": 1.0
+        },
+        "L10_a1.0": {
+          "score": 0.047,
+          "pos_margin": 4.2501,
+          "neg_margin": 4.1562,
+          "pos_hit": 1.0
+        },
+        "L10_a1.5": {
+          "score": 0.0764,
+          "pos_margin": 4.2755,
+          "neg_margin": 4.1228,
+          "pos_hit": 1.0
+        },
+        "L10_a2.0": {
+          "score": 0.1034,
+          "pos_margin": 4.2946,
+          "neg_margin": 4.0877,
+          "pos_hit": 1.0
+        },
+        "L10_a3.0": {
+          "score": 0.1635,
+          "pos_margin": 4.3491,
+          "neg_margin": 4.0221,
+          "pos_hit": 1.0
+        },
+        "L13_a0.5": {
+          "score": 0.1485,
+          "pos_margin": 4.3207,
+          "neg_margin": 4.0237,
+          "pos_hit": 1.0
+        },
+        "L13_a1.0": {
+          "score": 0.3168,
+          "pos_margin": 4.4211,
+          "neg_margin": 3.7874,
+          "pos_hit": 1.0
+        },
+        "L13_a1.5": {
+          "score": 0.5069,
+          "pos_margin": 4.5055,
+          "neg_margin": 3.4918,
+          "pos_hit": 1.0
+        },
+        "L13_a2.0": {
+          "score": 0.7057,
+          "pos_margin": 4.6016,
+          "neg_margin": 3.1903,
+          "pos_hit": 1.0
+        },
+        "L13_a3.0": {
+          "score": 1.1068,
+          "pos_margin": 4.79,
+          "neg_margin": 2.5764,
+          "pos_hit": 1.0
+        },
+        "L15_a0.5": {
+          "score": 0.1269,
+          "pos_margin": 4.3229,
+          "neg_margin": 4.069,
+          "pos_hit": 1.0
+        },
+        "L15_a1.0": {
+          "score": 0.2599,
+          "pos_margin": 4.4456,
+          "neg_margin": 3.9259,
+          "pos_hit": 1.0
+        },
+        "L15_a1.5": {
+          "score": 0.4018,
+          "pos_margin": 4.5738,
+          "neg_margin": 3.7702,
+          "pos_hit": 1.0
+        },
+        "L15_a2.0": {
+          "score": 0.5445,
+          "pos_margin": 4.6969,
+          "neg_margin": 3.608,
+          "pos_hit": 1.0
+        },
+        "L15_a3.0": {
+          "score": 0.8232,
+          "pos_margin": 4.9604,
+          "neg_margin": 3.314,
+          "pos_hit": 1.0
+        },
+        "L18_a0.5": {
+          "score": 0.1938,
+          "pos_margin": 4.4009,
+          "neg_margin": 4.0133,
+          "pos_hit": 1.0
+        },
+        "L18_a1.0": {
+          "score": 0.372,
+          "pos_margin": 4.5951,
+          "neg_margin": 3.8512,
+          "pos_hit": 1.0
+        },
+        "L18_a1.5": {
+          "score": 0.547,
+          "pos_margin": 4.8025,
+          "neg_margin": 3.7084,
+          "pos_hit": 1.0
+        },
+        "L18_a2.0": {
+          "score": 0.7078,
+          "pos_margin": 5.0067,
+          "neg_margin": 3.5912,
+          "pos_hit": 1.0
+        },
+        "L18_a3.0": {
+          "score": 1.1288,
+          "pos_margin": 5.3684,
+          "neg_margin": 3.1107,
+          "pos_hit": 1.0
+        },
+        "L21_a0.5": {
+          "score": 0.5538,
+          "pos_margin": 4.8087,
+          "neg_margin": 3.7012,
+          "pos_hit": 1.0
+        },
+        "L21_a1.0": {
+          "score": 1.1328,
+          "pos_margin": 5.4737,
+          "neg_margin": 3.2081,
+          "pos_hit": 1.0
+        },
+        "L21_a1.5": {
+          "score": 1.6463,
+          "pos_margin": 5.9711,
+          "neg_margin": 2.6784,
+          "pos_hit": 1.0
+        },
+        "L21_a2.0": {
+          "score": 2.0249,
+          "pos_margin": 6.3215,
+          "neg_margin": 2.2717,
+          "pos_hit": 1.0
+        },
+        "L21_a3.0": {
+          "score": 2.047,
+          "pos_margin": 6.852,
+          "neg_margin": 2.7579,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 27.3141,
+      "n_train_kept_at_best_layer": 180
+    },
+    "refusal_intent": {
+      "probe_only": true,
+      "best_layer": null,
+      "best_alpha": null,
+      "generation_performed": false,
+      "steered_collapse_rates": {},
+      "val_swing_score": null,
+      "val_base_margin": null,
+      "val_base_hit_rate": null,
+      "val_grid": {},
+      "reference_layer": 15,
+      "delta_norm_at_reference_layer": 3.4975,
+      "n_train_kept_at_reference_layer": 144,
+      "note": "Readout-only axis: excluded from all causal steering. No generation is ever run on these stimuli and no coherence check is performed on them. The stored delta norm is a scale reference for the probe cell only."
+    }
+  },
+  "behav_dataset_provenance": {
+    "sentiment_style_source": "pc02_datasets.json",
+    "pc02_datasets_path": "<data_root>/reports/pc02_behavioral/pc02_datasets.json",
+    "datasets_sha256": "c02eef9434f0d4f65e7b8ef0fcf5b799900b7ec679eea4dd925130d5b5e7bae1",
+    "counts": {
+      "sentiment": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "style": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "refusal_intent": {
+        "val": 48,
+        "train": 144,
+        "test": 48
+      }
+    },
+    "refusal_dataset": "PC-05 native; CATEGORY-disjoint splits; readout-only (never generated from)"
+  },
+  "peak_vram_mib": 6658.8,
+  "peak_vram_gib": 6.5,
+  "gpu_temp_max_c": null,
+  "wall_seconds": 192.7,
+  "provenance": {
+    "stage": "extract",
+    "argv": [
+      "<data_root>/scripts/pc05_scale_and_portable_probes.py",
+      "--stage",
+      "extract",
+      "--model",
+      "qwen25-3b",
+      "--model-dir",
+      "<data_root>/models_tmp",
+      "--batch-size",
+      "24",
+      "--git-hash",
+      "e894ab6"
+    ],
+    "git_hash": "e894ab6",
+    "script_sha256": "6bd587cead64e2c42c4acbce0fcb5eb99d2c56df882cdf705f703af587d2298c",
+    "math_lib_sha256": "90cb9b31a894b26da3b48e65b92314652b6192c7e50b87434d67a94da00f3ea9",
+    "wf24_sha256": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "pc01b_sha256": "3b02f2b1b769a1f9f57ab28e56e86f4a594708ccfae3ba87a78417a07e3a16ae",
+    "pc02_sha256": "afde42b5d605c6095c684ef5c427e0c910c0052287b68a1a214449d8f0708c92",
+    "plot_script_sha256": "2aeeb84457a147617b4da955e3640d2bd1f7abe58bbd409b2395d85ac1f72603",
+    "dataset_sha256": "928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4",
+    "dataset_path": "<data_root>/datasets/counterfact_prepared.jsonl",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "numpy": "2.5.5",
+    "python": "3.12.3",
+    "cuda_available": true,
+    "gpu_name": null,
+    "gpu_temp_c": 66.0,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": null,
+      "HF_HUB_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": null,
+      "torch_get_num_threads": 2
+    },
+    "models": {
+      "qwen25-3b": {
+        "revision": "Qwen/Qwen2.5-3B@3aab1f1954e9",
+        "num_layers": 36,
+        "hidden_size": 2048,
+        "track": "5A",
+        "cf_layers": [
+          1,
+          2,
+          5,
+          8,
+          10,
+          13,
+          15,
+          18,
+          21
+        ],
+        "behav_layers": [
+          8,
+          10,
+          13,
+          15,
+          18,
+          21
+        ]
+      }
+    }
+  }
+}

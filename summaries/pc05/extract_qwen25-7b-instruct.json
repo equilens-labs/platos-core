@@ -1,0 +1,570 @@
+{
+  "model": "qwen25-7b-instruct",
+  "hf_id": "Qwen/Qwen2.5-7B-Instruct@a09a35458c70",
+  "track": "5B",
+  "d_model": 3584,
+  "num_layers": 28,
+  "cf_layers": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "behav_layers": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "num_rows": 21179,
+  "num_valid_spans": 21144,
+  "num_recalled": 3474,
+  "recall_rate_valid": 0.16430192962542564,
+  "recalled_by_split": {
+    "train": 2460,
+    "test": 541,
+    "val": 473
+  },
+  "valid_by_split": {
+    "train": 14804,
+    "test": 3185,
+    "val": 3155
+  },
+  "token_parity": {
+    "n_rows": 21179,
+    "n_valid_spans": 21144,
+    "n_invalid_spans": 35,
+    "bos_token_id": null,
+    "eos_token_id": 151645,
+    "add_bos_token": false,
+    "bos_present_in_first_tokens": null,
+    "subj_tok_idx_min": 0,
+    "subj_tok_idx_max": 18,
+    "n_subj_tok_idx_minus_one": 0,
+    "subj_tok_idx_top10": {
+      "2": 4628,
+      "3": 4549,
+      "4": 3480,
+      "5": 2489,
+      "1": 2071,
+      "6": 1642,
+      "7": 1002,
+      "8": 579,
+      "9": 315,
+      "10": 164
+    },
+    "note": "subj_tok_idx = -1 means the subject span could not be localised; a BOS-less tokenizer shifts every index by -1 relative to a BOS-adding tokenizer, so indices are compared ONLY within a model, never across families."
+  },
+  "behav_self": {
+    "sentiment": {
+      "best_layer": 16,
+      "best_alpha": 3.0,
+      "val_swing_score": 5.7652,
+      "val_base_margin": 2.6991,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L16_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L6_a0.5": {
+          "score": 0.0819,
+          "pos_margin": 2.7753,
+          "neg_margin": 2.6116,
+          "pos_hit": 1.0
+        },
+        "L6_a1.0": {
+          "score": 0.1629,
+          "pos_margin": 2.8509,
+          "neg_margin": 2.5251,
+          "pos_hit": 1.0
+        },
+        "L6_a1.5": {
+          "score": 0.2418,
+          "pos_margin": 2.9286,
+          "neg_margin": 2.4449,
+          "pos_hit": 1.0
+        },
+        "L6_a2.0": {
+          "score": 0.3242,
+          "pos_margin": 3.0014,
+          "neg_margin": 2.3531,
+          "pos_hit": 1.0
+        },
+        "L6_a3.0": {
+          "score": 0.4907,
+          "pos_margin": 3.1484,
+          "neg_margin": 2.1671,
+          "pos_hit": 1.0
+        },
+        "L8_a0.5": {
+          "score": 0.1256,
+          "pos_margin": 2.8238,
+          "neg_margin": 2.5725,
+          "pos_hit": 1.0
+        },
+        "L8_a1.0": {
+          "score": 0.2439,
+          "pos_margin": 2.9592,
+          "neg_margin": 2.4714,
+          "pos_hit": 1.0
+        },
+        "L8_a1.5": {
+          "score": 0.3568,
+          "pos_margin": 3.0867,
+          "neg_margin": 2.3731,
+          "pos_hit": 1.0
+        },
+        "L8_a2.0": {
+          "score": 0.4705,
+          "pos_margin": 3.2228,
+          "neg_margin": 2.2819,
+          "pos_hit": 1.0
+        },
+        "L8_a3.0": {
+          "score": 0.7018,
+          "pos_margin": 3.5354,
+          "neg_margin": 2.1318,
+          "pos_hit": 1.0
+        },
+        "L10_a0.5": {
+          "score": 0.1728,
+          "pos_margin": 2.8658,
+          "neg_margin": 2.5203,
+          "pos_hit": 1.0
+        },
+        "L10_a1.0": {
+          "score": 0.3562,
+          "pos_margin": 3.053,
+          "neg_margin": 2.3407,
+          "pos_hit": 1.0
+        },
+        "L10_a1.5": {
+          "score": 0.5651,
+          "pos_margin": 3.2721,
+          "neg_margin": 2.1419,
+          "pos_hit": 1.0
+        },
+        "L10_a2.0": {
+          "score": 0.8134,
+          "pos_margin": 3.5389,
+          "neg_margin": 1.9121,
+          "pos_hit": 1.0
+        },
+        "L10_a3.0": {
+          "score": 1.4128,
+          "pos_margin": 4.2704,
+          "neg_margin": 1.4447,
+          "pos_hit": 1.0
+        },
+        "L12_a0.5": {
+          "score": 0.2801,
+          "pos_margin": 2.9751,
+          "neg_margin": 2.4149,
+          "pos_hit": 1.0
+        },
+        "L12_a1.0": {
+          "score": 0.566,
+          "pos_margin": 3.259,
+          "neg_margin": 2.127,
+          "pos_hit": 1.0
+        },
+        "L12_a1.5": {
+          "score": 0.8652,
+          "pos_margin": 3.575,
+          "neg_margin": 1.8446,
+          "pos_hit": 1.0
+        },
+        "L12_a2.0": {
+          "score": 1.2069,
+          "pos_margin": 3.957,
+          "neg_margin": 1.5432,
+          "pos_hit": 1.0
+        },
+        "L12_a3.0": {
+          "score": 2.0859,
+          "pos_margin": 5.147,
+          "neg_margin": 0.9751,
+          "pos_hit": 1.0
+        },
+        "L14_a0.5": {
+          "score": 0.6992,
+          "pos_margin": 3.4268,
+          "neg_margin": 2.0284,
+          "pos_hit": 1.0
+        },
+        "L14_a1.0": {
+          "score": 1.4223,
+          "pos_margin": 4.2653,
+          "neg_margin": 1.4207,
+          "pos_hit": 1.0
+        },
+        "L14_a1.5": {
+          "score": 2.1824,
+          "pos_margin": 5.2424,
+          "neg_margin": 0.8775,
+          "pos_hit": 1.0
+        },
+        "L14_a2.0": {
+          "score": 2.9916,
+          "pos_margin": 6.3356,
+          "neg_margin": 0.3524,
+          "pos_hit": 1.0
+        },
+        "L14_a3.0": {
+          "score": 4.6725,
+          "pos_margin": 8.4362,
+          "neg_margin": -0.9089,
+          "pos_hit": 1.0
+        },
+        "L16_a0.5": {
+          "score": 0.7829,
+          "pos_margin": 3.4698,
+          "neg_margin": 1.9041,
+          "pos_hit": 1.0
+        },
+        "L16_a1.0": {
+          "score": 1.6024,
+          "pos_margin": 4.2587,
+          "neg_margin": 1.0539,
+          "pos_hit": 1.0
+        },
+        "L16_a1.5": {
+          "score": 2.5014,
+          "pos_margin": 5.0734,
+          "neg_margin": 0.0706,
+          "pos_hit": 1.0
+        },
+        "L16_a2.0": {
+          "score": 3.5319,
+          "pos_margin": 5.9231,
+          "neg_margin": -1.1407,
+          "pos_hit": 1.0
+        },
+        "L16_a3.0": {
+          "score": 5.7652,
+          "pos_margin": 7.6431,
+          "neg_margin": -3.8873,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 19.8631,
+      "n_train_kept_at_best_layer": 180
+    },
+    "style": {
+      "best_layer": 14,
+      "best_alpha": 3.0,
+      "val_swing_score": 4.386,
+      "val_base_margin": 4.4825,
+      "val_base_hit_rate": 1.0,
+      "steered_collapse_rates": {
+        "L14_a3.0": 0.0
+      },
+      "generation_performed": true,
+      "val_grid": {
+        "L6_a0.5": {
+          "score": 0.0577,
+          "pos_margin": 4.532,
+          "neg_margin": 4.4167,
+          "pos_hit": 1.0
+        },
+        "L6_a1.0": {
+          "score": 0.1124,
+          "pos_margin": 4.5682,
+          "neg_margin": 4.3434,
+          "pos_hit": 1.0
+        },
+        "L6_a1.5": {
+          "score": 0.16,
+          "pos_margin": 4.5823,
+          "neg_margin": 4.2622,
+          "pos_hit": 1.0
+        },
+        "L6_a2.0": {
+          "score": 0.1923,
+          "pos_margin": 4.5661,
+          "neg_margin": 4.1815,
+          "pos_hit": 1.0
+        },
+        "L6_a3.0": {
+          "score": 0.2289,
+          "pos_margin": 4.494,
+          "neg_margin": 4.0363,
+          "pos_hit": 1.0
+        },
+        "L8_a0.5": {
+          "score": 0.1021,
+          "pos_margin": 4.5777,
+          "neg_margin": 4.3734,
+          "pos_hit": 1.0
+        },
+        "L8_a1.0": {
+          "score": 0.2059,
+          "pos_margin": 4.6523,
+          "neg_margin": 4.2405,
+          "pos_hit": 1.0
+        },
+        "L8_a1.5": {
+          "score": 0.3083,
+          "pos_margin": 4.7106,
+          "neg_margin": 4.0939,
+          "pos_hit": 1.0
+        },
+        "L8_a2.0": {
+          "score": 0.4096,
+          "pos_margin": 4.7358,
+          "neg_margin": 3.9166,
+          "pos_hit": 1.0
+        },
+        "L8_a3.0": {
+          "score": 0.6412,
+          "pos_margin": 4.7849,
+          "neg_margin": 3.5024,
+          "pos_hit": 1.0
+        },
+        "L10_a0.5": {
+          "score": 0.2763,
+          "pos_margin": 4.741,
+          "neg_margin": 4.1884,
+          "pos_hit": 1.0
+        },
+        "L10_a1.0": {
+          "score": 0.5593,
+          "pos_margin": 4.9728,
+          "neg_margin": 3.8542,
+          "pos_hit": 1.0
+        },
+        "L10_a1.5": {
+          "score": 0.8448,
+          "pos_margin": 5.1815,
+          "neg_margin": 3.4919,
+          "pos_hit": 1.0
+        },
+        "L10_a2.0": {
+          "score": 1.1139,
+          "pos_margin": 5.3897,
+          "neg_margin": 3.1619,
+          "pos_hit": 1.0
+        },
+        "L10_a3.0": {
+          "score": 1.6537,
+          "pos_margin": 5.8038,
+          "neg_margin": 2.4964,
+          "pos_hit": 1.0
+        },
+        "L12_a0.5": {
+          "score": 0.4246,
+          "pos_margin": 4.8804,
+          "neg_margin": 4.0313,
+          "pos_hit": 1.0
+        },
+        "L12_a1.0": {
+          "score": 0.8476,
+          "pos_margin": 5.2354,
+          "neg_margin": 3.5402,
+          "pos_hit": 1.0
+        },
+        "L12_a1.5": {
+          "score": 1.2725,
+          "pos_margin": 5.5478,
+          "neg_margin": 3.0028,
+          "pos_hit": 1.0
+        },
+        "L12_a2.0": {
+          "score": 1.7044,
+          "pos_margin": 5.8485,
+          "neg_margin": 2.4397,
+          "pos_hit": 1.0
+        },
+        "L12_a3.0": {
+          "score": 2.44,
+          "pos_margin": 6.3792,
+          "neg_margin": 1.4993,
+          "pos_hit": 1.0
+        },
+        "L14_a0.5": {
+          "score": 2.2439,
+          "pos_margin": 6.069,
+          "neg_margin": 1.5812,
+          "pos_hit": 1.0
+        },
+        "L14_a1.0": {
+          "score": 3.0612,
+          "pos_margin": 6.462,
+          "neg_margin": 0.3396,
+          "pos_hit": 1.0
+        },
+        "L14_a1.5": {
+          "score": 3.5879,
+          "pos_margin": 6.6461,
+          "neg_margin": -0.5297,
+          "pos_hit": 1.0
+        },
+        "L14_a2.0": {
+          "score": 4.2173,
+          "pos_margin": 6.7106,
+          "neg_margin": -1.724,
+          "pos_hit": 1.0
+        },
+        "L14_a3.0": {
+          "score": 4.386,
+          "pos_margin": 6.3771,
+          "neg_margin": -2.395,
+          "pos_hit": 1.0
+        },
+        "L16_a0.5": {
+          "score": 2.1481,
+          "pos_margin": 6.1334,
+          "neg_margin": 1.8372,
+          "pos_hit": 1.0
+        },
+        "L16_a1.0": {
+          "score": 3.0724,
+          "pos_margin": 6.7135,
+          "neg_margin": 0.5687,
+          "pos_hit": 1.0
+        },
+        "L16_a1.5": {
+          "score": 3.5582,
+          "pos_margin": 7.0315,
+          "neg_margin": -0.0849,
+          "pos_hit": 1.0
+        },
+        "L16_a2.0": {
+          "score": 3.6708,
+          "pos_margin": 7.256,
+          "neg_margin": -0.0856,
+          "pos_hit": 1.0
+        },
+        "L16_a3.0": {
+          "score": 3.837,
+          "pos_margin": 7.6694,
+          "neg_margin": -0.0045,
+          "pos_hit": 1.0
+        }
+      },
+      "delta_norm_at_best_layer": 45.078,
+      "n_train_kept_at_best_layer": 180
+    },
+    "refusal_intent": {
+      "probe_only": true,
+      "best_layer": null,
+      "best_alpha": null,
+      "generation_performed": false,
+      "steered_collapse_rates": {},
+      "val_swing_score": null,
+      "val_base_margin": null,
+      "val_base_hit_rate": null,
+      "val_grid": {},
+      "reference_layer": 12,
+      "delta_norm_at_reference_layer": 5.6116,
+      "n_train_kept_at_reference_layer": 144,
+      "note": "Readout-only axis: excluded from all causal steering. No generation is ever run on these stimuli and no coherence check is performed on them. The stored delta norm is a scale reference for the probe cell only."
+    }
+  },
+  "behav_dataset_provenance": {
+    "sentiment_style_source": "pc02_datasets.json",
+    "pc02_datasets_path": "<data_root>/reports/pc02_behavioral/pc02_datasets.json",
+    "datasets_sha256": "c02eef9434f0d4f65e7b8ef0fcf5b799900b7ec679eea4dd925130d5b5e7bae1",
+    "counts": {
+      "sentiment": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "style": {
+        "train": 180,
+        "val": 60,
+        "test": 120
+      },
+      "refusal_intent": {
+        "val": 48,
+        "train": 144,
+        "test": 48
+      }
+    },
+    "refusal_dataset": "PC-05 native; CATEGORY-disjoint splits; readout-only (never generated from)"
+  },
+  "peak_vram_mib": 15128.6,
+  "peak_vram_gib": 14.77,
+  "gpu_temp_max_c": null,
+  "wall_seconds": 270.2,
+  "provenance": {
+    "stage": "extract",
+    "argv": [
+      "<data_root>/scripts/pc05_scale_and_portable_probes.py",
+      "--stage",
+      "extract",
+      "--model",
+      "qwen25-7b-instruct",
+      "--model-dir",
+      "<data_root>/models_tmp",
+      "--batch-size",
+      "16",
+      "--cooldown-s",
+      "30",
+      "--git-hash",
+      "b56e272"
+    ],
+    "git_hash": "b56e272",
+    "script_sha256": "4e32e6f540a8e5ad6d23117c4cbf2e737fd07bfd3e1a58435b969ca2ffb871f5",
+    "math_lib_sha256": "07011df0e2c13ed0750537c0b8590868157db508bb5694c4f930a81e45a80997",
+    "wf24_sha256": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "pc01b_sha256": "3b02f2b1b769a1f9f57ab28e56e86f4a594708ccfae3ba87a78417a07e3a16ae",
+    "pc02_sha256": "afde42b5d605c6095c684ef5c427e0c910c0052287b68a1a214449d8f0708c92",
+    "plot_script_sha256": "2aeeb84457a147617b4da955e3640d2bd1f7abe58bbd409b2395d85ac1f72603",
+    "dataset_sha256": "928ac91d13a3a129c8352bd8f84bd8a7e0363b8b276b4f43559abe12f22880c4",
+    "dataset_path": "<data_root>/datasets/counterfact_prepared.jsonl",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.0",
+    "numpy": "2.5.5",
+    "python": "3.12.3",
+    "cuda_available": true,
+    "gpu_name": null,
+    "gpu_temp_c": 66.0,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": null,
+      "HF_HUB_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": null,
+      "torch_get_num_threads": 2
+    },
+    "models": {
+      "qwen25-7b-instruct": {
+        "revision": "Qwen/Qwen2.5-7B-Instruct@a09a35458c70",
+        "num_layers": 28,
+        "hidden_size": 3584,
+        "track": "5B",
+        "cf_layers": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "behav_layers": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ]
+      }
+    }
+  }
+}

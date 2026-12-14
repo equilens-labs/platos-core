@@ -1,0 +1,79 @@
+{
+  "runner_scripts_sha256": {
+    "pc01b_canonical_core.py": "3b02f2b1b769a1f9f57ab28e56e86f4a594708ccfae3ba87a78417a07e3a16ae",
+    "pc02_b12_fix.py": "15ce52b9292f0b86204cc4c18b35cfa09c6430284be5f80f5892550f0af1778c",
+    "pc02_behavioral_steering.py": "afde42b5d605c6095c684ef5c427e0c910c0052287b68a1a214449d8f0708c92",
+    "pc02_plot_visuals.py": "2fc0aa11d17c02cd6235fce82cd18f15df3aeb3a5fb70d070188184e72155593",
+    "pc02c_b3_diagnostic.py": "d05c2fa8a152d9424150d04edd523626cad964d7fb4484992e0bea7cab718021",
+    "pc02c_kinship_ruler.py": "c90147de20bcadd77e3c9c0fb57fbdc4d9c0ea47110f25ab3f7b2865a68ac0ed",
+    "pc03_3b1b_rfacts_all4.py": "c66b135585a742c55535b3b9c1e19ae583ba125e2317d4ed6c4de284407e550c",
+    "pc03_python_state.py": "56a834e1bca05967193440b0a6e099dc3ec312236ccbdf590af0c01f1bd3642f",
+    "pc03_twohop_bridge.py": "1130329eb5a72aad86b9bd810b5abbcea1204aa645b371f11cdd65eae2d9e24d",
+    "platos_key_math.py": "96f0a0447f1922c7c76a2cdb6daa3adbdcac402bba491af378f7753a609ba1dc",
+    "test_platos_key_math.py": "f5ff532199dc88501da5caa9db3611d2bd5ab5d09708d7ab4bac1a77796a1cef",
+    "wf24_platos_key_phase1.py": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "wf24_plot_visuals.py": "54b080830d90c8b0e31c31156fec782266b55ae04a8bf20cefa08262b5a7e5fc",
+    "wf24_super_adapter_weight_svd.py": "c6246db2bd187082e7a117eef978c49c30289e84d67e62f9adf1dfef25c73823"
+  },
+  "rfacts_train_stats": {
+    "mistral-7b-v03_to_llama31-8b": {
+      "la": 7,
+      "lb": 7,
+      "n_joint_recalled_train": 2857,
+      "n_after_outlier_filter": 2857,
+      "max_possible_rank": 2856,
+      "digit_final_subjects_in_train": 188
+    },
+    "qwen25-7b_to_llama31-8b": {
+      "la": 14,
+      "lb": 9,
+      "n_joint_recalled_train": 2147,
+      "n_after_outlier_filter": 2140,
+      "max_possible_rank": 2139,
+      "digit_final_subjects_in_train": 170
+    },
+    "qwen25-7b_to_mistral-7b-v03": {
+      "la": 14,
+      "lb": 9,
+      "n_joint_recalled_train": 2099,
+      "n_after_outlier_filter": 2092,
+      "max_possible_rank": 2091,
+      "digit_final_subjects_in_train": 157
+    },
+    "llama31-8b_to_qwen25-7b": {
+      "la": 17,
+      "lb": 8,
+      "n_joint_recalled_train": 2147,
+      "n_after_outlier_filter": 2140,
+      "max_possible_rank": 2139,
+      "digit_final_subjects_in_train": 170
+    }
+  },
+  "local_scripts_sha256_at_audit": {
+    "pc01b_canonical_core.py": "3b02f2b1b769a1f9f57ab28e56e86f4a594708ccfae3ba87a78417a07e3a16ae",
+    "pc02_b12_fix.py": "15ce52b9292f0b86204cc4c18b35cfa09c6430284be5f80f5892550f0af1778c",
+    "pc02_behavioral_steering.py": "afde42b5d605c6095c684ef5c427e0c910c0052287b68a1a214449d8f0708c92",
+    "pc02_plot_visuals.py": "2fc0aa11d17c02cd6235fce82cd18f15df3aeb3a5fb70d070188184e72155593",
+    "pc02c_b3_diagnostic.py": "d05c2fa8a152d9424150d04edd523626cad964d7fb4484992e0bea7cab718021",
+    "pc02c_kinship_ruler.py": "c90147de20bcadd77e3c9c0fb57fbdc4d9c0ea47110f25ab3f7b2865a68ac0ed",
+    "pc03_3b1b_rfacts_all4.py": "c66b135585a742c55535b3b9c1e19ae583ba125e2317d4ed6c4de284407e550c",
+    "pc03_plot_visuals.py": "4b93c5829fc73b8cbbd73f52ba594c8c5e87b31f035207b69967567be0e32262",
+    "pc03_python_state.py": "56a834e1bca05967193440b0a6e099dc3ec312236ccbdf590af0c01f1bd3642f",
+    "pc03_twohop_bridge.py": "1130329eb5a72aad86b9bd810b5abbcea1204aa645b371f11cdd65eae2d9e24d",
+    "platos_key_math.py": "96f0a0447f1922c7c76a2cdb6daa3adbdcac402bba491af378f7753a609ba1dc",
+    "test_platos_key_math.py": "f5ff532199dc88501da5caa9db3611d2bd5ab5d09708d7ab4bac1a77796a1cef",
+    "wf24_platos_key_phase1.py": "5aa4a00e655b3b452b0376c34065eb95187cab792ec46573290043498a57ca8a",
+    "wf24_plot_visuals.py": "54b080830d90c8b0e31c31156fec782266b55ae04a8bf20cefa08262b5a7e5fc"
+  },
+  "runner_matches_local": {
+    "platos_key_math.py": true,
+    "pc03_twohop_bridge.py": true,
+    "pc03_python_state.py": true,
+    "pc03_3b1b_rfacts_all4.py": true
+  },
+  "model_revisions": {
+    "qwen25-7b": "Qwen/Qwen2.5-7B@d14972939875",
+    "llama31-8b": "NousResearch/Meta-Llama-3.1-8B@1f47e50cdbe8",
+    "mistral-7b-v03": "mistralai/Mistral-7B-v0.3@caa1feb0e54d"
+  }
+}
