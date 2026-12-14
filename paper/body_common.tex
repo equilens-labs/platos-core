@@ -12,21 +12,15 @@
 \maketitle
 
 \begin{abstract}
-\begingroup\linespread{1.0}\selectfont
-When distinct computational systems learn independently from the same world, do they build the same internal geometry or only a surface resemblance? \emph{Plato's Key} \citep{cheng2026platoskey} showed that a closed-form orthogonal rotation transplants factual memories between dense Transformers without gradient training, leaving open whether this geometry survives radically different architectures, non-autoregressive objectives, or large jumps in scale.
+When distinct computational systems learn independently from the same world, do they build the same internal geometry or only a surface resemblance? Recent work (\emph{Plato's Key}; \citealp{cheng2026platoskey}) showed that a single closed-form orthogonal rotation can transplant factual memories between pairs of dense Transformers without gradient training. Yet whether that geometry depends on self-attention, autoregressive pretraining, or matched scale -- and whether diverse systems share one common core rather than isolated pairwise bridges -- remained open.
 
-We test this across 19 open-weight models spanning eight families, parameters from $0.49\text{B}$ to $32.5\text{B}$ (a roughly 66-fold span), and seven architectures -- dense and GeGLU Transformers, a 128-expert Sparse Mixture-of-Experts (MoE), three attention-free recurrent families (a State-Space Model [SSM], xLSTM, and RWKV-7), and a bidirectional masked diffusion model -- together with an anonymous, zero-text Wikidata knowledge graph.
+We answer these questions by uncovering \emph{Plato's Core} ($\Core{256}$): a compact, rigidly rotatable 256-dimensional factual space shared across 19 open-weight models, eight families, a 66-fold span in scale ($0.49\text{B}\text{--}32.5\text{B}$), seven neural architectures -- dense and GeGLU Transformers, a 128-expert Sparse Mixture-of-Experts, three attention-free recurrent lineages (Falcon-Mamba SSM, xLSTM, and RWKV-7), and a bidirectional masked diffusion model -- together with an anonymous, zero-text Wikidata knowledge graph.
 
-We report four main findings:
-\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt,parsep=0pt]
-  \item \textbf{Near-zero mean hub penalty at matched sites.} Closed-form orthogonal partial isometries transfer facts bidirectionally across Transformers, three attention-free recurrent families, 128-expert sparse routing, and $0.49\text{B}\text{--}32.5\text{B}$ scale. At fixed dimensionality ($k=256$) and layer sites, one shared coordinate hub matches direct pairwise 256-D maps on average ($35.45\%$ vs.\ $35.72\%$ on the Transformer triad; $33.13\%$ vs.\ $33.09\%$ across 15 matched-layer scale pairs) and routes unseen Gemma-2$\leftrightarrow$Falcon-Mamba bidirectionally via a three-Transformer hub ($44.4\% / 43.8\%$).
-  \item \textbf{Zero-text symbolic injection.} Without donor text or language pretraining, a per-recipient rigid $O(256)$ rotation maps an anonymous transductive Wikidata graph -- even via zero-gradient shifted positive pointwise mutual information SVD (SPPMI-SVD) -- into Transformers and (in a post-hoc validation-locked extension) an attention-free SSM, causally rewriting held-out completions ($22.6\%$ vs.\ $3.8\%$ stratified null in Falcon-Mamba-7B).
-  \item \textbf{Entity discrimination beyond shared answers.} Controlled matched-pair swaps between entities sharing a donor relation and answer (such as two Steven Spielberg films, \emph{Jaws} and \emph{Jurassic Park}) distinguish individual entities from an attention-free SSM into a Transformer under strictly zero-shot untruncated maps ($15/60$ versus $0/60$ across controls).
-  \item \textbf{Sharp empirical boundaries.} Transfer degrades when masked diffusion loses downstream context, fails on unseen-digit procedural tasks, trails blind output ensembling at early-mid layers, collapses without train-only attention-sink filtering on BOS-less models, and exposes pitfalls in passive mutual $k$-nearest neighbours ($\mknn$) layer selection and uncalibrated same-entity random baselines.
-\end{itemize}
+First, neither self-attention nor donor text is required. Closed-form orthogonal rotations transplant facts bidirectionally across Transformers, all three attention-free recurrent architectures, 128-expert sparse routing, and $0.49\text{B}\text{--}32.5\text{B}$ scale, while a single frozen 256-D consensus hub matches direct pairwise 256-D maps on average at matched sites ($35.45\%$ vs.\ $35.72\%$ on the Transformer triad; $33.13\%$ vs.\ $33.09\%$ across scale) and bridges unseen Gemma-2 and Falcon-Mamba through a three-Transformer hub ($44.4\% / 43.8\%$). Even an anonymous transductive Wikidata graph -- embedded via parameter-free spectral SVD with zero text and zero gradient training -- aligns via a single rigid $O(256)$ rotation into Transformers and (in a post-hoc extension) attention-free Falcon-Mamba, causally rewriting held-out completions ($22.6\%$ vs.\ $3.8\%$ stratified null).
 
-Taken together, these results move representational convergence from static correlation to a falsifiable causal interface: across radically different architectures -- and even from a pure symbolic graph -- independently built systems support a compact, reusable factual interface while keeping downstream computation private.
-\endgroup
+Second, we dissect what crosses the core and where it ends. Controlled zero-shot double-switches between entities sharing the exact same donor answer (such as two Steven Spielberg films, \emph{Jaws} and \emph{Jurassic Park}) distinguish individual entities from an attention-free SSM into a Transformer ($15/60$ vs.\ $0/60$ across controls). Yet the core has sharp boundaries: its writable window closes between $53\%$ and $72\%$ depth (explaining why passive similarity metrics often misfire late), and transfer degrades when masked diffusion loses downstream context, fails on unseen-digit procedural tasks, or collapses without train-only attention-sink filtering on BOS-less models.
+
+Together, these results move representational convergence from static correlation to a falsifiable causal interface: across radically different architectures -- and even from a pure symbolic graph -- independently built systems converge onto a compact, reusable factual core while keeping downstream computation private.
 \end{abstract}
 
 % ============================================================================
@@ -37,8 +31,8 @@ Taken together, these results move representational convergence from static corr
 \input{sections/03_methods}
 \input{sections/04_universality}
 \input{sections/05_mechanisms_depth_rank}
-\input{sections/06_boundaries}
 \input{sections/07_implications_outlook}
+\input{sections/08_conclusion}
 
 % ============================================================================
 % TMLR Standard Statements (Broader Impact, Reproducibility, AI Disclosure)
@@ -77,5 +71,6 @@ During this research and manuscript preparation, large language models assisted 
 \input{sections/08_latent_vs_output_ensembling}
 \input{sections/12_appendix_pc17_sheaf}
 \input{sections/13_appendix_pc16_ultra_aliens}
+\input{sections/06_boundaries}
 
 \end{document}

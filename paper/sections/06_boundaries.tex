@@ -1,7 +1,7 @@
-\section{Limitations}
+\section{Empirical Boundaries and Methodological Scope}
 \label{sec:boundaries}
 
-Understanding what a shared representational core \emph{is} requires showing just as plainly where it breaks down. Across our experiments, eight empirical failure modes point to a single rule: closed-form rigid rotations align a shared causal factual addressing subspace inside the training span, while leaving bidirectional context synthesis, general computation, decoding calibration, and out-of-span procedural circuits private to each model. Table~\ref{tab:boundaries_summary} gathers these limits alongside their full Appendix analyses.
+Understanding what Plato's Core \emph{is} requires mapping just as plainly where it ends. This appendix consolidates the eight empirical boundaries and six methodological caveats summarised in Section~\ref{sec:implications}, alongside cross-references to their full experimental breakdowns in Appendices~\ref{app:pc06b_tables}--\ref{app:pc16_ultra_aliens}. Table~\ref{tab:boundaries_summary} provides the master summary.
 
 \subsection{Single-Layer Reference Rates and Dark-Memory Controls}
 \label{sec:bound_dark}
@@ -17,7 +17,7 @@ Measured against that matched same-entity random floor (using pooled two-proport
 \subsection{Empirical Boundaries}
 \label{sec:bound_span}
 
-Beyond single-layer reference rates, six sharper boundaries show where closed-form rigid transfer runs out of room.
+Beyond single-layer reference rates and the entity-binding limits in Section~\ref{sec:mech_entity}, five additional empirical boundaries trace where closed-form rigid transfer runs out of room (all eight summarised in Table~\ref{tab:boundaries_summary}).
 
 \paragraph{Unseen-digit procedural tasks.}
 Our Span-Limited Identifiability Lemma (Lemma~\ref{lem:partial_isometry}, Appendix~\ref{app:prospective_theory}) suggests a candidate mechanism for why rigid maps generalise across unseen factual entities yet fail on unseen discrete tokens: when $N - 1 < \min(d_A, d_B)$, minimum-norm Procrustes is uniquely determined only inside the span of the training activations and zeroes out directions orthogonal to that span. Deterministic mid-program Python variable tracking (Appendix~\ref{sec:beyond_comp}) illustrates this empirical boundary starkly. Rigid rotations fitted across all digits $0\text{--}9$ transfer at $90\%\text{--}100\%$. Under five-fold cross-validation holding out two unseen digits per fold, however, rigid transfer fails across all four tested pairs ($0/4$), dropping to $1.2\%\text{--}22.1\%$ on digits $0\text{--}9$ and $0.0\%\text{--}11.2\%$ on digits $1\text{--}9$. As noted in Appendix~\ref{sec:beyond_comp}, Lemma~\ref{lem:partial_isometry} remains a \emph{hypothesis} for this failure rather than a direct proof (held-out projection energy per fold was not directly measured, and operand selection occurs at input token embeddings $\mathrm{Emb}$), so we treat this strictly as an empirical boundary rather than a claim about private arithmetic circuits.
