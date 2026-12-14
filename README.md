@@ -66,28 +66,44 @@ hub = fit_generalized_procrustes(
 
 ### Tier 2 — Full End-to-End GPU Reproduction (single 24 GiB GPU)
 
-All live activation extraction, alignment sweeps, and causal patching experiments run sequentially in `bfloat16` on a single 24 GiB GPU (using exact layer-by-layer streaming for `14B`–`32B` checkpoints):
+All live activation extraction, alignment sweeps, and causal patching forward passes run sequentially in `bfloat16` (with IEEE-754 `float64` alignment linear algebra) on a single 24 GiB GPU, using exact block/layer streaming for `14B`–`32B` checkpoints.
+
+Install the base GPU stack (or the recorded CUDA 12.8 reference stack in [`requirements-gpu-reference.txt`](requirements-gpu-reference.txt)):
 
 ```bash
+# Reference CUDA 12.8 stack (exact verified pins: torch==2.11.0+cu128, transformers==5.25.0, numpy==2.5.5)
+pip install -r requirements-gpu-reference.txt
+pip install --no-deps -e .
+
+# Or install against an existing CUDA PyTorch environment
 pip install -e ".[gpu]"
 ```
 
-Fetch upstream checkpoints at the exact pinned `repo@commit` revisions listed in [`NOTICE`](NOTICE), prepare splits against the hashes in `manifests/`, and run the per-phase scripts documented in [`experiments/`](experiments/).
+The base `[gpu]` stack covers all dense/GeGLU/Sparse-MoE Transformers, `LLaDA-8B-Base`, and `Falcon-Mamba-7B` (on the reference `use_kernels=False` pure-PyTorch path). Full seven-architecture reproduction across custom CUDA/Triton kernel families requires installing the optional architecture-specific extras per backend:
+
+```bash
+pip install -e ".[ssm]"    # optional fused CUDA kernels for Falcon-Mamba-7B (mamba-ssm, causal-conv1d)
+pip install -e ".[xlstm]"  # xLSTM-7B backend (add mlstm_kernels + Triton for --xlstm-kernels triton)
+pip install -e ".[rwkv]"   # RWKV-7-7.2B backend (flash-linear-attention + Triton; see experiments/README.md for source install)
+```
+
+Fetch upstream checkpoints at the exact pinned `repo@commit` revisions listed in [`NOTICE`](NOTICE), prepare splits against the hashes in `manifests/`, and follow the CUDA/backend notes and per-phase commands in [`experiments/README.md`](experiments/README.md).
 
 ## Repository Layout
 
 ```text
 platos-core/
-├── src/platos_core/        # Float64 Procrustes, GPA hub, stats & SHA-256 manifest verifier
-├── paper/                  # Flagship LaTeX source, vector figures & compiled main.pdf
-├── experiments/            # End-to-end GPU experiment scripts & reproducibility contract
-├── manifests/              # Entity-disjoint split manifests & pinned revision metadata
-├── summaries/              # Archived raw evaluation JSON summaries backing paper figures/tables
-├── tests/                  # CPU unit & numerical-precision test suite (pytest)
-├── NOTICE                  # All 19 pinned model & 2 dataset attributions (zero weights/text)
-├── CITATION.cff            # Machine-readable citation metadata
-├── pyproject.toml          # Package configuration
-└── LICENSE                 # MIT (code); paper, figures & documentation CC-BY-4.0
+├── src/platos_core/                 # Float64 Procrustes, GPA hub, stats & SHA-256 manifest verifier
+├── paper/                           # Flagship LaTeX source, vector figures & compiled main.pdf
+├── experiments/                     # End-to-end GPU experiment scripts & reproducibility contract
+├── manifests/                       # Entity-disjoint split manifests & pinned revision metadata
+├── summaries/                       # Archived raw evaluation JSON summaries backing paper figures/tables
+├── tests/                           # CPU unit & numerical-precision test suite (pytest)
+├── NOTICE                           # All 19 pinned model & 2 dataset attributions (zero weights/text)
+├── CITATION.cff                     # Machine-readable citation metadata
+├── pyproject.toml                   # Package configuration & optional extras ([dev], [gpu], [ssm], [xlstm], [rwkv])
+├── requirements-gpu-reference.txt   # Verified CUDA 12.8 GPU reference environment & backend notes
+└── LICENSE                          # MIT (code); paper, figures & documentation CC-BY-4.0
 ```
 
 ## Licensing & Safety

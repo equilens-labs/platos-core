@@ -63,9 +63,9 @@ Two honest methodological caveats qualify this comparison: (i) our latent evalua
 \subsection{Four-Quadrant Anatomy and Entity-Indexing Key Hypothesis}
 \label{sec:ensembling_anatomy}
 
-Dissecting test outcomes into four native-recall quadrants and comparing all six pairwise $\Core{256}$ blends ($512$\,B \texttt{FP16}) against full-rank $\Rfacts$ ($7\text{--}8$\,KB \texttt{FP16}; Appendix~\ref{app:tables}) clarifies the underlying mechanism:
+Dissecting test outcomes into four native-recall quadrants and comparing all six pairwise $k=256$ maps ($512$\,B \texttt{FP16}) against untruncated $\Rfacts$ ($7\text{--}8$\,KB \texttt{FP16}; Appendix~\ref{app:tables}) clarifies the underlying mechanism:
 \begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
-  \item \textbf{Bandwidth parity:} Full-rank $\Rfacts$ differs from $512$-byte $\Core{256}$ by only $-0.25$ to $+0.66\pp$ across all six directed pairs, showing the $\sim +1\pp$ ceiling at these sites is not simply a $k=256$ compression bottleneck.
+  \item \textbf{Bandwidth parity:} Untruncated $\Rfacts$ differs from pairwise $512$-byte $k=256$ maps by only $-0.25$ to $+0.66\pp$ across all six directed pairs, showing the $\sim +1\pp$ ceiling at these sites is not simply a $k=256$ compression bottleneck.
   \item \textbf{Zero super-additivity and modest donor-only lift:} Across $n=2{,}246$ \texttt{All Wrong} prompts, 3-way $\Core{256}$ hits $0.31\% / 0.45\% / 0.53\%$ vs.\ matched Haar $0.51\% / 0.55\% / 0.40\%$ (zero emergent knowledge synthesis). On \texttt{All/Both Right}, retention is $94.9\%\text{--}98.7\%$; on \texttt{Host Only Right}, preservation is $86.9\%\text{--}90.2\%$; and on \texttt{Donor(s) Only Right}, hit rates sit at $5.4\%$ ($8/148$ \texttt{Llama}), $5.7\%$ ($12/211$ \texttt{Mistral}; $11.8\%$ confidence-gated), and $13.4\%$ ($49/365$ \texttt{Qwen}; $16.4\%$ confidence-gated; note matched quadrant nulls were not archived inside \texttt{Donor Only}, so these rates cannot be equated directly to Phase~1 dark-memory unlock).
 \end{itemize}
 Taken together, these measurements are \emph{consistent with} the \textbf{derived hypothesis} that early-mid $\Core{256}$ operates as an \textbf{entity-indexing key} preceding downstream MLP factual retrieval rather than a post-retrieval answer bus. This neatly reconciles our early-mid boundary with recent latent collaboration frameworks that operate at final-layer or multi-layer post-retrieval states \citep{huang2026rise,peng2026statebridge,zou2026latentmas}.
@@ -75,7 +75,7 @@ Taken together, these measurements are \emph{consistent with} the \textbf{derive
 \begin{paperbox}
 \paperfigure[\linewidth]{fig7_ensembling.pdf}{Early-mid latent blending vs.\ blind cross-tokeniser output ensembling across 3,185 CounterFact test prompts.}
 \figcaprule
-\caption{\textbf{Early-mid latent blending vs.\ blind cross-tokeniser output ensembling ($n{=}3{,}185$).} Blind sequence-probability ($27.13\%$, cobalt) and sequence log-probability ($26.88\%$, cobalt) ensembling decisively outperform early-mid $\Core{256}$ blending (graphite; Llama $24.65\%$ 3-way, $24.84\%$ pairwise) and the best standalone model (silver; Llama-3.1-8B $24.84\%$, dashed crimson). Qwen's $+0.91\pp$ lift ($18.02\% \to 18.93\%$) is a donor-transplant effect (pure donor replacement reaches $19.18\%$).}
+\caption{\textbf{Early-mid latent blending vs.\ blind cross-tokeniser output ensembling ($n{=}3{,}185$).} Blind sequence-probability ($27.13\%$, cobalt) and sequence log-probability ($26.88\%$, cobalt) ensembling decisively outperform early-mid $\Core{256}$ blending (graphite; Llama $24.65\%$ 3-way hub, $24.84\%$ pairwise $k{=}256$) and the best standalone model (silver; Llama-3.1-8B $24.84\%$, dashed crimson). Qwen's $+0.91\pp$ lift ($18.02\% \to 18.93\%$) is a donor-transplant effect (pure donor replacement reaches $19.18\%$).}
 \label{fig:ensembling}
 \end{paperbox}
 \end{figure}

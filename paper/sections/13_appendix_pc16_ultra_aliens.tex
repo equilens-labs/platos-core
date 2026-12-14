@@ -22,12 +22,12 @@ Figure~\ref{fig:ultra_aliens} visualises all 18 directed pairs alongside the LLa
 \begin{paperbox}
 \paperfigure[\linewidth]{fig10_ultra_aliens.pdf}{Complete 18-pair breakdown for xLSTM-7B, RWKV-7-7.2B, and LLaDA-8B-Base plus the bidirectional-context control.}
 \figcaprule
-\caption{\textbf{Complete 18-pair held-out matrix for attention-free RNNs and masked diffusion.} \textbf{a},~Full-rank rigid transfer (charcoal), frozen 3-way hub (cobalt dots), layer-0 baseline (open squares), and 5-seed Haar nulls (crimson) across xLSTM-7B, RWKV-7-7.2B, and LLaDA-8B-Base ($0\%$ collapse across all 18 pairs). \textbf{b},~Stripping the downstream relation suffix and \texttt{[MASK]} slots collapses deep L28 LLaDA transfer back to layer~0 on disjoint-vocabulary recipients.}
+\caption{\textbf{Complete 18-pair held-out matrix for attention-free RNNs and masked diffusion.} \textbf{a},~Untruncated rigid transfer (charcoal), frozen 3-way hub (cobalt dots), input token-embedding (\texttt{Emb}, plotted as ``Raw L0 embed'') baseline (open squares), and 5-seed Haar nulls (crimson) across xLSTM-7B, RWKV-7-7.2B, and LLaDA-8B-Base ($0\%$ collapse across all 18 pairs). \textbf{b},~Stripping the downstream relation suffix and \texttt{[MASK]} slots collapses deep L28 LLaDA transfer back to the input token-embedding (\texttt{Emb}) baseline on disjoint-vocabulary recipients.}
 \label{fig:ultra_aliens}
 \end{paperbox}
 \end{figure}
 
-Both zero-attention RNNs (xLSTM-7B and RWKV-7-7.2B) are recorded as \texttt{PARTIAL} because strict \texttt{BIDIRECTIONAL\_\allowbreak PASS} required $6/6$ pairs whereas each cleared $5/6$: xLSTM$\to$Mistral missed $50\%$ self-ratio ($44.8\%$), $+20\pp$ vs.\ Haar ($+17.6\pp$), and $+15\pp$ vs.\ L0 ($+14.2\pp$) despite $k=256$ rising to $21.8\%$ ($116.0\%$ retention) and the frozen hub reaching $25.0\%$ ($59.5\%$ of self); Llama$\to$RWKV-7 achieved $54.0\%$ ($101.5\%$ of self, $+50.6\pp$ over L0, Holm $p = 2.11\times 10^{-80}$) and missed \texttt{PASS} solely by $1.3\pp$ on the $75.0\%$ $k=256$ retention gate ($73.7\%$). Across all 18 pairs (Holm-corrected over $m=18$), only $1/18$ (LLaDA$\to$Qwen at L28, $+6.4\pp$, $p_{\text{Holm}} = 0.0053$) triggered non-rigidity; $0/12$ RNN pairs flagged non-rigidity, $7/9$ Warm$\to$Alien affine deltas were negative, and on Qwen$\to$RWKV-7 rigid outperformed validation-tuned Ridge-Affine by $+12.9\pp$ ($p_{\text{Holm}} = 1.31\times 10^{-12}$).
+Both zero-attention RNNs (xLSTM-7B and RWKV-7-7.2B) are recorded as \texttt{PARTIAL} because strict \texttt{BIDIRECTIONAL\_\allowbreak PASS} required $6/6$ pairs whereas each cleared $5/6$: xLSTM$\to$Mistral missed $50\%$ self-ratio ($44.8\%$), $+20\pp$ vs.\ Haar ($+17.6\pp$), and $+15\pp$ vs.\ \texttt{Emb} ($+14.2\pp$) despite $k=256$ rising to $21.8\%$ ($116.0\%$ retention) and the frozen hub reaching $25.0\%$ ($59.5\%$ of self); Llama$\to$RWKV-7 achieved $54.0\%$ ($101.5\%$ of self, $+50.6\pp$ over \texttt{Emb}, Holm $p = 2.11\times 10^{-80}$) and missed \texttt{PASS} solely by $1.3\pp$ on the $75.0\%$ $k=256$ retention gate ($73.7\%$). Across all 18 pairs (Holm-corrected over $m=18$), only $1/18$ (LLaDA$\to$Qwen at L28, $+6.4\pp$, $p_{\text{Holm}} = 0.0053$) triggered non-rigidity; $0/12$ RNN pairs flagged non-rigidity, $7/9$ Warm$\to$Alien affine deltas were negative, and on Qwen$\to$RWKV-7 rigid outperformed validation-tuned Ridge-Affine by $+12.9\pp$ ($p_{\text{Holm}} = 1.31\times 10^{-12}$).
 
 Mean $k$-sweep retention across $k \in \{32, 64, 128, 256, 512, 1024\}$ confirms compact core structure across all three families: xLSTM-7B ($34.6\%$, $59.9\%$, $80.9\%$, $94.6\%$, $99.4\%$, $103.3\%$), RWKV-7-7.2B ($33.6\%$, $57.8\%$, $74.7\%$, $89.4\%$, $99.6\%$, $98.3\%$), and LLaDA-8B ($55.6\%$, $76.6\%$, $91.6\%$, $99.0\%$, $103.0\%$, $103.7\%$). Finally, surface $\mknn$ ($k=10$) failed as a causal layer selector just as in dense Transformers and SSMs, collapsing transfer at peak $\mknn$ layers to $0.4\%\text{--}1.2\%$ on xLSTM$\leftrightarrow$Llama and RWKV-7$\to$Llama and $12.4\%$ on Mistral$\to$RWKV-7. Two methodological bounds apply specifically to the LLaDA-8B boundary: \texttt{subject\_prefix\_\allowbreak only} was evaluated at the validation-selected donor layers (L25/L28) rather than re-swept across earlier layers where masked-versus-prefix cosine similarity remains higher ($0.85\text{--}0.93$), and single-token patching at one layer under-estimates total writable entity capacity in bidirectional architectures, leaving multi-token span patching to future work.
 
@@ -41,7 +41,7 @@ Mean $k$-sweep retention across $k \in \{32, 64, 128, 256, 512, 1024\}$ confirms
 \begin{tabular}{@{}lcrrrrrrrrrrc@{}}
 \toprule
 \rowcolor{theadbg}
-\thead{Donor $\to$ Recip.} & \thead{Layers} & \thead{Self} & \thead{Rigid} & \thead{\%Self} & \thead{$k{=}256$} & \thead{Hub} & \thead{Haar} & \thead{Shuf} & \thead{L0} & \thead{Aff.$\Delta$} & \thead{Holm $p$} & \thead{Verd.} \\
+\thead{Donor $\to$ Recip.} & \thead{Layers} & \thead{Self} & \thead{Rigid} & \thead{\%Self} & \thead{$k{=}256$} & \thead{Hub} & \thead{Haar} & \thead{Shuf} & \thead{Emb} & \thead{Aff.$\Delta$} & \thead{Holm $p$} & \thead{Verd.} \\
 \midrule
 \addlinespace[3pt]
 xLSTM $\to$ Llama   & 19$\to$7  & 54.8 & 43.2 &  78.8 & 33.0 & 41.4 & 3.56 & 2.8 & 13.6 & $+3.6$ & $1.0\text{e-}59$ & PASS \\
@@ -60,7 +60,7 @@ Qwen $\to$ RWKV-7   & 14$\to$16 & 57.8 & 51.7 &  89.5 & 55.2 & 53.9 & 1.34 & 1.1
 \addlinespace[3pt]
 \bottomrule
 \end{tabular}
-\tabnote{All flip rates in \%; \texttt{PART} = \texttt{PARTIAL}. \texttt{Aff.$\Delta$} is Ridge-Affine minus Rigid (pp); \texttt{Haar} displays the 5-seed span-preserving random orthogonal mean (used for clustered bootstrap CIs), whereas \texttt{Holm $p$} reports the 6-pair Holm-adjusted exact two-sided McNemar test against binary paired Haar seed~0. $^\dagger$Llama$\to$RWKV-7 cleared every causal/control gate ($101.5\%$ of self, $+50.6\pp$ vs.\ L0) and missed PASS solely on $k{=}256$ retention ($73.7\%$ vs.\ $75.0\%$).}
+\tabnote{All flip rates in \%; \texttt{PART} = \texttt{PARTIAL}. \texttt{Aff.$\Delta$} is Ridge-Affine minus Rigid (pp); \texttt{Emb} denotes the raw input token-embedding control (distinct from zero-indexed block outputs $\text{L}\ell$); \texttt{Haar} displays the 5-seed span-preserving random orthogonal mean (used for clustered bootstrap CIs), whereas \texttt{Holm $p$} reports the 6-pair Holm-adjusted exact two-sided McNemar test against binary paired Haar seed~0. $^\dagger$Llama$\to$RWKV-7 cleared every causal/control gate ($101.5\%$ of self, $+50.6\pp$ vs.\ \texttt{Emb}) and missed PASS solely on $k{=}256$ retention ($73.7\%$ vs.\ $75.0\%$).}
 \end{table}
 
 \begin{table}[htbp]
@@ -73,7 +73,7 @@ Qwen $\to$ RWKV-7   & 14$\to$16 & 57.8 & 51.7 &  89.5 & 55.2 & 53.9 & 1.34 & 1.1
 \begin{tabular}{@{}lcrrrrrrrrrrrc@{}}
 \toprule
 \rowcolor{theadbg}
-\thead{Donor $\to$ Recip.} & \thead{Layers} & \thead{Self} & \thead{Rigid} & \thead{\%Self} & \thead{$k{=}256$} & \thead{Hub} & \thead{Haar} & \thead{L0} & \thead{Aff.$\Delta$} & \thead{Pref.} & \thead{Holm $p$} & \thead{Verd.} \\
+\thead{Donor $\to$ Recip.} & \thead{Layers} & \thead{Self} & \thead{Rigid} & \thead{\%Self} & \thead{$k{=}256$} & \thead{Hub} & \thead{Haar} & \thead{Emb} & \thead{Aff.$\Delta$} & \thead{Pref.} & \thead{Holm $p$} & \thead{Verd.} \\
 \midrule
 \addlinespace[3pt]
 LLaDA $\to$ Llama   & 25$\to$7  & 42.7 & 29.6 &  69.4 & 26.1 & 31.2 & 2.45 & 25.3$^\ddagger$ & $+3.2$ & 25.1 & $2.0\text{e-}30$ & BND \\
@@ -86,5 +86,5 @@ Qwen $\to$ LLaDA    & 14$\to$13 & 18.3 & 13.0 &  71.4 & 14.5 & 13.6 & 5.45 &  4.
 \addlinespace[3pt]
 \bottomrule
 \end{tabular}
-\tabnote{All flip rates in \%; \texttt{BND} = \texttt{BOUNDARY}; shuffled nulls sit at $0.8\%\text{--}4.6\%$. \texttt{Pref.} reports the \texttt{subject\_prefix\_only} control at $(L_D^*, L_R^*)$ stripping relation suffix and \texttt{[MASK]} slots; \texttt{Haar} displays the 5-seed mean while \texttt{Holm $p$} reports exact two-sided McNemar against binary paired Haar seed~0. $^\ddagger$Llama-3-derived 126k vocabulary overlap lifts raw L0 to $25.3\%$. $^*$Sole pair out of 18 flagging Holm-corrected non-rigidity ($p_{\text{Holm}}{=}0.0053$ at L28). Prefix-only drops are McNemar $p{=}7.16\times 10^{-18}$ (Mistral) and $p{=}8.31\times 10^{-32}$ (Qwen).}
+\tabnote{All flip rates in \%; \texttt{BND} = \texttt{BOUNDARY}; shuffled nulls sit at $0.8\%\text{--}4.6\%$. \texttt{Pref.} reports the \texttt{subject\_prefix\_only} control at $(L_D^*, L_R^*)$ stripping relation suffix and \texttt{[MASK]} slots; \texttt{Haar} displays the 5-seed mean while \texttt{Holm $p$} reports exact two-sided McNemar against binary paired Haar seed~0. $^\ddagger$Llama-3-derived 126k vocabulary overlap lifts the raw input token-embedding control (\texttt{Emb}, distinct from zero-indexed block outputs $\text{L}\ell$) to $25.3\%$. $^*$Sole pair out of 18 flagging Holm-corrected non-rigidity ($p_{\text{Holm}}{=}0.0053$ at L28). Prefix-only drops are McNemar $p{=}7.16\times 10^{-18}$ (Mistral) and $p{=}8.31\times 10^{-32}$ (Qwen).}
 \end{table}

@@ -43,8 +43,19 @@ Repository = "https://github.com/equilens-labs/platos-core"
 
 [project.optional-dependencies]
 figures = ["matplotlib>=3.8"]
-# Optional architecture-specific backends (PC-06/PC-16): mamba-ssm, xlstm, flash-linear-attention
-gpu = ["torch>=2.5", "transformers>=4.48", "pyarrow>=14.0", "safetensors>=0.4"]
+gpu = [
+    "torch>=2.5",
+    "transformers>=4.48",
+    "accelerate>=1.0",
+    "pyarrow>=14.0",
+    "safetensors>=0.4",
+    "scipy>=1.10",
+]
+# Optional architecture-specific backends for custom CUDA/Triton kernel families (PC-06 / PC-16).
+# Base [gpu] reproduces dense/GeGLU/MoE Transformers, LLaDA-8B, and Falcon-Mamba-7B (pure-PyTorch path).
+ssm = ["mamba-ssm>=2.2", "causal-conv1d>=1.4"]
+xlstm = ["xlstm>=2.0"]
+rwkv = ["flash-linear-attention>=0.1"]
 dev = ["pytest>=7.4", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]

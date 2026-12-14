@@ -14,7 +14,7 @@ That finding raises three deeper questions that structure this paper:
   \item \textbf{Where does the shared core live, and where does it end?} Which layers accept transplanted memories, how compact is the shared space across scale, and which computations remain private to each model?
 \end{enumerate}
 
-To answer these questions, we run a systematic causal study across 19 open-weight checkpoints spanning eight model families and seven neural architectures -- from $0.5\text{B}$ to $32\text{B}$ parameters -- alongside an anonymous, zero-text Wikidata knowledge graph\footnote{Wikidata (\url{https://www.wikidata.org}), accessed via the Wikidata5M entity--relation graph \citep{wang2021kepler}.}. Table~\ref{tab:nomenclature} summarises our model paradigms, acronyms, and key symbols so readers have a single reference point throughout the paper, and Figure~\ref{fig:overview_mechanism} sketches the cross-substrate mechanism.
+To answer these questions, we run a systematic causal study across 19 open-weight checkpoints spanning eight model families and seven neural architectures -- from $0.49\text{B}$ to $32.5\text{B}$ parameters -- alongside an anonymous, zero-text Wikidata knowledge graph\footnote{Wikidata (\url{https://www.wikidata.org}), accessed via the Wikidata5M entity--relation graph \citep{wang2021kepler}.}. Table~\ref{tab:nomenclature} summarises our model paradigms, acronyms, and key symbols so readers have a single reference point throughout the paper, and Figure~\ref{fig:overview_mechanism} sketches the cross-substrate mechanism.
 
 \begin{table}[t]
 \centering
@@ -30,7 +30,7 @@ To answer these questions, we run a systematic causal study across 19 open-weigh
 \thead{Term / Symbol} & \thead{Full Name / Representative Models} & \thead{Role in This Study} & \thead{Section} \\
 \midrule
 \addlinespace[3pt]
-Dense Transformer & Qwen2.5 ($0.5\text{B}\text{--}32\text{B}$), Llama-3.1/3.2, Mistral-7B \citep{yang2024qwen25,dubey2024llama3,jiang2023mistral} & Baseline anchor triad, scale ladder, and post-training kinship checks & \S\ref{sec:methods}, \S\ref{sec:universality} \\
+Dense Transformer & Qwen2.5 ($0.49\text{B}\text{--}32.5\text{B}$), Llama-3.1/3.2, Mistral-7B \citep{yang2024qwen25,dubey2024llama3,jiang2023mistral} & Baseline anchor triad, scale ladder, and post-training kinship checks & \S\ref{sec:methods}, \S\ref{sec:universality} \\
 GeGLU Transformer & Gemma-2-9B \citep{gemmateam2024gemma2} & Soft-capped attention, GeGLU blocks, and 256k vocabulary & \S\ref{sec:univ_aliens} \\
 MoE & Sparse Mixture-of-Experts (Qwen3-30B-A3B; \citealp{yang2025qwen3}) & Conditional routing through 8 of 128 experts per token & \S\ref{sec:univ_scale_moe} \\
 SSM & Selective State-Space Model (Falcon-Mamba-7B; \citealp{zuo2024falconmamba}) & Pure 64-layer attention-free recurrence & \S\ref{sec:univ_aliens}, \S\ref{sec:mech_entity} \\
@@ -39,6 +39,9 @@ Masked Diffusion & LLaDA-8B-Base \citep{nie2025llada} & Bidirectional non-autore
 Wikidata5M KG & Anonymous zero-text knowledge graph \citep{wang2021kepler} & Non-neural, text-free symbolic donor ($55\text{k}$ entities) & \S\ref{sec:univ_symbolic} \\
 $\Core{256}$ & Frozen 256-D consensus hub & Shared orthogonal space built via Generalised Procrustes & \S\ref{sec:methods_procrustes}, \S\ref{sec:univ_hub} \\
 $\mknn$ & Mutual $k$-nearest neighbours & Observational similarity baseline contrasted with causal patching & \S\ref{sec:mech_depth} \\
+BPE / RNN / KG & Byte-Pair Encoding; Recurrent Neural Network; Knowledge Graph & Tokeniser, attention-free sequence, and symbolic-graph shorthand & \S\ref{sec:universality} \\
+MRR / $R@5$ & Mean Reciprocal Rank; Recall at top~5 & Link-prediction and within-relation retrieval metrics & \S\ref{sec:univ_symbolic}, App.~\ref{app:pc17_symbolic} \\
+AUROC / SA & Area Under ROC Curve; Sign-Agnostic null/pass & Read-only portable-probe separability and sign-agnostic null gate & App.~\ref{sec:beyond_facts} \\
 \addlinespace[3pt]
 \bottomrule
 \end{tabularx}
@@ -51,7 +54,7 @@ The remainder of the paper is organised in four parts:
   \item \textbf{Methodology (Section~\ref{sec:methods}).} We formalise our closed-form rigid rotation, train-only outlier filter, and multi-model $\Core{256}$ hub, alongside our live causal patching protocol and negative controls.
   \item \textbf{Breadth across architectures, scale, and symbolic graphs (Section~\ref{sec:universality}).} We test direct pairwise rotations, pairwise 256-D maps, and a frozen 256-D consensus hub across Transformers, three attention-free recurrent families, a 128-expert MoE, a masked diffusion model, a $0.49\text{B}\text{--}32.5\text{B}$ parameter span, and a zero-text Wikidata knowledge graph.
   \item \textbf{Mechanism, depth, and dimensionality (Section~\ref{sec:mechanisms}).} Using matched-pair swaps that hold coarse attributes fixed (such as two films by the same director), we test whether rotations carry specific entity identity, map where across depth the causal window opens and closes, and examine how core dimensionality behaves with scale.
-  \item \textbf{Boundaries and implications (Sections~\ref{sec:boundaries}--\ref{sec:implications}).} We chart where rigid alignment breaks down -- including masked diffusion, unseen arithmetic, early-mid latent ensembling, and uncalibrated controls -- and discuss what this split between a \emph{public factual core} and \emph{private computation} means for interpretability and cross-substrate alignment.
+  \item \textbf{Boundaries and implications (Sections~\ref{sec:boundaries}--\ref{sec:implications}).} We chart where rigid alignment breaks down -- including masked diffusion, unseen-digit procedural tasks, early-mid latent ensembling, and uncalibrated controls -- and discuss what this split between a \emph{public factual core} and \emph{private computation} means for interpretability and cross-substrate alignment.
 \end{itemize}
 
 \begin{figure}[tb]

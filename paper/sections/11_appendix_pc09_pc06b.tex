@@ -1,7 +1,7 @@
 \section{Complete Large-Scale and Sparse MoE Matrices (Phase~9)}
 \label{app:pc09_tables}
 
-Tables~\ref{tab:app_pc09_joint}--\ref{tab:app_pc09_rank} archive all 31 pre-registered directed pairs from our $0.5\text{B}\to 32\text{B}$ dense and 128-expert Sparse MoE (\texttt{Qwen3-30B-A3B-Base}) sweep ($6$ recipients, $51$ condition-blocks including $20$ dual-condition \texttt{all\_train} sensitivity runs; derangement audit $0/0/0$ violations in $51/51$ blocks; 8-token collapse $\le 2.5\%$ throughout). All $12/12$ primary pairs pass on code-registered \texttt{joint} (Track~9A Holm $p \le 5.94\times 10^{-39}$; Track~9B Holm $p \le 6.24\times 10^{-39}$), and $18/19$ secondary pairs clear every threshold (\texttt{Qwen-0.5B}$\to$\texttt{Qwen-14B} is partial at $47.0\%$ of self-swap). Because $16/31$ frozen 3-way hub runs patched canonical layers (\texttt{SYM\_LAYERS}: Llama~L7, Mistral~L9, Qwen~L12) differing from the pairwise optimal layers $(L_A^*, L_B^*)$, and the hub never significantly beat direct full-rank rigid on any of the 31 pairs (e.g., \texttt{30B-MoE}$\to$\texttt{Llama-8B} hub $36.4\%$ at L7 vs.\ rigid $33.4\%$ at L5, McNemar $p=0.142$, reversing to $-8.8\pp$ on \texttt{all\_train}), we do not claim multi-family hub denoising.
+Tables~\ref{tab:app_pc09_joint}--\ref{tab:app_pc09_rank} archive all 31 pre-registered directed pairs from our $0.5\text{B}\to 32\text{B}$ dense and 128-expert Sparse MoE (\texttt{Qwen3-30B-A3B-Base}) sweep ($6$ recipients, $51$ condition-blocks including $20$ dual-condition \texttt{all\_train} sensitivity runs; derangement audit $0/0/0$ violations in $51/51$ blocks; 8-token collapse $\le 2.5\%$ throughout). All $12/12$ primary pairs pass on code-registered \texttt{joint} (Track~9A Holm $p \le 5.94\times 10^{-39}$; Track~9B Holm $p \le 6.24\times 10^{-39}$), and $18/19$ secondary pairs clear every threshold (\texttt{Qwen-0.5B}$\to$\texttt{Qwen-14B} is partial at $47.0\%$ of self-swap). Because $16/31$ frozen 3-way hub runs patched canonical layers (\texttt{SYM\_LAYERS}: Llama~L7, Mistral~L9, Qwen~L12) differing from the pairwise optimal layers $(L_A^*, L_B^*)$, and the hub never significantly beat direct untruncated rigid on any of the 31 pairs (e.g., \texttt{30B-MoE}$\to$\texttt{Llama-8B} hub $36.4\%$ at L7 vs.\ rigid $33.4\%$ at L5, McNemar $p=0.142$, reversing to $-8.8\pp$ on \texttt{all\_train}), we do not claim multi-family hub denoising.
 
 \begin{table}[htbp]
 \centering
@@ -61,12 +61,12 @@ Qwen-0.5B $\to$ Qwen-32B & L5$\to$L24 & 265 & 48.3\% & 32.5\% & 67.2\% & $+2.3$ 
 \caption{\textbf{Full-training-pool (\texttt{all\_train}) sensitivity matrix across all 20 dual-condition Phase~9 pairs ($n_{\text{te}}{=}500$ recipient-recalled swaps).} Dense \texttt{14B}$\to$\texttt{Llama} triggers the largest affine lift ($+7.6\pp$), while the 3-way hub trails untruncated rigid fits on $20/20$ pairs.}
 \label{tab:app_pc09_alltrain}
 \scriptsize
-\setlength{\tabcolsep}{4.8pt}
+\setlength{\tabcolsep}{4.2pt}
 \setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 \rowcolor{theadbg}
-\thead{Directed Pair} & \thead{Full Rigid} & \thead{$k{=}256$ Ret.} & \thead{$k_{85}$} & \thead{Aff.\ $\Delta$ (McN $p$)} & \thead{Hub 256} & \thead{Hub $-$ Full} \\
+\thead{Directed Pair} & \thead{Untrunc.\ Rigid} & \thead{$k{=}256$ Ret.} & \thead{$k_{85}$} & \thead{Aff.\ $\Delta$ (McN $p$)} & \thead{Hub 256} & \thead{Hub $-$ Untrunc.} \\
 \midrule
 \addlinespace[3pt]
 Qwen-0.5B $\to$ Llama-8B & 23.0\% & 93.0\% & 118.8 & $+1.2\pp$ (0.362) & 19.8\% & $-3.2\pp$ \\
@@ -142,7 +142,7 @@ To test entity-level binding across incompatible architectures, we evaluated fou
 \begin{tabular}{@{}llrrrrrrrrr@{}}
 \toprule
 \rowcolor{theadbg}
-\thead{Direction} & \thead{Slice} & \thead{$n$ (clust.)} & \thead{Self} & \thead{Rigid} & \thead{\_rc} & \thead{$k{=}256$} & \thead{L0} & \thead{Wrong} & \thead{Haar} & \thead{Gate} \\
+\thead{Direction} & \thead{Slice} & \thead{$n$ (clust.)} & \thead{Self} & \thead{Rigid} & \thead{\_rc} & \thead{$k{=}256$} & \thead{Emb} & \thead{Wrong} & \thead{Haar} & \thead{Gate} \\
 \midrule
 \addlinespace[3pt]
 Llama $\to$ Mamba & A & 120 (5) & 78.3\% & 52.5\% & 61.7\% & 54.2\% & 28.3\% & 0.0\% & 2.2\% & PASS \\
@@ -157,7 +157,7 @@ Mamba $\to$ Llama & D & 120 (57) & 85.0\% & 45.8\% & 51.7\% & 24.2\% & 4.2\% & 2
 \addlinespace[3pt]
 \bottomrule
 \end{tabular}
-\tabnote{Raw zero-shot \texttt{full\_rigid} is primary; secondary transductive \texttt{\_rc} uses un-re-centred controls. $^\dagger$Below pre-registered $n \ge 80$ target; $^\ddagger$Slice~D uses crossed same-answer siblings as its wrong-donor check.}
+\tabnote{Raw zero-shot \texttt{full\_rigid} is primary; secondary transductive \texttt{\_rc} uses un-re-centred controls. \texttt{Emb} denotes the CounterFact-fitted input token-embedding Procrustes control (distinct from zero-indexed block outputs $\text{L}\ell$). $^\dagger$Below pre-registered $n \ge 80$ target; $^\ddagger$Slice~D uses crossed same-answer siblings as its wrong-donor check.}
 \end{table}
 
 \begin{table}[htbp]
@@ -182,7 +182,7 @@ Untruncated rigid (0-shot) & 25.0\% & 66.7\% & 13.3\% & 6.8\% & 61.0\% & 22.0\% 
 Untruncated rigid (re-cent., 2nd) & 31.7\% & 71.7\% & 18.3\% & 15.3\% & 59.3\% & 15.3\% \\
 $k{=}256$ (strictly 0-shot) & 11.7\% & 36.7\% & 30.0\% & 0.0\% & 18.6\% & 25.4\% \\
 $k{=}256$ (re-centred, 2nd) & 10.0\% & 50.0\% & 25.0\% & 3.4\% & 30.5\% & 15.3\% \\
-L0 embedding Procrustes & 0.0\% & 8.3\% & 55.0\% & 0.0\% & 5.1\% & 35.6\% \\
+Input embedding (\texttt{Emb}) Procrustes & 0.0\% & 8.3\% & 55.0\% & 0.0\% & 5.1\% & 35.6\% \\
 Crossed same-answer sibling & 0.0\% & 5.0\% & 13.3\% & 0.0\% & 0.0\% & 22.0\% \\
 Haar-5 random rotation & 0.0\% & --- & 57.7\% & 0.0\% & --- & 33.9\% \\
 \addlinespace[3pt]
@@ -191,4 +191,4 @@ Haar-5 random rotation & 0.0\% & --- & 57.7\% & 0.0\% & --- & 33.9\% \\
 \tabnote{``Untruncated rigid'' has rank $\le 2{,}399 < 4{,}096$ ($N{=}2{,}400$ centred anchors); because per-pair binary overlap between untruncated and $k{=}256$ outcomes was not archived and general single-arm transfer also drops sharply ($55/120 \to 29/120$), the $25.0\% \to 11.7\%$ difference is reported descriptively.}
 \end{table}
 
-\noindent\textbf{Statistical and control disclosures.} (i)~Holm--Bonferroni adjustments in the battery are applied within each slice $\times$ direction cell to raw \texttt{full\_rigid} tests; McNemar contrasts against Haar pair against \texttt{haar5\_full\_seed0} whilst the $\le 5\%$ gate uses the 5-seed mean. (ii)~Donor-clustered sign-flip permutation tests ($10{,}000$ permutations, Monte-Carlo floor $p \le 1.0\times 10^{-4}$) operate on per-arm hits ($n_{\text{clust}} = 57$ Mamba$\to$Llama, $55$ Llama$\to$Mamba), whereas pair-level double-switch exact McNemar tests ($p=6.10\times 10^{-5}$, within-cell Holm $p=1.22\times 10^{-4}$) do not cluster across recurring group entities/hosts because per-item binary double-switch vectors were not persisted. (iii)~Secondary \texttt{\_rc} comparisons used un-re-centred controls; raw zero-shot \texttt{full\_rigid} clears all Mamba$\to$Llama Slice~D gates without \texttt{\_rc}. (iv)~The CounterFact-fitted L0 embedding control lacked an independent retrieval-fidelity check, and \texttt{source\_answer\_intrusion\_rate} was $0.0\%$ across all arms including controls (low-power metric), so excluding pure answer-level transfer rests strictly on Slice~D's identical-$A_{\text{source}}$ matched-pair design.
+\noindent\textbf{Statistical and control disclosures.} (i)~Holm--Bonferroni adjustments in the battery are applied within each slice $\times$ direction cell to raw \texttt{full\_rigid} tests; McNemar contrasts against Haar pair against \texttt{haar5\_full\_seed0} whilst the $\le 5\%$ gate uses the 5-seed mean. (ii)~Donor-clustered sign-flip permutation tests ($10{,}000$ permutations, Monte-Carlo floor $p \le 1.0\times 10^{-4}$) operate on per-arm hits ($n_{\text{clust}} = 57$ Mamba$\to$Llama, $55$ Llama$\to$Mamba), whereas pair-level double-switch exact McNemar tests ($p=6.10\times 10^{-5}$, within-cell Holm $p=1.22\times 10^{-4}$) do not cluster across recurring group entities/hosts because per-item binary double-switch vectors were not persisted. (iii)~Secondary \texttt{\_rc} comparisons used un-re-centred controls; raw zero-shot \texttt{full\_rigid} clears all Mamba$\to$Llama Slice~D gates without \texttt{\_rc}. (iv)~The CounterFact-fitted input token-embedding (\texttt{Emb}) control lacked an independent retrieval-fidelity check, and \texttt{source\_answer\_intrusion\_rate} was $0.0\%$ across all arms including controls (low-power metric), so excluding pure answer-level transfer rests strictly on Slice~D's identical-$A_{\text{source}}$ matched-pair design.

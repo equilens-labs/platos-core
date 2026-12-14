@@ -1,6 +1,6 @@
 # Paper 1 Reproducibility Guide & Experiment Scripts
 
-This directory contains the self-contained experiment scripts, shared evaluation utilities (`eval_common.py`), and figure plotters for reproducing every quantitative result in ***Plato's Core: Causal Representational Convergence Across Architectures and Scale***.
+This directory contains the experiment scripts, shared evaluation utilities (`eval_common.py`), and figure plotters for reproducing the quantitative results in ***Plato's Core: Causal Representational Convergence Across Architectures and Scale***.
 
 No upstream model weights and no third-party dataset text are redistributed here. All external assets are fetched directly from upstream hubs at the pinned revisions recorded in [`../NOTICE`](../NOTICE).
 
@@ -48,8 +48,23 @@ python -c "from platos_core import verify_manifest; print('manifests:', len(veri
 
 ## Tier 2 — Full GPU Reproduction (single 24 GiB GPU)
 
-- **Compute precision:** `bfloat16` for forward passes; IEEE-754 `float64` for all Procrustes, Generalised Orthogonal Procrustes (GPA), Ridge-Affine, RMT, and Sheaf Connection Laplacian linear algebra.
-- **Reference environment:** Python `>=3.10`, `torch>=2.5`, `transformers>=4.48`, `numpy>=1.24`, `scipy>=1.10`.
+- **Compute precision:** `bfloat16` for neural forward passes; IEEE-754 `float64` for all Procrustes, Generalised Orthogonal Procrustes (GPA), Ridge-Affine, RMT, and Sheaf Connection Laplacian linear algebra.
+- **Reference GPU environment:** Recorded on Python `3.12.3` with `torch==2.11.0+cu128`, `transformers==5.25.0`, `numpy==2.5.5`, and core numeric/ML dependencies (`scipy>=1.10`, `accelerate>=1.0`, `safetensors>=0.4`, `pyarrow>=14.0`). See [`../requirements-gpu-reference.txt`](../requirements-gpu-reference.txt) for exact verified pins versus lower-bounded dependencies.
+- **Base GPU install (Transformers, MoE, LLaDA-8B, and pure-PyTorch Falcon-Mamba-7B):**
+
+  ```bash
+  # Option A: match the recorded CUDA 12.8 reference stack
+  pip install -r requirements-gpu-reference.txt
+  pip install --no-deps -e .
+
+  # Option B: standard CUDA PyTorch environment
+  pip install -e ".[gpu]"
+  ```
+
+- **Architecture-specific optional backends (`PC-06` / `PC-16`):** Full seven-architecture reproduction spans custom CUDA/Triton kernel ecosystems and is therefore installed per backend family rather than as a single monolithic wheel set:
+  - **Falcon-Mamba-7B (`[ssm]`, optional):** Reference `PC-06`/`PC-06b`/`PC-17b` runs used the pure-PyTorch path (`use_kernels=False`), which works with the base `[gpu]` install alone. Optional fused CUDA kernels can be added with `pip install -e ".[ssm]"` (`mamba-ssm>=2.2`, `causal-conv1d>=1.4`).
+  - **xLSTM-7B (`[xlstm]`):** Install `pip install -e ".[xlstm]"` (`xlstm>=2.0`). The recorded `PC-16` run used `--xlstm-kernels triton` (requiring `mlstm_kernels` and `triton==3.6.0`); use `--xlstm-kernels native` for pure-PyTorch execution without Triton kernels.
+  - **RWKV-7-7.2B (`[rwkv]`):** Install `pip install -e ".[rwkv]"` (`flash-linear-attention>=0.1`, providing `fla`; recorded with `triton==3.6.0`). On toolchains where PyPI wheels lag `torch 2.11+cu128`, install from source without overwriting PyTorch: `pip install einops ninja && pip install --no-deps git+https://github.com/fla-org/flash-linear-attention`.
 - **Shared utilities:** [`eval_common.py`](eval_common.py) provides the unified greedy generation path (`unified_greedy_generate`), CounterFact subject tokenization (`tokenize_cf_rows`), patched swap evaluation (`run_patched_swap_eval`), bit-packed hit-vector serialization (`pack_bools`), and audited shuffled-donor derangement (`build_deranged_donors_audited`).
 
 ### Step 0 — CounterFact Split Reconstruction (zero third-party text hosted)

@@ -1,0 +1,55 @@
+# Reference GPU environment for Plato's Core (Paper 1 full GPU reproduction)
+# Verified runtime: Python 3.12.3 on Linux x86_64 with a single 24 GiB CUDA GPU (CUDA 12.8 wheels).
+#
+# Versioning policy:
+# - Exact pins (==) are recorded ONLY for packages whose versions were logged in archived
+#   experiment provenance metadata (summaries/ and paper Appendix A).
+# - Lower bounds (>=) are used where exact patch versions were not recorded in the archived
+#   provenance logs; do not treat lower-bounded entries as bit-identical lockfile pins.
+#
+# Base installation (dense/GeGLU/MoE Transformers, LLaDA-8B, Falcon-Mamba-7B pure-PyTorch path):
+#   pip install -r requirements-gpu-reference.txt
+#   pip install --no-deps -e .
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Exact verified runtime pins (from archived provenance metadata)
+torch==2.11.0+cu128
+transformers==5.25.0
+numpy==2.5.5
+
+# Core numeric, ML, and I/O dependencies (exact patch versions not pinned in archived summaries)
+scipy>=1.10
+accelerate>=1.0
+safetensors>=0.4
+pyarrow>=14.0
+matplotlib>=3.8
+
+# ------------------------------------------------------------------------------
+# Architecture-specific optional backends (install per model family as needed)
+# ------------------------------------------------------------------------------
+# Custom CUDA/Triton kernel families are intentionally excluded from the base install above
+# because wheel availability depends on your exact PyTorch/CUDA/Triton toolchain.
+#
+# 1. Falcon-Mamba-7B (PC-06 / PC-06b / PC-17b):
+#    The reference runs executed on the pure-PyTorch path (use_kernels=False) using base [gpu]
+#    alone. Optional fused CUDA kernels can be installed via:
+#      pip install -e ".[ssm]"
+#      # mamba-ssm>=2.2
+#      # causal-conv1d>=1.4
+#
+# 2. xLSTM-7B (PC-16):
+#    Install via:
+#      pip install -e ".[xlstm]"
+#      # xlstm>=2.0
+#    The recorded PC-16 run used Triton kernels (--xlstm-kernels triton) with mlstm_kernels
+#    and triton==3.6.0. To run without Triton kernel compilation, pass --xlstm-kernels native.
+#
+# 3. RWKV-7-7.2B (PC-16):
+#    Requires the `fla` package (flash-linear-attention) and Triton (recorded with triton==3.6.0):
+#      pip install -e ".[rwkv]"
+#      # flash-linear-attention>=0.1
+#    If prebuilt PyPI wheels lag your PyTorch/CUDA build, install from source without
+#    overwriting torch/transformers:
+#      pip install einops ninja
+#      pip install --no-deps git+https://github.com/fla-org/flash-linear-attention
