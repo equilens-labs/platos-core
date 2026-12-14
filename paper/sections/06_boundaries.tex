@@ -10,7 +10,7 @@ Two caveats govern how every flip rate in Sections~\ref{sec:universality}--\ref{
 
 First, every ratio of self-swap must be read against its raw denominator. Across our causal base models, standalone CounterFact recall is $17.4\%\text{--}25.4\%$ ($16.4\%$ in LLaDA-8B-Base), and patching a model with its own activation at a single layer flips $36.0\%\text{--}62.6\%$ of mutually recalled facts (falling to $7.2\%\text{--}18.3\%$ in bidirectional LLaDA). Note that self-swap is an empirical reference at a chosen layer and item set, not a mathematical upper bound (as seen when cross-model rates into xLSTM and RWKV-7 exceed $100\%$ of self). Reaching $76\%\text{--}95\%$ of self-swap across Transformers, GeGLU, and Falcon-Mamba (and $77\%\text{--}118\%$ into xLSTM-7B and RWKV-7-7.2B) therefore shows strong linear compatibility at one early-mid site -- not wholesale transplantation of a model's entire knowledge store.
 
-Second, examining \citet{cheng2026platoskey}'s \emph{dark-memory unlocking} test highlights an important methodological distinction alongside our second empirical warning. \citet{cheng2026platoskey} (\S3) screened $2{,}600$ recipient misses down to $1{,}463$ using independent checks of stored knowledge (few-shot examples, paraphrases, or within-relation ranking) and reported roughly $18\%$ Procrustes recovery ($267/1{,}463$) against $\le 1.1\%$ controls (whose construction is underspecified). Here we test the wider, unscreened set of donor-correct recipient misses -- which we therefore label \emph{recovery of direct-prompt misses} -- injecting $T_{A\to B}(z_A)$ onto the \emph{same} entity's prompt in~$B$. Leaving the recipient's true subject tokens intact means that even a scale-matched \emph{random} orthogonal rotation recovers $8.2\%\text{--}23.7\%$ of missed facts simply by nudging a hesitant base model out of formatting refusals or generic continuations.
+Second, examining the \emph{dark-memory unlocking} test of \citet{cheng2026platoskey} highlights an important methodological distinction alongside our second empirical warning. \citet{cheng2026platoskey} (\S3) screened $2{,}600$ recipient misses down to $1{,}463$ using independent checks of stored knowledge (few-shot examples, paraphrases, or within-relation ranking) and reported roughly $18\%$ Procrustes recovery ($267/1{,}463$) against $\le 1.1\%$ controls (whose construction is underspecified). Here we test the wider, unscreened set of donor-correct recipient misses -- which we therefore label \emph{recovery of direct-prompt misses} -- injecting $T_{A\to B}(z_A)$ onto the \emph{same} entity's prompt in~$B$. Leaving the recipient's true subject tokens intact means that even a scale-matched \emph{random} orthogonal rotation recovers $8.2\%\text{--}23.7\%$ of missed facts simply by nudging a hesitant base model out of formatting refusals or generic continuations.
 
 Measured against that matched same-entity random floor (using pooled two-proportion tests on the reported rates), recovery of direct-prompt misses is statistically decisive only on Llama$\to$Qwen ($22.9\%$ versus $8.2\%$, roughly $70$ vs.\ $25$ of $306$, $+14.7\pp$, $z=5.02$, $p < 10^{-6}$, robust across all feasible paired overlaps; for instance, injecting \texttt{VP9} unlocks ``\emph{Google and is used in Chrome}''). It is borderline and unresolved on Mistral$\to$Llama ($28.7\%$ versus $17.6\%$, $31$ vs.\ $19$ of $108$, pooled $p=0.053$; Appendix~\ref{app:qualitative}) and indistinguishable from random perturbation on Qwen$\to$Mistral ($21.2\%$ versus $16.2\%$, $p=0.36$) and Qwen$\to$Llama ($25.8\%$ versus $23.7\%$, $p=0.73$). Any claim of unlocking hidden memories -- whether on screened or direct-prompt misses -- must therefore be checked against a matched same-entity random-rotation null, not a cross-entity baseline.
 
@@ -34,7 +34,7 @@ Our symbolic-graph ablations and companion sheaf diagnostics (Appendix~\ref{app:
 \paragraph{Post-training kinship and behavioural steering.}
 Finally, our secondary kinship and behavioural suites (Appendix~\ref{sec:beyond_facts}) trace the boundary beyond encyclopaedic facts. Within a model family, post-training barely disturbs the top-256 factual subspace as measured by normalised orthogonal Procrustes trace ($\tr/256 \in [0,1]$): instruction-tuned Llama aligns at $\tr/256 = 0.9992$, and DeepSeek-R1-Distill-Llama-8B aligns at $\tr/256 = 0.9610$ at matched depth ($\text{L7}\to\text{L7}$) on raw BOS-less activations (showing that an apparent rotational warp came from a depth-gap and token-shift artefact rather than distillation erasing the core). Across domains, frozen factual rotations transfer coarse sentiment and writing-style steering ($43\%\text{--}62\%$ of native steering on base models; $24/30$ instruction-tuned cells at or above $50\%$) as well as read-only harmful-topic linear probes ($6/6$ sign-agnostic nulls), yet fail completely on balanced truthfulness ($\cos \approx 0$) and require target norm calibration.
 
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
 \begin{paperbox}
 \caption{\textbf{Consolidated map of empirical boundaries.} Full protocols, plots, and test statistics for secondary and extension suites appear in Appendices~\ref{app:pc06b_tables}, \ref{sec:beyond_facts}, \ref{sec:ensembling}, \ref{app:pc17_symbolic}, and~\ref{app:pc16_ultra_aliens}.}
@@ -47,9 +47,10 @@ Finally, our secondary kinship and behavioural suites (Appendix~\ref{sec:beyond_
 \rowcolor{theadbg}
 \thead{Boundary} & \thead{Measured Outcome} & \thead{Mechanistic Interpretation} \\
 \midrule
+\addlinespace[3pt]
 Single-layer reference & Self-swap $36.0\%\text{--}62.6\%$ causal ($7.2\%\text{--}18.3\%$ LLaDA) on $16\%\text{--}25\%$ recalled slice & High single-site compatibility, not full knowledge transplant. \\
 \addlinespace[2.5pt]
-Direct-prompt miss null & Same-entity random rotation recovers $8.2\%\text{--}23.7\%$ & Only Llama$\to$Qwen decisive ($22.9\%$ vs.\ $8.2\%$, $p<10^{-6}$); distinct from \citet{cheng2026platoskey}'s screened subset. \\
+Direct-prompt miss null & Same-entity random rotation recovers $8.2\%\text{--}23.7\%$ & Only Llama$\to$Qwen decisive ($22.9\%$ vs.\ $8.2\%$, $p<10^{-6}$); distinct from the screened subset of \citet{cheng2026platoskey}. \\
 \addlinespace[2.5pt]
 Entity-binding limits (Sec.~\ref{sec:mech_entity}) & Llama$\to$Mamba $6.8\%$ (not sig.); $k{=}256$ drops both single-arm ($46\%\to 24\%$) and double ($25\%\to 12\%$) & Directional Mamba$\to$Llama evidence; $k{=}256$ drop cannot separate selective tail loss from lower overall transfer. \\
 \addlinespace[2.5pt]
@@ -59,9 +60,10 @@ Early-mid latent ensembling (App.~\ref{sec:ensembling}) & Best $\Core{256}$ blen
 \addlinespace[2.5pt]
 Bidirectional masked diffusion (App.~\ref{app:pc16_ultra_aliens}) & Prefix-only drops LLaDA $-18.2$ to $-32.8\pp$; incoming self-swap $7\%\text{--}18\%$ & Consistent with causal factorisation and subject-token localisation rather than attention. \\
 \addlinespace[2.5pt]
-Symbolic Regime~B \& low-rank truncation (App.~\ref{app:pc17_symbolic}) & 0\% target rels drops flips $\sim 3\times$ ($5\%\text{--}10\%$); 21-D bus $2\%\text{--}5\%$; 128-D sheaf $-6.5\text{ to }-7.8\pp$ & Target KG relations carry $\sim 2/3$ of symbolic flips; higher-rank modes carry live causal power lost to $R^2$-optimal truncation. \\
+Symbolic Regime~B \& low-rank truncation (App.~\ref{app:pc17_symbolic}) & 0\% target rels drops flips $\sim 3\times$ ($5\%\text{--}10\%$); 21-D bus $2\%\text{--}5\%$; 128-D sheaf $-6.5$ to $-7.8\pp$ & Target KG relations carry $\sim 2/3$ of symbolic flips; higher-rank modes carry live causal power lost to $R^2$-optimal truncation. \\
 \addlinespace[2.5pt]
 Behavioural scope (App.~\ref{sec:beyond_steering}) & Sentiment/Style $43\%\text{--}62\%$; balanced truth $\cos \approx 0$ & Needs target norm calibration; abstract truth geometry does not align via facts. \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabularx}
 \end{paperbox}

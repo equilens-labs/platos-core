@@ -18,6 +18,13 @@ import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+import sys
+_EXP_DIR = str(Path(__file__).resolve().parent)
+_SRC_DIR = str(Path(__file__).resolve().parents[1] / "src")
+for _p in (_SRC_DIR, _EXP_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 from pc03_python_state import (
     MODELS,
     NUM_LAYERS,
@@ -32,12 +39,6 @@ from pc03_python_state import (
     get_provenance,
     run_patch_eval_v2,
 )
-import sys
-_EXP_DIR = str(Path(__file__).resolve().parent)
-_SRC_DIR = str(Path(__file__).resolve().parents[1] / "src")
-for _p in (_SRC_DIR, _EXP_DIR):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
 from platos_core.platos_key_math import (
     cluster_bootstrap_diff,
     filter_norm_outliers,

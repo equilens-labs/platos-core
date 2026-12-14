@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "platos-core"
-version = "0.1.0"
+version = "1.0.0"
 description = "Plato's Core: closed-form rigid Procrustes alignment, canonical Core_256 hub, and reproducibility package across 19 models, 7 neural architectures, ~66x scale, and zero-text Wikidata5M."
 readme = "README.md"
 license = { text = "MIT" }
@@ -43,7 +43,8 @@ Repository = "https://github.com/equilens-labs/platos-core"
 
 [project.optional-dependencies]
 figures = ["matplotlib>=3.8"]
-gpu = ["torch>=2.5", "transformers>=4.48"]
+# Optional architecture-specific backends (PC-06/PC-16): mamba-ssm, xlstm, flash-linear-attention
+gpu = ["torch>=2.5", "transformers>=4.48", "pyarrow>=14.0", "safetensors>=0.4"]
 dev = ["pytest>=7.4", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]

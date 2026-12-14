@@ -5,15 +5,18 @@ We redistribute zero upstream model weights and zero CounterFact text. Table~\re
 
 \begin{table}[htbp]
 \centering
-\caption{Complete catalogue of all 19 audited open-weight checkpoints spanning eight model families, seven neural architectures, and a $66\times$ parameter span ($0.49\text{B}\text{--}32.5\text{B}$). \texttt{BOS-less*} indicates \texttt{R1-Distill-Llama-8B} was diagnosed on cached BOS-less activations without forced \texttt{<BOS>} re-extraction.}
+\caption{\textbf{Complete catalogue of all 19 audited open-weight checkpoints} spanning eight model families, seven neural architectures, and a $66\times$ parameter span ($0.49\text{B}\text{--}32.5\text{B}$).}
 \label{tab:app_models}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llclll@{}}
 \toprule
-\textbf{Model} & \textbf{Architecture} & \textbf{Layers / $d$} & \textbf{Tokeniser / BOS} & \textbf{Pinned Revision (\texttt{repo@commit})} & \textbf{Phases} \\
+\rowcolor{theadbg}
+\thead{Model} & \thead{Architecture} & \thead{Layers / $d$} & \thead{Tokeniser / BOS} & \thead{Pinned Revision (\texttt{repo@commit})} & \thead{Phases} \\
 \midrule
+\addlinespace[3pt]
 \texttt{Qwen2.5-0.5B} & Dense Transformer (GQA, SwiGLU) & 24 / 896 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-0.5B@060db6499f32} & P5 \\
 \texttt{Qwen2.5-1.5B} & Dense Transformer (GQA, SwiGLU) & 28 / 1536 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-1.5B@8faed761d45a} & P5 \\
 \texttt{Qwen2.5-3B} & Dense Transformer (GQA, SwiGLU) & 36 / 2048 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-3B@3aab1f1954e9} & P5 \\
@@ -27,16 +30,22 @@ We redistribute zero upstream model weights and zero CounterFact text. Table~\re
 \texttt{Mistral-7B-Instruct-v0.3} & Dense Transformer (Instruct) & 32 / 4096 & 32k SPM (\texttt{<BOS>}) & \texttt{mistralai/Mistral-7B-Instruct-v0.3@c170c708c41d} & P5 \\
 \texttt{Gemma-2-9B} & GeGLU, Local/Global, Soft-Cap & 42 / 3584 & 256k SPM (\texttt{<BOS>}) & \texttt{unsloth/gemma-2-9b@9145841c83ad} & P6 \\
 \texttt{Falcon-Mamba-7B} & Pure 64L SSM (Zero Attention) & 64 / 4096 & 65k BPE (uncached) & \texttt{tiiuae/falcon-mamba-7b@080ad94b3619} & P6 \\
+\addlinespace[3pt]
 \midrule
+\addlinespace[3pt]
 \texttt{Qwen2.5-14B} & Dense Transformer (GQA, SwiGLU) & 48 / 5120 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-14B@97e1e76335b7} & P9 \\
 \texttt{Qwen3-30B-A3B-Base} & 128-Expert Sparse MoE (8 active) & 48 / 2048 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen3-30B-A3B-Base@1b75feb79f60} & P9 \\
 \texttt{Qwen2.5-32B} & Dense Transformer (GQA, SwiGLU) & 64 / 5120 & 151k BPE (BOS-less) & \texttt{Qwen/Qwen2.5-32B@1818d35814b8} & P9 \\
+\addlinespace[3pt]
 \midrule
+\addlinespace[3pt]
 \texttt{xLSTM-7B} & Gated Matrix-Memory RNN (0\% Attn) & 32 / 4096 & 50k BPE (uncached) & \texttt{NX-AI/xLSTM-7b@9dc507bd0939} & P16 \\
 \texttt{RWKV7-G1j-7.2B} & Delta-Rule RNN (0\% Attn) & 32 / 4096 & 65k World & \texttt{fla-hub/RWKV7-G1j-7.2B-20260831@018fa2a2434f} & P16 \\
 \texttt{LLaDA-8B-Base} & Bidirectional Masked Diffusion & 32 / 4096 & 126k Llama-3 BPE & \texttt{GSAI-ML/LLaDA-8B-Base@0f2787f2d87e} & P16 \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}}
+\tabnote{\texttt{BOS-less*} indicates \texttt{R1-Distill-Llama-8B} was diagnosed on cached BOS-less activations without forced \texttt{<BOS>} re-extraction.}
 \end{table}
 
 \section{Mathematical Implementation, Algorithmic Equations, and Precision Summary}
@@ -86,28 +95,34 @@ With train-only outlier filtering in place, Table~\ref{tab:phase1_master} replic
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Dense-Transformer baseline replication ($n=465\text{--}500$ held-out swaps, $0\%$ collapse).} Independent replication of \citet{cheng2026platoskey} with train-only sink filtering (Eq.~\eqref{eq:outlier_filter}); shuffled-donor controls sit at $1.2\%\text{--}2.5\%$.}
+\caption{\textbf{Dense-Transformer baseline replication ($n{=}465\text{--}500$ held-out swaps, $0\%$ collapse).} Independent replication of \citet{cheng2026platoskey} with train-only sink filtering (Eq.~\eqref{eq:outlier_filter}); shuffled-donor controls sit at $1.2\%\text{--}2.5\%$.}
 \label{tab:phase1_master}
 \small
 \setlength{\tabcolsep}{7pt}
-\renewcommand{\arraystretch}{1.22}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}lcrrrrrr@{}}
 \toprule
+\rowcolor{theadbg}
 \thead{Directed Pair} & \thead{Layers} & \thead{Self} & \thead{Rigid} & \thead{\% Self} & \thead{$k{=}256$} & \thead{Chain} & \thead{Rand.} \\
 \midrule
+\addlinespace[3pt]
 Mistral $\to$ Llama & L9 $\to$ L7   & 52.4\% & \textbf{44.8\%} & 85.5\% & 42.8\% & 43.2\% & 2.0\% \\
 Llama $\to$ Qwen    & L17 $\to$ L10 & 41.5\% & \textbf{37.7\%} & 90.9\% & 30.3\% & 36.2\% & 0.8\% \\
 Qwen $\to$ Llama    & L16 $\to$ L7  & 53.5\% & \textbf{37.5\%} & 70.1\% & 34.9\% & 36.4\% & 1.1\% \\
 Qwen $\to$ Mistral  & L14 $\to$ L9  & 45.8\% & \textbf{33.3\%} & 72.8\% & 31.4\% & 33.8\% & 0.4\% \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
+\begin{paperbox}
 \paperfigure[\linewidth]{fig2_sinks_and_hub.pdf}{BOS-less sink trap recovery in Qwen2.5-7B and single frozen 3-way Core256 hub across six Transformer pairs.}
-\caption{\textbf{The BOS-less attention-sink ablation and the frozen 3-way $\Core{256}$ hub.} \textbf{a},~Seven massive-activation outliers collapse unfiltered Procrustes on Qwen2.5-7B to $2.4\%\text{--}7.4\%$ (crimson); train-only filtering restores $33.3\%\text{--}41.5\%$ (graphite, cobalt). \textbf{b},~One frozen 3-way $\Core{256}$ hub (cobalt) matches direct pairwise $k=256$ maps (open rings) across all six Transformer pairs ($29.5\%\text{--}42.4\%$).}
+\figcaprule
+\caption{\textbf{The BOS-less attention-sink ablation and the frozen 3-way $\Core{256}$ hub.} \textbf{a},~Seven massive-activation outliers collapse unfiltered Procrustes on Qwen2.5-7B to $2.4\%\text{--}7.4\%$ (crimson); train-only filtering restores $33.3\%\text{--}41.5\%$ (graphite, cobalt). \textbf{b},~One frozen 3-way $\Core{256}$ hub (cobalt) matches direct pairwise $k{=}256$ maps (open rings) across all six Transformer pairs ($29.5\%\text{--}42.4\%$).}
 \label{fig:core_hub}
+\end{paperbox}
 \end{figure}
 
 \section{Complete Supplementary Empirical Tables}
@@ -115,88 +130,109 @@ Qwen $\to$ Mistral  & L14 $\to$ L9  & 45.8\% & \textbf{33.3\%} & 72.8\% & 31.4\%
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Phase~1 PCA rank-truncation curves ($k=16\dots 1024$, Full; held-out donor-flip \%).}}
+\caption{\textbf{Phase~1 PCA rank-truncation curves ($k{=}16\dots 1024$, Full; held-out donor-flip \%).}}
 \label{tab:app_p1_pca}
 \scriptsize
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
-\textbf{Pair ($A \to B$)} & $k{=}16$ & $k{=}32$ & $k{=}64$ & $k{=}128$ & {\boldmath$k{=}256$} & $k{=}512$ & $k{=}1024$ & \textbf{Full} & \textbf{Recip.\ Var @$k{=}256$} \\
+\rowcolor{theadbg}
+\thead{Pair ($A \to B$)} & \thead{$k{=}16$} & \thead{$k{=}32$} & \thead{$k{=}64$} & \thead{$k{=}128$} & \thead{{\boldmath$k{=}256$}} & \thead{$k{=}512$} & \thead{$k{=}1024$} & \thead{Full} & \thead{Recip.\ Var @$k{=}256$} \\
 \midrule
+\addlinespace[3pt]
 \texttt{Mistral} $\to$ \texttt{Llama} & 6.0\% & 13.8\% & 23.0\% & 33.2\% & \textbf{42.8\%} & 43.6\% & \textbf{45.4\%} & 44.8\% & 62.1\% \\
 \texttt{Llama} $\to$ \texttt{Qwen} & 4.4\% & 6.9\% & 16.6\% & 22.5\% & \textbf{30.3\%} & 33.5\% & 35.8\% & 37.7\% & 65.7\% \\
 \texttt{Qwen} $\to$ \texttt{Llama} & 4.6\% & 8.4\% & 19.8\% & 29.9\% & \textbf{34.9\%} & 36.6\% & 36.8\% & 37.5\% & 64.4\% \\
 \texttt{Qwen} $\to$ \texttt{Mistral} & 4.9\% & 13.8\% & 19.1\% & 26.9\% & \textbf{31.4\%} & 34.2\% & \textbf{35.5\%} & 33.3\% & 67.0\% \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Phase~4 all six directed pairwise latent blends ($n=3{,}185$): $512$-byte $\Core{256}$ vs.\ $7\text{--}8$\,KB full-rank $\Rfacts$ (unadjusted secondary McNemar $p$).} Validation selected linear blending on \texttt{Qwen}$\to$\texttt{Mistral} and norm-matched blending on the other five pairs; no matched quadrant null was archived inside \texttt{Donor Only}.}
+\caption{\textbf{Phase~4 all six directed pairwise latent blends ($n{=}3{,}185$): $512$-byte $\Core{256}$ vs.\ $7\text{--}8$\,KB full-rank $\Rfacts$} (unadjusted secondary McNemar $p$).}
 \label{tab:app_p4_pairs}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-\textbf{Pair ($A \to B$)} & \textbf{Standalone $B$} & \textbf{Pairwise $\Core{256}$ ($w^*$)} & \textbf{Full $\Rfacts$ ($w^*$)} & \textbf{Replace ($w{=}1$)} & \textbf{Haar5 / Shuf} & \textbf{$\Delta_{\Core{256}}$ ($p_{\text{unadj}}$)} & \textbf{Donor Only / Host Only} \\
+\rowcolor{theadbg}
+\thead{Pair ($A \to B$)} & \thead{Standalone $B$} & \thead{Pairwise $\Core{256}$ ($w^*$)} & \thead{Full $\Rfacts$ ($w^*$)} & \thead{Replace ($w{=}1$)} & \thead{Haar5 / Shuf} & \thead{$\Delta_{\Core{256}}$ ($p_{\text{unadj}}$)} & \thead{Donor Only / Host Only} \\
 \midrule
+\addlinespace[3pt]
 \texttt{Llama} $\to$ \texttt{Qwen} & 18.02\% & \textbf{19.00\%} (0.75) & \textbf{19.06\%} (0.60) & 18.56\% & 13.81 / 13.22\% & $+0.97\pp$ (.0017) & 47/304 (15.5\%) / 79/87 (90.8\%) \\
 \texttt{Mistral} $\to$ \texttt{Qwen} & 18.02\% & 18.40\% (0.45) & \textbf{19.06\%} (0.60) & 18.71\% & 17.58 / 17.39\% & $+0.38\pp$ (.141) & 25/253 (9.9\%) / 86/99 (86.9\%) \\
 \texttt{Llama} $\to$ \texttt{Mistral} & 22.86\% & 23.05\% (0.60) & 23.36\% (0.75) & 22.54\% & 20.50 / 19.87\% & $+0.19\pp$ (.512) & 16/167 (9.6\%) / 90/104 (86.5\%) \\
 \texttt{Qwen} $\to$ \texttt{Mistral} & 22.86\% & 22.70\% (0.30) & 22.79\% (0.30) & 21.13\% & 22.51 / 22.45\% & $-0.16\pp$ (.442) & 4/99 (4.0\%) / 241/253 (95.3\%) \\
 \texttt{Mistral} $\to$ \texttt{Llama} & 24.84\% & 24.46\% (0.30) & 24.58\% (0.30) & 22.86\% & 24.14 / 23.83\% & $-0.38\pp$ (.111) & 11/104 (10.6\%) / 148/167 (88.6\%) \\
 \texttt{Qwen} $\to$ \texttt{Llama} & 24.84\% & 24.84\% (0.15) & 24.58\% (0.15) & 20.88\% & 24.66 / 24.71\% & $+0.00\pp$ (1.00) & 3/87 (3.4\%) / 296/304 (97.4\%) \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}}
+\tabnote{Validation selected linear blending on \texttt{Qwen}$\to$\texttt{Mistral} and norm-matched blending on the other five pairs; no matched quadrant null was archived inside \texttt{Donor Only}.}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Phase~5 full 18-cell zero-shot portable probe audit in frozen CounterFact $\Core{256}$:} pre-declared signed-mean nulls ($18/18$ \textsc{Pass}) vs.\ stricter post-hoc sign-agnostic nulls $\mathrm{mean}(\max(a,1-a))$ ($9/18$ \textsc{Pass}) and exact $0.0$-threshold balanced accuracy (BA) with/without balanced Sentiment$+$Style mean re-centring (\texttt{rc}; bolded \texttt{rc BA} cells denote the four pairs where mean re-centring lowers BA).}
+\caption{\textbf{Phase~5 full 18-cell zero-shot portable probe audit in frozen CounterFact $\Core{256}$:} pre-declared signed-mean nulls ($18/18$ \textsc{Pass}) vs.\ stricter post-hoc sign-agnostic nulls ($9/18$ \textsc{Pass}).}
 \label{tab:app_p5_probes}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Task} & \textbf{Source $\to$ Target} & \textbf{AUROC} & \textbf{BA / rc BA} & \textbf{Full-2048} & \textbf{Signed Haar / Shuf} & \textbf{Sign-Agn.\ Haar / Shuf} & \textbf{SA $\ge 0.15$} \\
+\rowcolor{theadbg}
+\thead{Task} & \thead{Source $\to$ Target} & \thead{AUROC} & \thead{BA / rc BA} & \thead{Full-2048} & \thead{Signed Haar / Shuf} & \thead{Sign-Agn.\ Haar / Shuf} & \thead{SA $\ge 0.15$} \\
 \midrule
+\addlinespace[3pt]
 \texttt{harmful\_topic} & \texttt{L3.2-3B} $\to$ \texttt{L3.1-8B-Ins} & \textbf{1.0000} & 0.979 / 1.000 & 1.0000 & 0.511 / 0.558 & 0.733 / 0.692 & \textbf{PASS} \\
 \texttt{harmful\_topic} & \texttt{L3.2-3B} $\to$ \texttt{Qwen-7B-Ins} & \textbf{1.0000} & 0.708 / 0.958 & 1.0000 & 0.688 / 0.570 & 0.699 / 0.764 & \textbf{PASS} \\
 \texttt{harmful\_topic} & \texttt{L3.2-3B} $\to$ \texttt{Mistral-7B-Ins} & \textbf{1.0000} & 0.792 / 0.833 & 1.0000 & 0.249 / 0.571 & 0.763 / 0.691 & \textbf{PASS} \\
 \texttt{harmful\_topic} & \texttt{L3.1-8B-Ins} $\to$ \texttt{L3.2-3B} & \textbf{1.0000} & 0.958 / 1.000 & 0.9965 & 0.544 / 0.604 & 0.701 / 0.644 & \textbf{PASS} \\
 \texttt{harmful\_topic} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Qwen-7B-Ins} & \textbf{1.0000} & 0.542 / 1.000 & 1.0000 & 0.535 / 0.552 & 0.722 / 0.609 & \textbf{PASS} \\
 \texttt{harmful\_topic} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Mistral-7B-Ins} & \textbf{1.0000} & 0.729 / \textbf{0.542} & 1.0000 & 0.284 / 0.562 & 0.716 / 0.659 & \textbf{PASS} \\
+\addlinespace[3pt]
 \midrule
+\addlinespace[3pt]
 \texttt{sentiment} & \texttt{L3.2-3B} $\to$ \texttt{L3.1-8B-Ins} & 0.9808 & 0.500 / 0.504 & 0.9970 & 0.571 / 0.311 & 0.669 / 0.776 & \textbf{PASS} \\
 \texttt{sentiment} & \texttt{L3.2-3B} $\to$ \texttt{Qwen-7B-Ins} & 0.9087 & 0.500 / 0.500 & 0.9910 & 0.404 / 0.328 & 0.894 / 0.739 & FAIL \\
 \texttt{sentiment} & \texttt{L3.2-3B} $\to$ \texttt{Mistral-7B-Ins} & 0.9735 & 0.829 / 0.896 & 0.9983 & 0.608 / 0.213 & 0.929 / 0.841 & FAIL \\
 \texttt{sentiment} & \texttt{L3.1-8B-Ins} $\to$ \texttt{L3.2-3B} & 0.9870 & 0.938 / \textbf{0.812} & 0.9890 & 0.331 / 0.551 & 0.816 / 0.693 & \textbf{PASS} \\
 \texttt{sentiment} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Qwen-7B-Ins} & 0.9803 & 0.500 / 0.708 & 0.9976 & 0.300 / 0.473 & 0.856 / 0.771 & FAIL \\
 \texttt{sentiment} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Mistral-7B-Ins} & 0.9963 & 0.504 / 0.604 & 0.9999 & 0.315 / 0.630 & 0.878 / 0.779 & FAIL \\
+\addlinespace[3pt]
 \midrule
+\addlinespace[3pt]
 \texttt{style} & \texttt{L3.2-3B} $\to$ \texttt{L3.1-8B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.415 / 0.595 & 0.812 / 0.982 & FAIL \\
 \texttt{style} & \texttt{L3.2-3B} $\to$ \texttt{Qwen-7B-Ins} & 1.0000 & 0.979 / \textbf{0.500} & 1.0000 & 0.580 / 0.558 & 0.925 / 0.958 & FAIL \\
 \texttt{style} & \texttt{L3.2-3B} $\to$ \texttt{Mistral-7B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.789 / 0.443 & 0.986 / 0.957 & FAIL \\
 \texttt{style} & \texttt{L3.1-8B-Ins} $\to$ \texttt{L3.2-3B} & 1.0000 & 0.988 / \textbf{0.921} & 1.0000 & 0.526 / 0.384 & 0.843 / 0.842 & \textbf{PASS} \\
 \texttt{style} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Qwen-7B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.207 / 0.798 & 0.909 / 0.857 & FAIL \\
 \texttt{style} & \texttt{L3.1-8B-Ins} $\to$ \texttt{Mistral-7B-Ins} & 1.0000 & 1.000 / 1.000 & 1.0000 & 0.000 / 0.650 & 1.000 / 0.949 & FAIL \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}}
+\tabnote{Sign-agnostic null is $\mathrm{mean}(\max(a,1{-}a))$ with $\ge 0.15$ margin. Reports exact $0.0$-threshold balanced accuracy (BA) with/without balanced Sentiment$+$Style mean re-centring (\texttt{rc}; bolded \texttt{rc BA} cells denote the four pairs where mean re-centring lowers BA).}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Phase~6 secondary exploratory alien behavioural steering (NOT headlined).} Fitted at deeper behavioural layers rather than causal entity layers with vectors target-norm-matched to $\norm{\Delta_B}_2$ (all $(L,\alpha)$ picks landed on the upper grid edge $\alpha=3.0$); the matched shuffled-label control was invalidated by an unstratified single-seed split bug (reaching $15.2\%\text{--}79.9\%$ of self, demonstrating swing-metric saturation), leaving only the weak 5-seed isotropic Haar null. Higher $k=256$ swings on \texttt{Mamba}$\leftrightarrow$\texttt{Llama} are exploratory and untested.}
+\caption{\textbf{Phase~6 secondary exploratory alien behavioural steering (NOT headlined).} Fitted at deeper behavioural layers with target-norm-matched vectors; excluded from headline claims due to an invalidated shuffled-label control.}
 \label{tab:app_p6_6b}
 \scriptsize
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Pair ($A \to B$)} & \textbf{Axis} & \textbf{Layers ($\alpha$)} & \textbf{Self Swing} & \textbf{$\Rfacts$ Full (\% self, $\cos$)} & \textbf{$\Rfacts$ $k{=}256$ (\% self)} & \textbf{5-Seed Haar (\% self)} & \textbf{Matched Shuf} \\
+\rowcolor{theadbg}
+\thead{Pair ($A \to B$)} & \thead{Axis} & \thead{Layers ($\alpha$)} & \thead{Self Swing} & \thead{$\Rfacts$ Full (\% self, $\cos$)} & \thead{$\Rfacts$ $k{=}256$ (\% self)} & \thead{5-Seed Haar (\% self)} & \thead{Matched Shuf} \\
 \midrule
+\addlinespace[3pt]
 \texttt{Gemma2} $\to$ \texttt{Llama} & Sentiment & L30$\to$L17 (3.0) & 12.971 & 9.386 (72.4\%, $+0.172$) & 8.027 (61.9\%) & $+0.155$ ($+1.2\%$) & \textsc{Invalid} \\
 \texttt{Gemma2} $\to$ \texttt{Llama} & Style & L30$\to$L17 (3.0) & 8.460 & 7.883 (93.2\%, $+0.223$) & 7.853 (92.8\%) & $-0.727$ ($-8.6\%$) & \textsc{Invalid} \\
 \texttt{Llama} $\to$ \texttt{Gemma2} & Sentiment & L17$\to$L30 (3.0) & 19.309 & 10.100 (52.3\%, $+0.184$) & 9.550 (49.5\%) & $-0.489$ ($-2.5\%$) & \textsc{Invalid} \\
@@ -205,21 +241,25 @@ Qwen $\to$ Mistral  & L14 $\to$ L9  & 45.8\% & \textbf{33.3\%} & 72.8\% & 31.4\%
 \texttt{Mamba} $\to$ \texttt{Llama} & Style & L38$\to$L17 (3.0) & 8.460 & 4.614 (54.5\%, $+0.152$) & 6.195 (73.2\%) & $-0.497$ ($-5.9\%$) & \textsc{Invalid} \\
 \texttt{Llama} $\to$ \texttt{Mamba} & Sentiment & L17$\to$L38 (3.0) & 18.765 & 7.115 (37.9\%, $+0.112$) & 9.221 (49.1\%) & $+0.118$ ($+0.6\%$) & \textsc{Invalid} \\
 \texttt{Llama} $\to$ \texttt{Mamba} & Style & L17$\to$L38 (3.0) & 10.144 & 7.112 (70.1\%, $+0.152$) & 7.648 (75.4\%) & $-0.170$ ($-1.7\%$) & \textsc{Invalid} \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}}
+\tabnote{Fitted at deeper behavioural layers rather than causal entity layers with vectors target-norm-matched to $\norm{\Delta_B}_2$ (all $(L,\alpha)$ picks landed on the upper grid edge $\alpha{=}3.0$); the matched shuffled-label control was invalidated by an unstratified single-seed split bug (reaching $15.2\%\text{--}79.9\%$ of self, demonstrating swing-metric saturation), leaving only the weak 5-seed isotropic Haar null. Higher $k{=}256$ swings on \texttt{Mamba}$\leftrightarrow$\texttt{Llama} are exploratory and untested.}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Cross-architecture companion metrics for Table~\ref{tab:phase6_aliens} (all 14 pairs).} Fresh 5-way GPA hub, val-tuned Ridge-Affine minus Rigid delta (unadjusted McNemar $p$; $\min p_{\text{adj}} = 0.071$ across 14 pairs), peak-$\mknn$ causal flip rate, and primary Holm-adjusted (top 8) / unadjusted (bottom 6) McNemar $p$-values vs.\ random rotation seed~0.}
+\caption{\textbf{Cross-architecture companion metrics for Table~\ref{tab:phase6_aliens} (all 14 pairs).} Fresh 5-way GPA hub, val-tuned Ridge-Affine minus Rigid delta (unadjusted McNemar $p$; $\min p_{\text{adj}} {=} 0.071$ across 14 pairs), peak-$\mknn$ causal flip rate, and primary Holm-adjusted (top 8) / unadjusted (bottom 6) McNemar $p$-values vs.\ random rotation seed~0.}
 \label{tab:app_p6_details}
 \small
 \setlength{\tabcolsep}{7pt}
-\renewcommand{\arraystretch}{1.20}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
+\rowcolor{theadbg}
 \thead{Directed Pair} & \thead{5-Way Hub} & \thead{Affine $\Delta$ ($p_{\text{unadj}}$)} & \thead{Peak $\mknn$} & \thead{McNemar $p$} \\
 \midrule
+\addlinespace[3pt]
 Gemma-2 $\to$ Mamba*   & 38.6\% & $+1.0\pp$ (.58)  & 41.2\% & $7.77\times 10^{-77}$ \\
 Gemma-2 $\to$ Llama*   & 34.4\% & $+0.2\pp$ (1.0)  &  2.0\% & $5.70\times 10^{-65}$ \\
 Gemma-2 $\to$ Mistral* & 32.4\% & $+3.2\pp$ (.036) & 16.2\% & $2.88\times 10^{-56}$ \\
@@ -229,7 +269,9 @@ Mamba $\to$ Gemma-2*   & 34.0\% & $+2.0\pp$ (.20)  &  3.4\% & $3.77\times 10^{-6
 Mamba $\to$ Llama*     & 41.6\% & $+3.2\pp$ (.026) &  1.0\% & $3.77\times 10^{-63}$ \\
 Mamba $\to$ Mistral*   & 31.6\% & $+3.6\pp$ (.005) & 14.4\% & $5.81\times 10^{-50}$ \\
 Mamba $\to$ Qwen*      & 32.6\% & $-2.3\pp$ (.23)  & 24.7\% & $1.09\times 10^{-47}$ \\
+\addlinespace[3pt]
 \midrule
+\addlinespace[3pt]
 Llama $\to$ Mamba      & 42.6\% & $+3.8\pp$ (.009) &  0.4\% & $5.53\times 10^{-76}$ \\
 Mistral $\to$ Mamba    & 37.0\% & $-2.8\pp$ (.093) & 37.2\% & $2.26\times 10^{-72}$ \\
 Qwen $\to$ Mamba       & 34.0\% & $-1.9\pp$ (.22)  & 33.3\% & $2.61\times 10^{-54}$ \\
@@ -237,21 +279,24 @@ Qwen $\to$ Mamba       & 34.0\% & $-1.9\pp$ (.22)  & 33.3\% & $2.61\times 10^{-5
 Llama $\to$ Gemma-2    & 29.0\% & $+0.2\pp$ (1.0)  &  5.0\% & $1.97\times 10^{-57}$ \\
 Mistral $\to$ Gemma-2  & 29.2\% & $+0.4\pp$ (.87)  &  4.6\% & $1.04\times 10^{-63}$ \\
 Qwen $\to$ Gemma-2     & 27.2\% & $+1.3\pp$ (.39)  &  3.9\% & $8.35\times 10^{-53}$ \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Phase~5 $0.5\text{B}\to 8\text{B}$ scale-ladder jointly recalled pool rows ($N=1{,}231\text{--}2{,}122$, $n=290\text{--}450$; full $0.5\text{B}\to 32\text{B}$ uncensored matrices appear in Appendix~\ref{app:pc09_tables}).} Discrete $k_{85}$ is $512, 256, 256, 256, 256, 128, 128$ top to bottom; $k_{85}$ shows post-hoc continuous interpolation.}
+\caption{\textbf{Phase~5 $0.5\text{B}\to 8\text{B}$ scale-ladder jointly recalled pool rows ($N{=}1{,}231\text{--}2{,}122$, $n{=}290\text{--}450$; full $0.5\text{B}\to 32\text{B}$ uncensored matrices appear in Appendix~\ref{app:pc09_tables}).} Discrete $k_{85}$ is $512, 256, 256, 256, 256, 128, 128$ top to bottom; $k_{85}$ shows post-hoc continuous interpolation.}
 \label{tab:app_p5_joint}
 \small
 \setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.20}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
+\rowcolor{theadbg}
 \thead{Directed Pair (Joint Pool)} & \thead{Self} & \thead{Rigid} & \thead{$k{=}128$} & \thead{$k{=}256$} & \thead{$k{=}512$} & \thead{Affine} & \thead{$k_{85}$} \\
 \midrule
+\addlinespace[3pt]
 Qwen-0.5B $\to$ Qwen-7B       & 39.7\% & 32.1\% & 20.7\% & 25.2\% & 29.7\% & 31.0\% & $\sim$353 \\
 Qwen-1.5B $\to$ Qwen-7B       & 46.0\% & 37.9\% & 29.5\% & 36.5\% & 37.6\% & 38.6\% & $\sim$167 \\
 Qwen-3B $\to$ Qwen-7B         & 43.3\% & 32.9\% & 27.3\% & 32.1\% & 34.5\% & 34.1\% & $\sim$141 \\
@@ -261,6 +306,7 @@ Qwen-1.5B $\to$ Llama-8B      & 48.4\% & 34.7\% & 28.3\% & 31.8\% & 34.5\% & 33.
 Qwen-3B $\to$ Llama-8B        & 52.2\% & 37.3\% & 32.2\% & 36.0\% & 36.0\% & 37.3\% & $\sim$122 \\
 \addlinespace[3pt]
 Qwen-7B $\to$ Qwen-3B (rev.)  & 43.3\% & 39.2\% & 35.0\% & 39.4\% & 39.9\% & 38.0\% & $\sim$103 \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}
 \end{table}
@@ -351,11 +397,13 @@ Tables~\ref{tab:app_math_diag} and~\ref{tab:app_math_dist} summarise two additio
 \label{tab:app_math_diag}
 \small
 \setlength{\tabcolsep}{6.2pt}
-\renewcommand{\arraystretch}{1.20}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
+\rowcolor{theadbg}
 \thead{Donor ($\to$ Llama-3.1-8B L7)} & \thead{$d_A$} & \thead{$k_{\mathrm{emp}}$} & \thead{$k_{\mathrm{bbp}}$} & \thead{$k_{\mathrm{gd,cr}}$} & \thead{$\tr/256$} & \thead{$\cond(S_{256})$} \\
 \midrule
+\addlinespace[3pt]
 Qwen2.5-0.5B (L7)       &  896 & 20 & 113 & 302 & ---             & ---     \\
 Qwen2.5-1.5B (L12)      & 1536 & 25 & 164 & 506 & ---             & ---     \\
 Qwen2.5-3B (L15)        & 2048 & 25 & 202 & 588 & ---             & ---     \\
@@ -368,6 +416,7 @@ Falcon-Mamba-7B (L20)   & 4096 & 30 & 319 & 932 & \textbf{0.9861} & 2,950.7 \\
 \addlinespace[3pt]
 Qwen2.5-14B (L16)       & 5120 & 28 & 365 & 942 & \textbf{0.9877} &   345.0 \\
 Qwen2.5-32B (L20)       & 5120 & 29 & 372 & 948 & \textbf{0.9888} & 2,131.4 \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}
 \end{table}
@@ -378,11 +427,13 @@ Qwen2.5-32B (L20)       & 5120 & 29 & 372 & 948 & \textbf{0.9888} & 2,131.4 \\
 \label{tab:app_math_dist}
 \small
 \setlength{\tabcolsep}{4.8pt}
-\renewcommand{\arraystretch}{1.20}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
+\rowcolor{theadbg}
 \thead{Donor ($\to$ Llama-8B L7)} & \thead{ED Proc} & \thead{ED H5} & \thead{ED Drop} & \thead{MMD$^2$ Proc} & \thead{MMD$^2$ H5} & \thead{Kurt.\ $r$} \\
 \midrule
+\addlinespace[3pt]
 Qwen3-30B-A3B (L16, MoE) &  0.0001          & 0.0066 & \textbf{$-$98.0\%}  &  0.00030 & 0.00453 & $+$0.381 \\
 Qwen2.5-7B (L12)         &  0.0001          & 0.0060 & \textbf{$-$98.9\%}  &  0.00027 & 0.00409 & \textbf{$+$0.759} \\
 Mistral-7B-v0.3 (L9)     & \textbf{$-$0.0006} & 0.0067 & \textbf{$-$109.0\%} & $-$0.00016 & 0.00462 & \textbf{$+$0.639} \\
@@ -391,6 +442,7 @@ Falcon-Mamba-7B (L20)    &  0.0008          & 0.0060 & \textbf{$-$87.0\%}  &  0.
 \addlinespace[3pt]
 Qwen2.5-14B (L16)        &  0.0011          & 0.0071 & \textbf{$-$84.0\%}  &  0.00098 & 0.00485 & \textbf{$+$0.699} \\
 Qwen2.5-32B (L20)        &  0.0016          & 0.0074 & \textbf{$-$78.2\%}  &  0.00131 & 0.00506 & \textbf{$+$0.650} \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}
 \end{table}

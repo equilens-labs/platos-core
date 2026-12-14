@@ -32,10 +32,12 @@ authors:
     orcid: https://orcid.org/0009-0000-6772-1046
 repository-code: https://github.com/equilens-labs/platos-core
 url: https://github.com/equilens-labs/platos-core
-date-released: "2026-12-13"
-version: 0.1.0
-license: MIT
-license-url: https://opensource.org/license/mit
+date-released: "2026-12-14"
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0
+license-url: https://github.com/equilens-labs/platos-core/blob/main/LICENSE
 preferred-citation:
   type: article
   title: >-
@@ -49,5 +51,4 @@ preferred-citation:
       orcid: https://orcid.org/0009-0000-6772-1046
   year: 2026
   url: https://github.com/equilens-labs/platos-core
-  journal:
-    name: arXiv
+  journal: "Equilens Research Preprint"

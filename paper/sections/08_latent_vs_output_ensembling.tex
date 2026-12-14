@@ -3,12 +3,12 @@
 
 A natural practical question follows immediately from the compact 3-way $\Core{256}$ hub (Section~\ref{sec:univ_hub}): if three independently trained LLM families share a $512$-byte (\texttt{FP16}) coordinate frame for factual entities, can blending their aligned latent representations inside a host model outperform standalone accuracy---and how does mid-layer latent ensembling compare head-to-head against fair blind cross-tokeniser output ensembling? Phase~4 executes this pre-declared test on held-out subject-disjoint CounterFact prompts ($n=3{,}185$, $3{,}046$ unique subjects; validation $n=3{,}155$).
 
-\subsection{Subspace-Preserving 3-Way \texorpdfstring{$\Core{256}$}{Core256} Blending (\texorpdfstring{\textsc{Boundary}}{Boundary}) and Weak-Host Transplant Gain}
+\subsection{Subspace-Preserving 3-Way \texorpdfstring{$\Core{256}$}{Core256} Blending (Boundary) and Weak-Host Transplant Gain}
 \label{sec:ensembling_latent}
 
 For each host $B$ at its canonical hub layer (\texttt{Llama}~L7, \texttt{Mistral}~L9, \texttt{Qwen}~L12), we decompose the host residual vector into its in-core component $h_B^{\parallel} = \mathrm{decode}_B(\mathrm{encode}_B(h_B))$ and orthogonal complement $h_B^{\perp} = h_B - h_B^{\parallel}$, blend aligned canonical vectors $u_{\text{mix}} = \sum_{m} w_m u_m$ (convex weights $w$ and norm-matching mode selected strictly on validation; donor prompts tripping the training $5\times$ median sink guard zeroed conservatively---$19$ \texttt{Qwen} donor rows, $0$ \texttt{Llama}/\texttt{Mistral} rows), and re-inject $\hat{h}_B = \mathrm{decode}_B(u_{\text{mix}}) + h_B^{\perp}$, keeping the host's orthogonal complement completely intact.
 
-Table~\ref{tab:phase4_ensembling} and Figure~\ref{fig:ensembling} show an honest pre-declared \textbf{\textsc{Boundary}} verdict overall (\texttt{Llama} \textsc{Boundary}, \texttt{Mistral} \textsc{Boundary}, \texttt{Qwen} \textsc{Partial}):
+Table~\ref{tab:phase4_ensembling} and Figure~\ref{fig:ensembling} show an honest pre-declared \textbf{BOUNDARY} verdict overall (\texttt{Llama} \textsc{Boundary}, \texttt{Mistral} \textsc{Boundary}, \texttt{Qwen} \textsc{Partial}):
 \begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
   \item \textbf{Weakest host (\texttt{Qwen2.5-7B}, standalone $18.02\%$):} 3-way $\Core{256}$ lifts accuracy significantly to \textbf{18.93\% (+0.91\pp}, 95\% subject-clustered CI $[+0.34, +1.51]$, Holm McNemar $p=0.0104$, collapse $0.13\%$), outperforming identity re-patch \texttt{damp} ($17.86\%$, $+1.07\pp$), 5-seed Haar ($13.90\%$, $+5.03\pp$, MC perm $p \le 10^{-4}$; note Haar at $w_B=0.2$ heavily perturbs host signal, so standalone and \texttt{damp} are the informative controls), and target-disjoint shuffled donor ($13.50\%$). Quantising donor coordinates to \texttt{FP16} ($512$ bytes) holds at $19.03\%$, and unadjusted secondary uncertainty gating reaches $19.09\%$ ($+1.07\pp$, $p_{\text{unadj}}=1.5\times 10^{-4}$). Crucially, however, \textbf{pure donor $\Core{256}$ replacement ($w_B=0$) reaches 19.18\% (+1.16\pp\ $\ge$ 18.93\% blend)}, proving that \texttt{Qwen}'s lift is a \textbf{donor-$\Core{256}$ transplant gain} rather than ensembling complementarity over both host and replacement.
   \item \textbf{Mid and strong hosts do not beat standalone:} On \texttt{Mistral-7B-v0.3} ($22.86\%$), 3-way $\Core{256}$ is flat at $23.01\%$ ($+0.16\pp$, CI $[-0.25, +0.56]$, Holm $p=0.810$; secondary confidence-weighted gating $23.27\%$, $+0.41\pp$). On strongest host \texttt{Llama-3.1-8B} ($24.84\%$), 3-way $\Core{256}$ yields $24.65\%$ ($-0.19\pp$, CI $[-0.57, +0.19]$, Holm $p=0.810$; pairwise \texttt{Qwen}$\to$\texttt{Llama} ties at $24.84\%$). \textbf{No early-mid latent blend beats $\max_m \mathrm{Acc}_m = 24.84\%$.} Validation-selected weights on \texttt{Llama} exhibited clear winner's curse (e.g., \texttt{Mistral}$\to$\texttt{Llama} $+0.60\pp$ val $\to -0.38\pp$ test; 3-way \texttt{Llama} $+0.41\pp$ val $\to -0.19\pp$ test).
@@ -16,35 +16,47 @@ Table~\ref{tab:phase4_ensembling} and Figure~\ref{fig:ensembling} show an honest
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Phase~4 head-to-head on held-out CounterFact ($n=3{,}185$, $3{,}046$ unique subjects): early-mid 3-way $\Core{256}$ latent blending vs.\ fair blind cross-tokeniser output ensembling.} Top: subspace-preserving 3-way $\Core{256}$ (norm-matched on all 3 hosts; weights ordered $[w_B, w_1, w_2]$ for host and two donors; \texttt{damp} is an identity re-patch artefact floor). Bottom: blind sequence-level output ensembling (zero oracle injection) and 3-way oracle union ceiling.}
+\caption{\textbf{Phase~4 head-to-head on held-out CounterFact ($n{=}3{,}185$, $3{,}046$ unique subjects): early-mid 3-way $\Core{256}$ latent blending vs.\ fair blind cross-tokeniser output ensembling.}}
 \label{tab:phase4_ensembling}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-\multicolumn{8}{l}{\textbf{Part A: Early-Mid 3-Way $\Core{256}$ Latent Blending (Pre-Declared Primary Verdict: \textsc{Boundary})}} \\
-\textbf{Host $B$ ($L_B$)} & \textbf{Standalone} & \textbf{3-Way $\Core{256}$ ($[w_B,w_1,w_2]$)} & \textbf{FP16 512B} & \textbf{Pure Donors} & \textbf{Haar5 / Shuf / Damp} & \textbf{$\Delta_{\text{vs }B}$ (95\% CI, Holm $p$)} & \textbf{Gate} \\
+\addlinespace[2.5pt]
+\multicolumn{8}{@{}l}{\textbf{Part A: Early-Mid 3-Way $\Core{256}$ Latent Blending (Pre-Declared Primary Verdict: BOUNDARY)}} \\
+\addlinespace[2pt]
+\rowcolor{theadbg}
+\thead{Host $B$ ($L_B$)} & \thead{Standalone} & \thead{3-Way $\Core{256}$ ($[w_B,w_1,w_2]$)} & \thead{FP16 512B} & \thead{Pure Donors} & \thead{Haar5 / Shuf / Damp} & \thead{$\Delta_{\text{vs }B}$ (95\% CI, Holm $p$)} & \thead{Gate} \\
 \midrule
+\addlinespace[3pt]
 \texttt{Llama-3.1-8B} (L7) & 24.84\% & 24.65\% [.70,.15,.15] & 24.55\% & 22.54\% & 24.52 / 24.40 / 24.58\% & $-0.19\pp$ ($[-.57, +.19]$, $.810$) & \textsc{Boundary} \\
 \texttt{Mistral-7B} (L9) & 22.86\% & 23.01\% [.50,.35,.15] & 23.05\% & 22.79\% & 22.20 / 21.76 / 22.73\% & $+0.16\pp$ ($[-.25, +.56]$, $.810$) & \textsc{Boundary} \\
 \texttt{Qwen2.5-7B} (L12) & 18.02\% & \textbf{18.93\%} [.20,.60,.20] & 19.03\% & \textbf{19.18\%} & 13.90 / 13.50 / 17.86\% & \textbf{+0.91\pp} ($[+.34, +1.51]$, $.0104$) & \textsc{Partial} \\
+\addlinespace[3pt]
 \midrule
-\multicolumn{8}{l}{\textbf{Part B: Fair Blind Cross-Tokeniser Output Ensembling (Exact Same $n=3{,}185$ Test Prompts)}} \\
-\textbf{Ensemble Method} & \textbf{Val Weights [L, M, Q]} & \textbf{Val Acc} & \textbf{Test Acc} & \textbf{Hits / 3,185} & \textbf{$\Delta$ vs.\ Best (\texttt{Llama} 24.84\%)} & \textbf{95\% Cluster CI} & \textbf{MC Perm $p$} \\
+\addlinespace[2.5pt]
+\multicolumn{8}{@{}l}{\textbf{Part B: Fair Blind Cross-Tokeniser Output Ensembling (Exact Same $n{=}3{,}185$ Test Prompts)}} \\
+\addlinespace[2pt]
+\rowcolor{theadbg}
+\thead{Ensemble Method} & \thead{Val Weights [L, M, Q]} & \thead{Val Acc} & \thead{Test Acc} & \thead{Hits / 3,185} & \thead{$\Delta$ vs.\ Best (\texttt{Llama} 24.84\%)} & \thead{95\% Cluster CI} & \thead{MC Perm $p$} \\
 \midrule
-\textbf{3-Way \textsc{Seq-Prob}} & $[0.50, 0.35, 0.15]$ & 26.88\% & \textbf{27.13\%} & 864 & \textbf{+2.29\pp} & $[+1.57, +3.01]$ & $\le 10^{-4}$ \\
-\textbf{3-Way \textsc{Seq-LogProb}} & $[0.45, 0.45, 0.10]$ & 26.85\% & \textbf{26.88\%} & 856 & \textbf{+2.04\pp} & $[+1.26, +2.79]$ & $\le 10^{-4}$ \\
+\addlinespace[3pt]
+\textbf{3-Way Seq-Prob} & $[0.50, 0.35, 0.15]$ & 26.88\% & \textbf{27.13\%} & 864 & \textbf{+2.29\pp} & $[+1.57, +3.01]$ & $\le 10^{-4}$ \\
+\textbf{3-Way Seq-LogProb} & $[0.45, 0.45, 0.10]$ & 26.85\% & \textbf{26.88\%} & 856 & \textbf{+2.04\pp} & $[+1.26, +2.79]$ & $\le 10^{-4}$ \\
 Pairwise \textsc{Seq-Prob} (L+M) & $[0.50, 0.50, 0.00]$ & 26.56\% & 26.72\% & 851 & $+1.88\pp$ & --- & --- \\
 3-Way Oracle Union & --- & --- & 29.48\% & 939 & $+4.64\pp$ (ceiling) & --- & --- \\
+\addlinespace[3pt]
 \bottomrule
 \end{tabular}}
+\tabnote{Part~A: subspace-preserving 3-way $\Core{256}$ (norm-matched on all 3 hosts; weights ordered $[w_B, w_1, w_2]$ for host and two donors; \texttt{damp} is an identity re-patch artefact floor). Part~B: blind sequence-level output ensembling (zero oracle injection) and 3-way oracle union ceiling.}
 \end{table}
 
 \subsection{Head-to-Head Against Fair Blind Cross-Tokeniser Output Ensembling}
 \label{sec:ensembling_output}
 
-On the exact same $3{,}185$ test prompts, we built a strictly blind candidate pool from each model's own greedy span extraction (zero ground-truth injection) and scored every candidate sequence under all three incompatible tokenisers via exact longest-common-prefix continuation log-probabilities. Fair 3-way \textbf{\textsc{Seq-Prob}} achieves \textbf{27.13\% (+2.29\pp\ above standalone \texttt{Llama} 24.84\%}, 95\% CI $[+1.57, +3.01]$, one-sided MC perm $p \le 10^{-4}$) and \textbf{\textsc{Seq-LogProb}} achieves \textbf{26.88\% (+2.04\pp)}, closing $\sim 49\%$ of the gap to the $29.48\%$ 3-way oracle union ceiling and decisively beating mid-layer latent blending ($24.65\%\text{--}24.84\%$).
+On the exact same $3{,}185$ test prompts, we built a strictly blind candidate pool from each model's own greedy span extraction (zero ground-truth injection) and scored every candidate sequence under all three incompatible tokenisers via exact longest-common-prefix continuation log-probabilities. Fair 3-way \textbf{Seq-Prob} achieves \textbf{27.13\% (+2.29\pp\ above standalone \texttt{Llama} 24.84\%}, 95\% CI $[+1.57, +3.01]$, one-sided MC perm $p \le 10^{-4}$) and \textbf{Seq-LogProb} achieves \textbf{26.88\% (+2.04\pp)}, closing $\sim 49\%$ of the gap to the $29.48\%$ 3-way oracle union ceiling and decisively beating mid-layer latent blending ($24.65\%\text{--}24.84\%$).
 
 Two honest methodological caveats qualify this comparison: (i) our latent evaluation is scoped strictly to \textbf{early-mid subject-final sites} (L7/L9/L12); late layers and final-token readout positions were not tested; and (ii) roughly \emph{half} of \textsc{Seq-Prob}'s gain is reproducible by single-model propose-and-verify re-ranking (e.g., \texttt{Llama+Qwen} with weight $[1.0, 0.0]$ on \texttt{Llama} reaches $25.93\%$, $+1.10\pp$, and \texttt{Mistral+Qwen} $[1.0, 0.0]$ on \texttt{Mistral} reaches $24.27\%$, $+1.41\pp$, aided by un-terminated span log-probs favouring terse spans), so the \emph{practical} superiority of blind output ensembling over early-mid latent blending is decisive, whilst the purely mechanistic share of pooled MLP knowledge vs.\ candidate search is not isolated. We exclude first-subword \textsc{Tok-Prob}/\textsc{Tok-LogProb} and a \textsc{Tok}-based hybrid from direct comparison because first-subword equality uses an incommensurable hit metric (under which standalone \texttt{Llama} scores $26.19\%$, leaving the \textsc{Tok}-hybrid null uninformative).
 
@@ -60,7 +72,10 @@ Taken together, these measurements are \emph{consistent with} the \textbf{derive
 
 \begin{figure}[htbp]
 \centering
+\begin{paperbox}
 \paperfigure[\linewidth]{fig7_ensembling.pdf}{Early-mid latent blending vs.\ blind cross-tokeniser output ensembling across 3,185 CounterFact test prompts.}
-\caption{\textbf{Early-mid latent blending vs.\ blind cross-tokeniser output ensembling ($n=3{,}185$).} Blind sequence-probability ensembling ($27.13\%$, cobalt) and sequence log-probability ensembling ($26.88\%$, cobalt) decisively outperform early-mid $\Core{256}$ blending (graphite; Llama: $24.65\%$ 3-way, $24.84\%$ pairwise) and the best standalone model (silver; Llama-3.1-8B $24.84\%$, dashed crimson line). Qwen's $+0.91\pp$ lift ($18.02\% \to 18.93\%$) is a donor-transplant effect (pure donor replacement reaches $19.18\%$).}
+\figcaprule
+\caption{\textbf{Early-mid latent blending vs.\ blind cross-tokeniser output ensembling ($n{=}3{,}185$).} Blind sequence-probability ($27.13\%$, cobalt) and sequence log-probability ($26.88\%$, cobalt) ensembling decisively outperform early-mid $\Core{256}$ blending (graphite; Llama $24.65\%$ 3-way, $24.84\%$ pairwise) and the best standalone model (silver; Llama-3.1-8B $24.84\%$, dashed crimson). Qwen's $+0.91\pp$ lift ($18.02\% \to 18.93\%$) is a donor-transplant effect (pure donor replacement reaches $19.18\%$).}
 \label{fig:ensembling}
+\end{paperbox}
 \end{figure}

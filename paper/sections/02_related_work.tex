@@ -13,7 +13,41 @@ Yet passive geometric scores can mislead. \citet{groger2026aristotelian} showed 
 \subsection{Aligning Hidden States Across Models and Outlier Traps}
 If two models encode the same facts in differently rotated coordinate systems, can we map one model's hidden layer directly into another's? Early \emph{model stitching} tested this by training small linear adapters to plug the bottom half of one network into the top half of another \citep{lenc2015understanding,bansal2021stitching}, while \emph{relative representations} anchored activations to shared reference points \citep{moschella2023relative}. In LLMs, \citet{chen2025stitching} used lightweight affine stitches to transfer sparse autoencoder (SAE) features, linear probes, and steering vectors across models.
 
-\citet{cheng2026platoskey} (\emph{Plato's Key}) pushed this further using classical orthogonal Procrustes \citep{schonemann1966procrustes} and Generalised Procrustes Analysis \citep[GPA;][]{gower1975gpa}. Across twelve dense base Transformers ($1.5\text{B}\text{--}27\text{B}$), they showed that a single closed-form rotation plus one scalar scale transplants factual memories without gradient descent, chains across intermediate models, compresses to 256 components, and reveals $\mknn$ as a poor layer selector. Concurrent December~2026 studies independently corroborate two axes of this landscape: \citet{greenhalgh2026translatent} (\emph{TransLatent}) construct a unified orthogonal coordinate frame across six core models and 14 held-out checkpoints (spanning $135\text{M}\text{--}72\text{B}$ across 10 families) with shared SAE features and 30 directed factual swaps, \citet{ng2026attention} independently demonstrates bidirectional factual transfer between Transformers and attention-free RWKV-7 and Falcon-Mamba, and \citet{fung2026stresstesting} tests cross-language transfer between monolingual English and Korean models. Earlier concurrent studies align monolingual models without parallel corpora \citep{zhou2026crosslingual}, refine multi-way Procrustes alignment \citep{achara2026multiway}, or apply observational GPA across Transformers and an SSM \citep{anthonio2026five}, reporting weaker mid-layer SSM alignment. Against this rapidly converging literature, our distinct contributions are: (i)~zero-text, zero-gradient symbolic graph-to-neural (and graph-to-SSM) causal rewriting; (ii)~matched-source-answer entity discrimination across SSM$\to$Transformer; (iii)~quantifying the near-zero coordination cost of a shared 256-D hub once dimensionality and layers are matched; and (iv)~mapping the causal boundaries of masked diffusion, BOS-less attention sinks, direct-prompt misses, unseen arithmetic, and early-mid ensembling.
+\begin{table}[t]
+\centering
+\begin{paperbox}
+\caption{\textbf{Positioning against the closest prior studies} across representational convergence, linear alignment, cross-architecture equivalence, and entity binding.}
+\label{tab:positioning}
+\small
+\setlength{\tabcolsep}{5pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{theadbg}
+\thead{Axis} & \thead{Closest Prior Work} & \thead{Prior State} & \thead{This Paper} \\
+\midrule
+\addlinespace[3pt]
+Observational vs.\ causal & \citet{huh2024platonic,groger2026aristotelian,benartzy2026global,geiger2024das} & CKA/$\mknn$ depth-confounded; SSM global divergence argued. & Rigid swaps across 7 architectures; late $\mknn$ collapses; dark-memory random baseline $8\%\text{--}24\%$. \\
+\addlinespace[3pt]
+\emph{Plato's Key} \& sinks & \citet{cheng2026platoskey,chen2025stitching,sun2024massive} & Dense-Transformer Procrustes swaps, chaining, $k{=}256$, dark memories. & Replication; BOS-less sink fix ($2\%\text{--}7\%\to 33\%\text{--}42\%$); two empirical disagreements. \\
+\addlinespace[3pt]
+Multi-way hub & \citet{cheng2026platoskey,greenhalgh2026translatent,achara2026multiway,anthonio2026five} & Pairwise maps; concurrent \emph{TransLatent} shared frame across 20 models; weaker SSM GPA. & Frozen 3-way $\Core{256}$ hub attaches GeGLU, SSM, RNNs, and LLaDA zero-refit (separate refitted hub for scale sweep) with near-zero coordination cost ($33.13\%$ vs.\ $33.09\%$). \\
+\addlinespace[3pt]
+Alien substrates, scale \& KG & \citet{ng2026attention,wang2025universality,poerner2020ebert,barmettler2025conceptformer,sun2019rotate} & Concurrent RWKV-7/Mamba swaps; trained KG adapters; observational SSM divergence. & Bidirectional SSM/xLSTM/RWKV-7 ($19\%\text{--}57\%$), LLaDA context boundary, MoE, $0.5\text{B}\to 32\text{B}$, and zero-text SVD KG$\to$SSM ($22.6\%$ vs.\ $3.8\%$ null). \\
+\addlinespace[3pt]
+Entity binding \& limits & \citet{geva2021kv,levy2025numbers,huang2024deepen} & Same-relation swaps cannot separate entity identity from coarse attributes. & Zero-shot Mamba$\to$Llama double-switch ($15/60$ vs.\ $0/60$ nulls) plus unified span-limited boundaries. \\
+\addlinespace[3pt]
+\bottomrule
+\end{tabularx}
+\end{paperbox}
+\end{table}
+
+\citet{cheng2026platoskey} (\emph{Plato's Key}) pushed this further using classical orthogonal Procrustes \citep{schonemann1966procrustes} and Generalised Procrustes Analysis \citep[GPA;][]{gower1975gpa}. Across twelve dense base Transformers ($1.5\text{B}\text{--}27\text{B}$), they showed that a single closed-form rotation plus one scalar scale transplants factual memories without gradient descent, chains across intermediate models, compresses to 256 components, and reveals $\mknn$ as a poor layer selector.
+
+\paragraph{Concurrent December~2026 studies and our distinct contributions.}
+Concurrent December~2026 studies independently corroborate two axes of this landscape: \citet{greenhalgh2026translatent} (\emph{TransLatent}) construct a unified orthogonal coordinate frame across six core models and 14 held-out checkpoints (spanning $135\text{M}\text{--}72\text{B}$ across 10 families) with shared SAE features and 30 directed factual swaps, \citet{ng2026attention} independently demonstrates bidirectional factual transfer between Transformers and attention-free RWKV-7 and Falcon-Mamba, and \citet{fung2026stresstesting} test cross-language transfer between monolingual English and Korean models. Earlier concurrent studies align independently pretrained monolingual models without joint training \citep{zhou2026crosslingual}, refine multi-way Procrustes alignment \citep{achara2026multiway}, or apply observational GPA across Transformers and an SSM \citep{anthonio2026five}, reporting weaker mid-layer SSM alignment.
+
+Against this rapidly converging literature, our distinct contributions are: (i)~zero-text, zero-gradient symbolic graph-to-neural (and graph-to-SSM) causal rewriting; (ii)~matched-source-answer entity discrimination across SSM$\to$Transformer; (iii)~quantifying the near-zero coordination cost of a shared 256-D hub once dimensionality and layers are matched; and (iv)~mapping the causal boundaries of masked diffusion, BOS-less attention sinks, direct-prompt misses, unseen arithmetic, and early-mid ensembling.
 
 By contrast, trained generative translators across model families have achieved uneven causal transfer -- struggling especially into Mistral-7B \citep{oozeer2025activation,puri2026atlas,cardenas2026architecture} -- whereas same-family patching works reliably across fine-tunes and languages \citep{prakash2024finetuning,dumas2025separating}. One practical reason naive linear maps break comes from a separate literature on \emph{attention sinks} and \emph{massive activations}: \citet{xiao2024streaming} and \citet{sun2024massive} showed that initial or delimiter tokens routinely fire with norms over $100\times$ typical scale. In Appendix~\ref{sec:methods_validation_sinks}, we show that in models lacking a beginning-of-sequence (BOS) token, just a handful of such outliers silently collapse unfiltered Procrustes fits -- and removing them on training splits unlocks rigid transfer across vocabularies ranging from 32k to 256k tokens.
 
@@ -28,30 +62,3 @@ Almost everything known about cross-model alignment comes from dense autoregress
 Recent language models depart from dense Transformers in three distinct ways. Attention-free recurrent networks -- including Mamba \citep{gu2024mamba}, Mamba-2 \citep{dao2024mamba2}, Falcon-Mamba-7B \citep{zuo2024falconmamba}, xLSTM \citep{beck2024xlstm}, and RWKV-7 \citep{peng2025rwkv7} -- replace quadratic self-attention with constant-memory recurrence. Discrete masked diffusion models such as LLaDA-8B \citep{nie2025llada} drop left-to-right causal masking altogether in favour of bidirectional iterative unmasking. Sparse MoE networks such as Qwen3-30B-A3B \citep{yang2025qwen3} keep attention but route each token dynamically through only 8 of 128 experts.
 
 Early interpretability work on SSMs has found familiar building blocks -- implicit attention \citep{ali2024hidden}, mid-layer factual editability \citep{sharma2024mamba}, steerable subspaces \citep{mohan2026interpreting}, shared SAE motifs \citep{wang2025universality}, and cross-architecture distillation \citep{bick2024mohawk,wang2024mambainllama,moudgil2026attention2mamba}. Yet observational studies continue to report global or mid-layer divergence between SSMs and Transformers \citep{hoang2025contextual,benartzy2026global,anthonio2026five}. Sections~\ref{sec:universality} and~\ref{sec:mechanisms} test all three architectural families directly by causal intervention alongside a $0.49\text{B}\text{--}32.5\text{B}$ span in model size.
-
-\begin{table}[t]
-\centering
-\begin{paperbox}
-\caption{\textbf{Positioning against the closest 2023--2026 studies} across representational convergence, linear alignment, cross-architecture equivalence, and entity binding.}
-\label{tab:positioning}
-\small
-\setlength{\tabcolsep}{5pt}
-\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.24}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\rowcolor{theadbg}
-\thead{Axis} & \thead{Closest Prior Work} & \thead{Prior State} & \thead{This Paper} \\
-\midrule
-Observational vs.\ causal & \citet{huh2024platonic,groger2026aristotelian,geiger2024das} & CKA/$\mknn$ depth-confounded; SSM global divergence argued. & Rigid swaps across 7 architectures; late $\mknn$ collapses; dark-memory random baseline $8\%\text{--}24\%$. \\
-\addlinespace[3pt]
-\emph{Plato's Key} \& sinks & \citet{cheng2026platoskey,chen2025stitching,sun2024massive} & Dense-Transformer Procrustes swaps, chaining, $k{=}256$, dark memories. & Replication; BOS-less sink fix ($2\%\text{--}7\%\to 33\%\text{--}42\%$); two empirical disagreements. \\
-\addlinespace[3pt]
-Multi-way hub & \citet{cheng2026platoskey,greenhalgh2026translatent,achara2026multiway,anthonio2026five} & Pairwise maps; concurrent \emph{TransLatent} shared frame across 20 models; weaker SSM GPA. & Frozen 3-way $\Core{256}$ hub attaches GeGLU, SSM, RNNs, and LLaDA zero-refit (separate refitted hub for scale sweep) with near-zero coordination cost ($33.13\%$ vs.\ $33.09\%$). \\
-\addlinespace[3pt]
-Alien substrates, scale \& KG & \citet{ng2026attention,wang2025universality,poerner2020ebert,barmettler2025conceptformer,sun2019rotate} & Concurrent RWKV-7/Mamba swaps; trained KG adapters; observational SSM divergence. & Bidirectional SSM/xLSTM/RWKV-7 ($19\%\text{--}57\%$), LLaDA context boundary, MoE, $0.5\text{B}\to 32\text{B}$, and zero-text SVD KG$\to$SSM ($22.6\%$ vs.\ $3.8\%$ null). \\
-\addlinespace[3pt]
-Entity binding \& limits & \citet{geva2021kv,levy2025numbers,huang2024deepen} & Same-relation swaps cannot separate entity identity from coarse attributes. & Zero-shot Mamba$\to$Llama double-switch ($15/60$ vs.\ $0/60$ nulls) plus unified span-limited boundaries. \\
-\bottomrule
-\end{tabularx}
-\end{paperbox}
-\end{table}

@@ -15,15 +15,17 @@ Every retrieval and causal arm is benchmarked against a strict relation- and deg
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{PC-17 held-out geometric retrieval ($k=256$, $n=2{,}882$ unseen entities, rigid $O(256)$ vs.\ validation-tuned Ridge-Affine).} Cross-domain similarity local scaling (CSLS, $k_{\text{csls}}=10$) full-pool and within-relation (W-R) top-1 and top-5 accuracy across five neural architectures; rigid $O(256)$ beats Ridge-Affine on W-R@5 across all five models and both regimes ($20/20$).}
+\caption{\textbf{PC-17 held-out geometric retrieval ($k{=}256$, $n{=}2{,}882$ unseen entities): rigid $O(256)$ vs.\ Ridge-Affine.} Rigid $O(256)$ beats validation-tuned Ridge-Affine on within-relation W-R@5 across all five architectures and both regimes ($20/20$).}
 \label{tab:app_pc17_retrieval}
 \small
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.18}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \begin{tabular}{@{}lcrrrrrr@{}}
 \toprule
+\rowcolor{theadbg}
 \thead{Source} & \thead{Reg.} & \thead{Full R@1} & \thead{Full R@5} & \thead{Cos} & \thead{W-R@1} & \thead{W-R@5} & \thead{Aff.\ W-R@5} \\
 \midrule
+\addlinespace[3pt]
 RotatE (5-model mean)      & A & 13.8\% & 35.3\% & 0.359 & 25.6\% & \textbf{54.5\%} & 48.0\% \\
 Zero-SGD SVD (5-model)     & A & 15.7\% & 36.6\% & 0.377 & 26.6\% & \textbf{53.6\%} & 49.7\% \\
 Zero-SGD SVD (5-model)     & B &  7.6\% & 21.6\% & 0.306 & 17.1\% & \textbf{41.8\%} & 38.3\% \\
@@ -32,23 +34,25 @@ RotatE (5-model mean)      & B &  4.7\% & 14.9\% & 0.220 & 11.6\% & \textbf{32.4
 Stratified null            & A/B & 0.6/0.4\% & 2.9/1.9\% & .20/.12 & 1.3/1.4\% & 6.7/6.7\% & 6.6/6.5\% \\
 Global perm / Iso.         & A & 0.1/0.0\% & 0.2/0.1\% & .00/.00 & 1.1/1.2\% & 5.8/5.9\% & 5.7/5.8\% \\
 Neural ceiling (3-core)    & --- & 91.2\% & 95.7\% & 0.713 & 93.7\% & 98.0\% & --- \\
+\addlinespace[3pt]
 \bottomrule
-\end{tabular}\par
-\vspace{2pt}
-{\scriptsize $^\dagger$Paired McNemar tests for Arm~2s-aff vs.\ Arm~2s were not archived. $^\ddagger$Regime~B (RotatE embedding, $114{,}457$ target-relation triples deleted) is tested against the displayed Regime~A stratified null; Holm adjustment over the original 3 Transformers moves Mistral from $p=0.040$ to $0.080$ (leaving Qwen $p_{\text{Holm}}=0.0045$ and post-hoc Mamba $p=1.5\times 10^{-5}$ below $0.05$).}
+\end{tabular}
+\tabnote{Cross-domain similarity local scaling (CSLS, $k_{\text{csls}}{=}10$) full-pool and within-relation (W-R) top-1 and top-5 accuracy across five neural architectures.}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Complete PC-17 and PC-17b blind-test causal patching arms ($n=500$ matched swaps).} Unadjusted exact McNemar $p$-values (all Holm-adjusted $p \le 1.2\times 10^{-19}$ for RotatE and $\le 5.0\times 10^{-12}$ for zero-SGD SVD) and two-way cluster bootstrap 95\% confidence intervals (1,000 resamples, in pp) compare each primary symbolic arm against \texttt{C\_perm\_strat}. Falcon-Mamba-7B ran in post-hoc extension PC-17b under identical val-locked, uncached SSM settings.}
+\caption{\textbf{Complete PC-17 and PC-17b blind-test causal patching arms ($n{=}500$ matched swaps).} Primary symbolic arms (RotatE and zero-SGD SVD) vs.\ neural ceiling and stratified permutation nulls across three Transformers and pure-SSM Falcon-Mamba-7B$^*$.}
 \label{tab:app_pc17_causal}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{1.20}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.20}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Arm (Rigid $O(256)$ unless noted) & Llama-8B (L7) & Mistral-7B (L9) & Qwen-7B (L12) & Mamba-7B (L20)$^*$ \\
+\rowcolor{theadbg}
+\thead{Arm (Rigid $O(256)$ unless noted)} & \thead{Llama-8B (L7)} & \thead{Mistral-7B (L9)} & \thead{Qwen-7B (L12)} & \thead{Mamba-7B (L20)$^*$} \\
 \midrule
+\addlinespace[3pt]
 Arm 0: Unpatched baseline          &  0.0\% &  0.0\% &  0.0\% &  0.0\% \\
 Arm 1: Neural $N_2\to N_1$ ceiling & 34.0\% & 30.2\% & 21.8\% & 32.0\% \\
 \addlinespace[2.5pt]
@@ -65,10 +69,10 @@ Arm 4a: Global perm (\texttt{C\_perm}) & 1.8\% & 1.6\% & 0.4\% & --- \\
 Arm 4b: Stratified null            & 6.2\% & 5.4\% & 1.6\% & 3.8\% \\
 Arm 5: Mean ablation               & 2.0\% & 1.4\% & 0.0\% & 1.4\% \\
 Generation collapse (Arm 2a / 2s)  & 0.0 / 0.0\% & 0.0 / 0.0\% & 0.4 / 0.2\% & 0.0 / 0.0\% \\
+\addlinespace[3pt]
 \bottomrule
-\end{tabular}\par
-\vspace{2pt}
-{\scriptsize $^\dagger$Paired McNemar tests for Arm~2s-aff vs.\ Arm~2s were not archived. $^\ddagger$Regime~B (RotatE embedding, $114{,}457$ target-relation triples deleted) is tested against the displayed Regime~A stratified null; Holm adjustment over the original 3 Transformers moves Mistral from $p=0.040$ to $0.080$ (leaving Qwen $p_{\text{Holm}}=0.0045$ and post-hoc Mamba $p=1.5\times 10^{-5}$ below $0.05$).}
+\end{tabular}
+\tabnote{Unadjusted exact McNemar $p$-values (all Holm-adjusted $p \le 1.2\times 10^{-19}$ for RotatE and $\le 5.0\times 10^{-12}$ for zero-SGD SVD) and two-way cluster bootstrap 95\% CIs ($1{,}000$ resamples, in pp) compare each primary symbolic arm against \texttt{C\_perm\_strat}. $^*$Falcon-Mamba-7B ran in post-hoc extension PC-17b under identical val-locked, uncached SSM settings. $^\dagger$Paired McNemar tests for Arm~2s-aff vs.\ Arm~2s were not archived. $^\ddagger$Regime~B (RotatE embedding, $114{,}457$ target-relation triples deleted) is tested against the displayed Regime~A stratified null; Holm adjustment over the original 3 Transformers moves Mistral from $p{=}0.040$ to $0.080$ (leaving Qwen $p_{\text{Holm}}{=}0.0045$ and post-hoc Mamba $p{=}1.5\times 10^{-5}$ below $0.05$).}
 \end{table}
 
 \subsection{Pre-Registered Decision-Matrix Audit and Companion Sheaf Diagnostics}

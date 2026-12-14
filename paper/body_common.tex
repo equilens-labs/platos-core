@@ -12,12 +12,13 @@
 \maketitle
 
 \begin{abstract}
+\begingroup\linespread{1.0}\selectfont
 When distinct computational systems learn independently from the same world, do they build the same internal geometry, or only a surface resemblance? Recent work (\emph{Plato's Key}; \citealp{cheng2026platoskey}) showed that a closed-form orthogonal rotation can transplant factual memories between pairs of dense Transformers without gradient training. Whether this geometry survives radically different architectures, non-autoregressive objectives, or large jumps in scale remained open.
 
 We test this across 19 open-weight models spanning eight families, parameters from $0.49\text{B}$ to $32.5\text{B}$ (a roughly 66-fold span), and seven architectures -- dense and GeGLU Transformers, a 128-expert Sparse Mixture-of-Experts (MoE), three attention-free recurrent families (a State-Space Model [SSM], xLSTM, and RWKV-7), and a bidirectional masked diffusion model -- together with an anonymous, zero-text Wikidata knowledge graph.
 
 We report four main findings:
-\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item \textbf{Zero-text symbolic injection.} Requiring neither language pretraining nor text on the donor side, a per-recipient rigid $O(256)$ rotation maps an anonymous transductive Wikidata graph -- even via zero-gradient matrix factorisation (SPPMI-SVD) -- into both Transformers and an attention-free SSM, causally rewriting held-out factual completions ($22.6\%$ vs.\ $3.8\%$ stratified null in Falcon-Mamba-7B).
   \item \textbf{Entity discrimination beyond shared answers.} Controlled matched-pair swaps between entities sharing a donor relation and answer (such as two Steven Spielberg films, \emph{Jaws} and \emph{Jurassic Park}) distinguish individual entities from an attention-free SSM into a Transformer under strictly zero-shot untruncated maps ($15/60$ versus $0/60$ across controls).
   \item \textbf{Zero-cost hub coordination across architectures and scale.} Closed-form orthogonal partial isometries transfer facts bidirectionally across Transformers, three attention-free recurrent families, 128-expert sparse routing, and $0.5\text{B}\text{--}32\text{B}$ scale. Holding dimensionality ($k=256$) and layer sites fixed, routing through one shared coordinate hub imposes virtually zero average penalty over direct pairwise 256-D maps ($35.45\%$ vs.\ $35.72\%$ on the Transformer triad; $33.13\%$ vs.\ $33.09\%$ across 15 matched-layer scale pairs) and routes unseen Gemma-2$\leftrightarrow$Falcon-Mamba bidirectionally through a three-Transformer hub ($44.4\% / 43.8\%$).
@@ -25,6 +26,7 @@ We report four main findings:
 \end{itemize}
 
 Taken together, these results move representational convergence from static correlation to a falsifiable causal interface: across radically different architectures -- and even from a pure symbolic graph -- independently built systems support a compact, reusable factual interface while keeping downstream computation private.
+\endgroup
 \end{abstract}
 
 % ============================================================================
@@ -46,7 +48,7 @@ This work investigates internal representational geometry in open-weight languag
 
 \subsubsection*{Code Availability and Reproducibility}
 \iftmlrpreprint
-All alignment scripts, unit tests, pinned model commit hashes, entity-disjoint split manifests, and raw evaluation summaries are being released publicly alongside this preprint at \href{https://github.com/equilens-labs/platos-core}{\texttt{https://github.com/equilens-labs/platos-core}}. All experiments run on a single 24\,GiB RTX~3090 GPU using exact layer-by-layer streaming for 14B--32B checkpoints; zero model weights or third-party benchmark texts are redistributed.
+All alignment scripts, unit tests, pinned model commit hashes, entity-disjoint split manifests, and raw evaluation summaries are being released publicly alongside this preprint at \url{https://github.com/equilens-labs/platos-core}. All experiments run on a single 24\,GiB RTX~3090 GPU using exact layer-by-layer streaming for 14B--32B checkpoints; zero model weights or third-party benchmark texts are redistributed.
 \else
 All alignment scripts, unit tests, pinned model commit hashes, entity-disjoint split manifests, and raw evaluation summaries are provided in the anonymised supplementary archive. All experiments run on a single 24\,GiB RTX~3090 GPU using exact block-wise streaming for 14B--32B checkpoints; zero model weights or third-party benchmark texts are redistributed.
 \fi

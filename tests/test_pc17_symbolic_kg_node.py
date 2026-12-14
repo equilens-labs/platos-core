@@ -258,6 +258,7 @@ class TestSymbolicEmbeddingsAndControls(unittest.TestCase):
         _, s_hmt = pc17._randomized_sparse_svd(M_sp, k=12, oversample=16, n_power_iter=4, seed=42)
         np.testing.assert_allclose(s_hmt, s0, rtol=1e-4, atol=1e-4)
 
+    @unittest.skipUnless(pc17.torch is not None, "requires optional torch")
     def test_m1_rotate_default_init_distance_unsaturated(self):
         # M1 regression: default d_complex=256, gamma=9.0 must give E[d_init] ~ gamma (NOT ~0.79!)
         import torch
@@ -271,6 +272,7 @@ class TestSymbolicEmbeddingsAndControls(unittest.TestCase):
         self.assertGreater(d_init, 5.0)
         self.assertLess(d_init, 12.5)
 
+    @unittest.skipUnless(pc17.torch is not None, "requires optional torch")
     def test_s_rotate_trains_and_passes_lp_sanity(self):
         tri, n_e, n_r = self._make_synthetic_kg(n_clusters=3, per_cluster=10)
         tr_tri, lp_tri = pc17.split_lp_eval_triples(tri, n_eval=15, seed=7)

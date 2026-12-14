@@ -4,7 +4,6 @@ Phase 16 (PC-16): "Ultra-Alien" Architectures — Pre-Transformer Lineages &
 Non-Autoregressive Masked Diffusion LM.
 
 Pre-registration: docs/phase16-plan.md.
-Task authority  : docs/roadmap.md (PC-16 row).
 
 Scientific question
 -------------------
