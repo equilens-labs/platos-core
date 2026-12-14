@@ -3,316 +3,407 @@
 from __future__ import annotations
 
 from pathlib import Path
-import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Ellipse, FancyArrowPatch
+from matplotlib.patches import FancyBboxPatch, Ellipse, FancyArrowPatch, Rectangle
 
 mpl.rcParams["pdf.fonttype"] = 42
 mpl.rcParams["ps.fonttype"] = 42
-mpl.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
 mpl.rcParams["font.family"] = "sans-serif"
+mpl.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
 mpl.rcParams["mathtext.fontset"] = "dejavusans"
 
 OUT = Path(__file__).resolve().parent / "fig0_mechanism.pdf"
 
-# Unified Swiss Minimalist Palette
+# Specified Swiss Minimalist Palette
+CANVAS = "#FFFFFF"
+CARD_BG = "#F8FAFC"
+CARD_BORDER = "#CBD5E1"
 GRAPHITE = "#18181B"
-CHARCOAL = "#27272A"
-SLATE = "#52525B"
-MUTED = "#71717A"
+CHARCOAL = "#334155"
+SLATE = "#64748B"
 COBALT = "#2563EB"
-COBALT_DARK = "#1D4ED8"
-COBALT_LIGHT = "#EFF6FF"
-COBALT_BORDER = "#BFDBFE"
+COBALT_FILL = "#EFF6FF"
+COBALT_BORDER = "#93C5FD"
 CRIMSON = "#DC2626"
-CRIMSON_BG = "#FEF2F2"
+CRIMSON_FILL = "#FEF2F2"
 CRIMSON_BORDER = "#FCA5A5"
-BOX_BG = "#F4F4F5"
-BOX_BORDER = "#D4D4D8"
-RULE = "#E2E8F0"
+BAR_BG = "#FFFFFF"
+BAR_MUTED = "#F1F5F9"
 
 
-def rbox(ax, x, y, w, h, fc=BOX_BG, ec=BOX_BORDER, lw=0.8, r=0.012, ls="-", z=2):
+def rbox(
+    ax,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    *,
+    fc: str = CARD_BG,
+    ec: str = CARD_BORDER,
+    lw: float = 0.85,
+    r: float = 0.012,
+    ls: str = "-",
+    z: float = 2.0,
+    alpha: float = 1.0,
+) -> FancyBboxPatch:
     p = FancyBboxPatch(
-        (x, y), w, h,
+        (x, y),
+        w,
+        h,
         boxstyle=f"round,pad=0,rounding_size={r}",
-        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=z,
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
+        linestyle=ls,
+        alpha=alpha,
+        zorder=z,
     )
     ax.add_patch(p)
     return p
 
 
-def main():
-    W, H = 6.35, 3.20
-    fig = plt.figure(figsize=(W, H), dpi=300)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+def circle(
+    ax,
+    cx: float,
+    cy: float,
+    ry: float,
+    asp: float,
+    *,
+    fc: str,
+    ec: str,
+    lw: float = 1.0,
+    z: float = 3.0,
+    alpha: float = 1.0,
+) -> Ellipse:
+    e = Ellipse(
+        (cx, cy),
+        2.0 * (ry / asp),
+        2.0 * ry,
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
+        alpha=alpha,
+        zorder=z,
+    )
+    ax.add_patch(e)
+    return e
+
+
+def main() -> None:
+    W, H = 6.30, 3.65
+    asp = W / H
+    fig = plt.figure(figsize=(W, H), dpi=300, facecolor=CANVAS)
+    ax = fig.add_axes([0, 0, 1, 1], facecolor=CANVAS)
+    ax.set_xlim(0.0, 1.0)
+    ax.set_ylim(0.0, 1.0)
     ax.axis("off")
 
-    # Shared layer stack geometry
-    ys = [0.365, 0.428, 0.495, 0.582, 0.692, 0.748]
-    hs = [0.041, 0.041, 0.064, 0.041, 0.041, 0.041]
-    arr_y = ys[2] + hs[2] / 2  # 0.527
+    # =========================================================================
+    # Balanced 3-Column Grid (~35% pure open whitespace)
+    # =========================================================================
+    c1_x, c1_w = 0.018, 0.272  # [0.018, 0.290]
+    c1_cx = c1_x + c1_w / 2.0  # 0.154
+
+    hx, hy = 0.524, 0.520
+    ry = 0.172
+    rx = ry / asp  # ~0.0997 -> circle spans [0.424, 0.624]
+
+    c3_x, c3_w = 0.754, 0.228  # [0.754, 0.982]
+    c3_cx = c3_x + c3_w / 2.0  # 0.868
+
+    # Column Headers (9.5 pt bold)
+    y_hdr = 0.946
+    y_sub = 0.896
+    ax.text(c1_cx, y_hdr, "1 · Incompatible Donors", ha="center", va="center",
+            fontsize=9.5, fontweight="bold", color=GRAPHITE)
+    ax.text(hx, y_hdr, r"2 · Rigid $\mathbf{Core_{256}}$ Hub", ha="center", va="center",
+            fontsize=9.5, fontweight="bold", color=GRAPHITE)
+    ax.text(hx, y_sub, r"SVD · $O(256)$ · zero gradient", ha="center", va="center",
+            fontsize=7.5, color=SLATE)
+    ax.text(c3_cx, y_hdr, "3 · Recipient Model", ha="center", va="center",
+            fontsize=9.5, fontweight="bold", color=GRAPHITE)
+    ax.text(c3_cx, y_sub, "Disjoint tokeniser & weights", ha="center", va="center",
+            fontsize=7.5, color=SLATE)
 
     # =========================================================================
-    # Column 1: Donor (Left)
+    # Column 1, Source A (Top Card): Neural Sequence Models
     # =========================================================================
-    c1_x, c1_w = 0.036, 0.172
-    c1_cx = c1_x + c1_w / 2  # 0.122
+    sa_y, sa_h = 0.424, 0.456
+    rbox(ax, c1_x, sa_y, c1_w, sa_h, fc=CARD_BG, ec=CARD_BORDER, lw=0.9, r=0.016, z=1)
 
-    ax.text(c1_cx, 0.955, "1 · Donor (Pure SSM)", ha="center", va="center",
-            fontsize=9.6, fontweight="bold", color=GRAPHITE)
-    ax.text(c1_cx, 0.903, "Falcon-Mamba-7B · 0% attn", ha="center", va="center",
-            fontsize=7.6, color=SLATE)
-    ax.text(c1_cx - 0.004, 0.834, "Native:", ha="right", va="center",
-            fontsize=7.6, color=SLATE)
-    ax.text(c1_cx + 0.004, 0.834, "Paris", ha="left", va="center",
-            fontsize=7.8, fontweight="bold", color=GRAPHITE)
+    ax.text(c1_cx, 0.842, "Neural Sequence Models", ha="center", va="center",
+            fontsize=8.2, fontweight="bold", color=GRAPHITE, zorder=3)
+    ax.text(c1_cx, 0.802, "SSM · xLSTM · RWKV-7 · MoE · Transf.", ha="center", va="center",
+            fontsize=6.5, color=SLATE, zorder=3)
 
-    # Vertical spine
-    ax.plot([c1_cx, c1_cx], [0.322, ys[2]], color=CHARCOAL, lw=1.2, zorder=1)
-    ax.plot([c1_cx, c1_cx], [ys[2] + hs[2], 0.802], color="#CBD5E1", lw=0.95, ls="--", zorder=1)
+    # Miniature 5-layer stack inside Source A (z_A at early-mid layer l_A)
+    stack1_w = 0.148
+    stack1_x = c1_cx - stack1_w / 2.0 + 0.010
+    stack1_cx = stack1_x + stack1_w / 2.0
 
-    for idx, (yy, hh) in enumerate(zip(ys, hs)):
-        if idx == 2:
-            rbox(ax, c1_x, yy, c1_w, hh, fc="#FAFAFA", ec=CHARCOAL, lw=1.25, r=0.010, z=2)
-            rbox(ax, c1_cx - 0.023, yy + 0.009, 0.046, hh - 0.018, fc=CHARCOAL, ec=CHARCOAL, lw=0.6, r=0.008, z=4)
-            ax.text(c1_cx, yy + hh / 2, r"$z_A$", ha="center", va="center",
-                    fontsize=8.2, color="white", fontweight="bold", zorder=5)
+    ys_a = [0.556, 0.598, 0.654, 0.692, 0.730]
+    hs_a = [0.027, 0.043, 0.027, 0.027, 0.027]
+    arr_y_a = ys_a[1] + hs_a[1] / 2.0  # 0.6195
+
+    # Subtle vertical residual spine with upward flow arrow (ample clearance from prompt)
+    ax.annotate("", xy=(stack1_cx, ys_a[0]), xytext=(stack1_cx, 0.502),
+                arrowprops=dict(arrowstyle="-|>", color=CHARCOAL, lw=1.0, mutation_scale=6.5), zorder=2)
+    ax.plot([stack1_cx, stack1_cx], [ys_a[0] + hs_a[0], ys_a[1]], color=CHARCOAL, lw=1.0, zorder=2)
+    ax.plot([stack1_cx, stack1_cx], [ys_a[1] + hs_a[1], ys_a[-1]], color=CARD_BORDER, lw=0.9, ls="--", zorder=2)
+
+    for idx, (yy, hh) in enumerate(zip(ys_a, hs_a)):
+        if idx == 1:
+            rbox(ax, stack1_x, yy, stack1_w, hh, fc=GRAPHITE, ec=GRAPHITE, lw=0.8, r=0.008, z=3)
+            ax.text(stack1_cx, yy + hh / 2.0, r"$z_A$", ha="center", va="center",
+                    fontsize=8.0, fontweight="bold", color="white", zorder=4)
         else:
-            rbox(ax, c1_x, yy, c1_w, hh, fc=BOX_BG, ec=BOX_BORDER, lw=0.65, r=0.008, z=2)
+            rbox(ax, stack1_x, yy, stack1_w, hh, fc=BAR_BG, ec=CARD_BORDER, lw=0.7, r=0.006, z=3)
 
-    ax.text(c1_x - 0.006, ys[0] + hs[0] / 2, "L0", ha="right", va="center", fontsize=7.5, color=MUTED)
-    ax.text(c1_x - 0.006, ys[2] + hs[2] / 2, r"$\ell_A$", ha="right", va="center", fontsize=8.2, fontweight="bold", color=GRAPHITE)
-    ax.text(c1_x - 0.006, ys[-1] + hs[-1] / 2, "L63", ha="right", va="center", fontsize=7.5, color=MUTED)
+    ax.text(stack1_x - 0.008, ys_a[0] + hs_a[0] / 2.0, "L0", ha="right", va="center",
+            fontsize=6.9, color=SLATE, zorder=3)
+    ax.text(stack1_x - 0.008, arr_y_a, r"$\ell_A$", ha="right", va="center",
+            fontsize=7.8, fontweight="bold", color=GRAPHITE, zorder=3)
 
-    # Donor prompt under stack
-    ax.text(c1_cx - 0.040, 0.300, "Capital of", ha="right", va="center", fontsize=7.5, color=SLATE)
-    rbox(ax, c1_cx - 0.036, 0.273, 0.072, 0.054, fc=CHARCOAL, ec=CHARCOAL, lw=0.6, r=0.009, z=3)
-    ax.text(c1_cx, 0.300, "France", ha="center", va="center", fontsize=7.5, color="white", fontweight="bold", zorder=4)
-    ax.text(c1_cx + 0.040, 0.300, "is", ha="left", va="center", fontsize=7.5, color=SLATE)
-    ax.text(c1_cx, 0.246, "subject-final token", ha="center", va="center", fontsize=7.5, color=MUTED)
-
-    # =========================================================================
-    # Column 2: Frozen Core_256 Hub (Center)
-    # =========================================================================
-    hx, hy = 0.500, 0.532
-    asp = W / H
-    ry = 0.194
-    rx = ry / asp  # ~0.0978 (true circle!)
-
-    ax.add_patch(Ellipse((hx, hy), 2 * rx * 1.07, 2 * ry * 1.07,
-                         facecolor="#DBEAFE", edgecolor="none", alpha=0.40, zorder=1))
-    ax.add_patch(Ellipse((hx, hy), 2 * rx, 2 * ry,
-                         facecolor="#F8FAFC", edgecolor=COBALT, linewidth=1.35, zorder=2))
-    th = np.linspace(0, 2 * np.pi, 200)
-    ax.plot(hx + rx * np.cos(th), hy + 0.27 * ry * np.sin(th), color="#CBD5E1", lw=0.75, ls="--", zorder=2.5)
-
-    ax.text(hx, 0.955, r"2 · Frozen $\mathbf{Core_{256}}$ Hub", ha="center", va="center",
-            fontsize=9.6, fontweight="bold", color=GRAPHITE)
-    ax.text(hx, 0.903, "256-D consensus (4.5–7% width)", ha="center", va="center",
-            fontsize=7.6, color=SLATE)
-
-    # Anchor triad pill
-    rbox(ax, hx - 0.118, 0.798, 0.236, 0.064, fc=BOX_BG, ec=BOX_BORDER, lw=0.75, r=0.025, z=3)
-    ax.text(hx, 0.830, "Llama · Mistral · Qwen", ha="center", va="center", fontsize=7.6, color=CHARCOAL, zorder=4)
-    ax.plot([hx, hx], [0.798, hy + ry], color=MUTED, lw=0.85, zorder=1.5)
-
-    # 3D axes inside sphere
-    ax.annotate("", xy=(hx, hy + 0.66 * ry), xytext=(hx, hy),
-                arrowprops=dict(arrowstyle="-|>", color=COBALT, lw=0.9, mutation_scale=7.5), zorder=3.5)
-    ax.annotate("", xy=(hx + 0.70 * rx, hy), xytext=(hx, hy),
-                arrowprops=dict(arrowstyle="-|>", color=COBALT, lw=0.9, mutation_scale=7.5), zorder=3.5)
-    ax.annotate("", xy=(hx - 0.56 * rx, hy - 0.44 * ry), xytext=(hx, hy),
-                arrowprops=dict(arrowstyle="-|>", color=COBALT, lw=0.9, mutation_scale=7.5), zorder=3.5)
-    # Rotated frame (dashed)
-    ax.plot([hx, hx - 0.30 * rx], [hy, hy + 0.60 * ry], color=MUTED, lw=0.75, ls="--", zorder=3)
-    ax.plot([hx, hx + 0.62 * rx], [hy, hy + 0.27 * ry], color=MUTED, lw=0.75, ls="--", zorder=3)
-    arc = FancyArrowPatch((hx + 0.54 * rx, hy + 0.04 * ry), (hx + 0.48 * rx, hy + 0.24 * ry),
-                          connectionstyle="arc3,rad=0.25", arrowstyle="-|>",
-                          color=CHARCOAL, lw=0.75, mutation_scale=6.5, zorder=4)
-    ax.add_patch(arc)
-    ax.text(hx + 0.57 * rx, hy + 0.15 * ry, "O(k)", ha="left", va="center", fontsize=7.5, color=CHARCOAL, zorder=4)
-
-    # Vector c(France) tucked cleanly inside sphere
-    vx, vy = hx + 0.22 * rx, hy + 0.28 * ry
-    ax.plot([hx, vx], [hy, vy], color=COBALT, lw=1.45, zorder=4)
-    ax.scatter([vx], [vy], s=20, color=COBALT, zorder=5)
-    rbox(ax, vx - 0.044, vy + 0.024, 0.094, 0.052, fc=COBALT, ec=COBALT, lw=0.5, r=0.012, z=5)
-    ax.text(vx + 0.003, vy + 0.050, "c(France)", ha="center", va="center", fontsize=7.5, color="white", fontweight="bold", zorder=6)
-
-    # Other entity dots
-    ax.scatter([hx - 0.44 * rx], [hy + 0.20 * ry], s=10, color=MUTED, zorder=4)
-    ax.text(hx - 0.50 * rx, hy + 0.28 * ry, "Jaws", ha="right", va="center", fontsize=7.5, color=SLATE, zorder=4)
-    ax.scatter([hx + 0.26 * rx], [hy - 0.40 * ry], s=10, color=MUTED, zorder=4)
-    ax.text(hx + 0.34 * rx, hy - 0.44 * ry, "Br", ha="left", va="center", fontsize=7.5, color=SLATE, zorder=4)
+    # Tiny clean prompt below stack inside Source A: Capital of [France] is -> Paris
+    p_y = 0.464
+    p_cx = c1_cx + 0.005  # visually centers full phrase inside card
+    ax.text(p_cx - 0.056, p_y, "Capital of", ha="right", va="center", fontsize=6.8, color=CHARCOAL, zorder=3)
+    rbox(ax, p_cx - 0.052, p_y - 0.020, 0.055, 0.040, fc=GRAPHITE, ec=GRAPHITE, lw=0.5, r=0.008, z=3)
+    ax.text(p_cx - 0.0245, p_y, "France", ha="center", va="center", fontsize=6.8, fontweight="bold", color="white", zorder=4)
+    ax.text(p_cx + 0.007, p_y, "is", ha="left", va="center", fontsize=6.8, color=CHARCOAL, zorder=3)
+    ax.text(p_cx + 0.029, p_y, r"$\to$", ha="left", va="center", fontsize=7.2, color=SLATE, zorder=3)
+    ax.text(p_cx + 0.055, p_y, "Paris", ha="left", va="center", fontsize=7.0, fontweight="bold", color=GRAPHITE, zorder=3)
 
     # =========================================================================
-    # Column 3: Recipient (Right)
+    # Column 1, Source B (Bottom Card): Zero-Text Symbolic Graph
     # =========================================================================
-    c3_w = 0.172
-    c3_x = 1.0 - 0.042 - c3_w  # 0.786
-    c3_cx = c3_x + c3_w / 2    # 0.872
+    sb_y, sb_h = 0.055, 0.312
+    rbox(ax, c1_x, sb_y, c1_w, sb_h, fc=CARD_BG, ec=CARD_BORDER, lw=0.9, r=0.016, z=1)
 
-    ax.text(c3_cx, 0.955, "3 · Recipient (Transf.)", ha="center", va="center",
-            fontsize=9.6, fontweight="bold", color=GRAPHITE)
-    ax.text(c3_cx, 0.903, "Llama-3.1-8B · disjoint vocab", ha="center", va="center",
-            fontsize=7.6, color=SLATE)
+    ax.text(c1_cx, 0.330, "Zero-Text Symbolic Graph", ha="center", va="center",
+            fontsize=8.2, fontweight="bold", color=GRAPHITE, zorder=3)
+    ax.text(c1_cx, 0.290, "Anonymous Wikidata · 0 words · 0 SGD", ha="center", va="center",
+            fontsize=6.25, color=SLATE, zorder=3)
 
-    # Output flip pill: Berlin -> Paris
-    rbox(ax, c3_cx - 0.095, 0.798, 0.190, 0.064, fc=COBALT_LIGHT, ec=COBALT_BORDER, lw=0.85, r=0.028, z=2)
-    ax.text(c3_cx - 0.054, 0.830, "Berlin", ha="center", va="center", fontsize=7.6, color=MUTED, zorder=3)
-    ax.text(c3_cx - 0.012, 0.830, r"$\to$", ha="center", va="center", fontsize=8.2, color=COBALT, fontweight="bold", zorder=3)
-    rbox(ax, c3_cx + 0.008, 0.806, 0.075, 0.048, fc=COBALT, ec=COBALT, lw=0.5, r=0.018, z=3)
-    ax.text(c3_cx + 0.0455, 0.830, "Paris", ha="center", va="center", fontsize=7.6, color="white", fontweight="bold", zorder=4)
-
-    # Vertical spine in recipient
-    ax.plot([c3_cx, c3_cx], [0.322, ys[2]], color="#94A3B8", lw=1.0, zorder=1)
-    ax.plot([c3_cx, c3_cx], [ys[2] + hs[2], 0.798], color=COBALT, lw=1.25, zorder=1)
-
-    for idx, (yy, hh) in enumerate(zip(ys, hs)):
-        if idx == 2:
-            rbox(ax, c3_x, yy, c3_w, hh, fc=COBALT_LIGHT, ec=COBALT, lw=1.25, r=0.010, z=2)
-            rbox(ax, c3_cx - 0.023, yy + 0.009, 0.046, hh - 0.018, fc=COBALT, ec=COBALT, lw=0.6, r=0.008, z=4)
-            ax.text(c3_cx, yy + hh / 2, r"$\hat{z}_B$", ha="center", va="center",
-                    fontsize=8.2, color="white", fontweight="bold", zorder=5)
-        else:
-            rbox(ax, c3_x, yy, c3_w, hh, fc=BOX_BG, ec=BOX_BORDER, lw=0.65, r=0.008, z=2)
-
-    ax.text(c3_x + c3_w + 0.006, ys[0] + hs[0] / 2, "L0", ha="left", va="center", fontsize=7.5, color=MUTED)
-    ax.text(c3_x + c3_w + 0.006, ys[2] + hs[2] / 2, r"$\ell_B$", ha="left", va="center", fontsize=8.2, fontweight="bold", color=COBALT_DARK)
-    ax.text(c3_x + c3_w + 0.006, ys[-1] + hs[-1] / 2, "L31", ha="left", va="center", fontsize=7.5, color=MUTED)
-
-    # Subtle dashed horizontal line across recipient stack behind "Causal window closes" pill
-    closure_y = 0.658
-    ax.plot([c3_x - 0.028, c3_x + c3_w + 0.028], [closure_y, closure_y],
-            color=CRIMSON, lw=1.15, ls="--", alpha=0.85, zorder=5)
-    pill_w = 0.202
-    rbox(ax, c3_cx - pill_w / 2, closure_y - 0.036, pill_w, 0.072,
-         fc=CRIMSON_BG, ec=CRIMSON_BORDER, lw=0.75, r=0.014, z=6)
-    ax.text(c3_cx, closure_y, "Causal window closes\n(53–72% depth)",
-            ha="center", va="center", fontsize=7.0, color=CRIMSON, fontweight="bold",
-            linespacing=1.15, zorder=7)
-
-    # Recipient prompt under stack
-    ax.text(c3_cx - 0.048, 0.300, "Capital of", ha="right", va="center", fontsize=7.5, color=SLATE)
-    rbox(ax, c3_cx - 0.044, 0.273, 0.088, 0.054, fc="white", ec=MUTED, lw=0.85, r=0.009, z=3)
-    ax.text(c3_cx, 0.300, "Germany", ha="center", va="center", fontsize=7.5, color=GRAPHITE, fontweight="bold", zorder=4)
-    ax.text(c3_cx + 0.048, 0.300, "is", ha="left", va="center", fontsize=7.5, color=SLATE)
-    ax.text(c3_cx, 0.246, r"patched at $\ell_B$ (< closure)", ha="center", va="center", fontsize=7.5, color=MUTED)
-
-    # =========================================================================
-    # Encode & Decode Arrows (with 8.5 pt equations & wide horizontal clearance)
-    # =========================================================================
-    # Left arrow: Donor -> Hub
-    fx = 0.5 * (c1_x + c1_w + hx - rx)  # ~0.305
-    ax.annotate("", xy=(hx - rx - 0.008, arr_y), xytext=(c1_cx + 0.024, arr_y),
-                arrowprops=dict(arrowstyle="-|>", color=CHARCOAL, lw=1.25, mutation_scale=9.5), zorder=4)
-    ax.text(fx, arr_y + 0.115, "Closed-form\nencode", ha="center", va="center",
-            fontsize=7.9, fontweight="bold", color=GRAPHITE, linespacing=1.1)
-    ax.text(fx, arr_y + 0.042, r"$s_A^{-1} R_A P_A^\top (z_A - \mu_A)$",
-            ha="center", va="center", fontsize=8.5, color=SLATE)
-    rbox(ax, fx - 0.084, arr_y - 0.094, 0.168, 0.054, fc=CRIMSON_BG, ec=CRIMSON_BORDER, lw=0.75, r=0.022, z=3)
-    ax.text(fx, arr_y - 0.067, "train-only cap (>5×)", ha="center", va="center",
-            fontsize=7.4, color=CRIMSON, fontweight="medium", zorder=4)
-
-    # Right arrow: Hub -> Recipient
-    dx = 0.5 * (hx + rx + c3_x)  # ~0.692
-    ax.annotate("", xy=(c3_cx - 0.024, arr_y), xytext=(hx + rx + 0.008, arr_y),
-                arrowprops=dict(arrowstyle="-|>", color=COBALT, lw=1.25, mutation_scale=9.5), zorder=4)
-    ax.text(dx - 0.004, arr_y + 0.115, "Closed-form\ndecode", ha="center", va="center",
-            fontsize=7.9, fontweight="bold", color=GRAPHITE, linespacing=1.1)
-    ax.text(dx - 0.004, arr_y + 0.042, r"$s_B P_B R_B^\top c + \mu_B$",
-            ha="center", va="center", fontsize=8.5, color=COBALT_DARK)
-    ax.text(dx - 0.024, arr_y - 0.068, "zero gradient\npatch subject",
-            ha="center", va="center", fontsize=7.4, color=SLATE, linespacing=1.2)
-
-    # =========================================================================
-    # 4 Attachment Pills (cleanly routed arrows, zero overlap with cap/prompts)
-    # =========================================================================
-    pills = [
-        ("+ Gemma-2", COBALT, COBALT_DARK, 0.128),
-        ("+ SSM / xLSTM / RWKV", COBALT, COBALT_DARK, 0.228),
-        ("+ MoE & 32B", COBALT, COBALT_DARK, 0.148),
-        ("KG → model: O(256)", CHARCOAL, CHARCOAL, 0.204),
+    # Clean 4-node miniature graph icon
+    n_coords = [
+        (c1_cx - 0.070, 0.174),  # left
+        (c1_cx - 0.014, 0.228),  # top-mid
+        (c1_cx - 0.014, 0.118),  # bot-mid
+        (c1_cx + 0.062, 0.174),  # right (highlighted z_KG)
     ]
-    gap = 0.012
-    total_pw = sum(p[3] for p in pills) + gap * (len(pills) - 1)
-    px = hx - total_pw / 2
-    py = 0.146
-    ph = 0.060
+    edges = [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3)]
+    for i, j in edges:
+        x0, y0 = n_coords[i]
+        x1, y1 = n_coords[j]
+        ec_edge = COBALT_BORDER if (i == 3 or j == 3) else CARD_BORDER
+        ax.plot([x0, x1], [y0, y1], color=ec_edge, lw=1.25, zorder=2.5)
 
-    pill_centers = []
-    for i, (lbl, ec, tc, pw) in enumerate(pills):
-        is_hub = (ec == COBALT)
-        rbox(ax, px, py, pw, ph, fc="white" if is_hub else BOX_BG, ec=ec, lw=0.8, r=0.012, ls="--", z=3)
-        ax.text(px + pw / 2, py + ph / 2, lbl, ha="center", va="center",
-                fontsize=7.5, color=tc, fontweight="medium", zorder=4)
-        ax_x = px + pw / 2
-        pill_centers.append((ax_x, pw, is_hub))
-        if i == 0:
-            # Curve cleanly under the outlier-cap pill to bottom-left of hub
-            p_arr = FancyArrowPatch(
-                (ax_x + 0.025, py + ph + 0.004),
-                (hx - 0.56 * rx, hy - 0.88 * ry),
-                connectionstyle="arc3,rad=0.14",
-                arrowstyle="-|>", color=ec, lw=0.8, ls="--", mutation_scale=7.5, zorder=2.5,
-            )
-            ax.add_patch(p_arr)
-        elif i == 1:
-            p_arr = FancyArrowPatch(
-                (ax_x + 0.015, py + ph + 0.004),
-                (hx - 0.15 * rx, hy - 1.03 * ry),
-                connectionstyle="arc3,rad=0.05",
-                arrowstyle="-|>", color=ec, lw=0.8, ls="--", mutation_scale=7.5, zorder=2.5,
-            )
-            ax.add_patch(p_arr)
-        elif i == 2:
-            p_arr = FancyArrowPatch(
-                (ax_x - 0.010, py + ph + 0.004),
-                (hx + 0.36 * rx, hy - 0.96 * ry),
-                connectionstyle="arc3,rad=-0.08",
-                arrowstyle="-|>", color=ec, lw=0.8, ls="--", mutation_scale=7.5, zorder=2.5,
-            )
-            ax.add_patch(p_arr)
+    for idx, (nx, ny) in enumerate(n_coords):
+        if idx < 3:
+            circle(ax, nx, ny, 0.019, asp, fc="white", ec=SLATE, lw=1.0, z=3.5)
         else:
-            # Clean subtle dashed connector from KG -> model: O(256) to right recipient decode path (clear of text)
-            kg_conn = FancyArrowPatch(
-                (ax_x - 0.015, py + ph + 0.004),
-                (dx + 0.058, arr_y - 0.012),
-                connectionstyle="arc3,rad=-0.10",
-                arrowstyle="-|>", color=SLATE, lw=0.85, ls="--", alpha=0.85,
-                mutation_scale=7.5, zorder=2.5,
-            )
-            ax.add_patch(kg_conn)
-        px += pw + gap
-
-    # Disclaimer / route note with clean vertical breathing room
-    ax.text(hx, 0.109,
-            r"Evaluated separately: direct fit (Eq. 2), pairwise 256-D (Eq. 7), and frozen $\mathrm{Core}_{256}$ hub (Eq. 3–4)",
-            ha="center", va="center", fontsize=7.5, color=SLATE)
+            circle(ax, nx, ny, 0.032, asp, fc=COBALT_FILL, ec=COBALT, lw=1.35, z=3.5)
+            ax.text(nx, ny, r"$z_{\mathrm{KG}}$", ha="center", va="center",
+                    fontsize=7.3, fontweight="bold", color=COBALT, zorder=4.5)
 
     # =========================================================================
-    # Bottom Summary Strip: 4 Aligned Equal-Width Columns
+    # Column 2: Rigid Core_256 Hub (Center Open Circle)
     # =========================================================================
-    ax.plot([0.022, 0.978], [0.083, 0.083], color=RULE, lw=0.85, zorder=1)
-    stats = [
-        ("Direct (0%-Attn RNN)", "up to 56.6% flip", GRAPHITE),
-        ("Hub (Gemma↔SSM)", "44.4% / 43.8%", COBALT_DARK),
-        ("Double-switch (Direct)", "15/60 vs. 0/60", COBALT_DARK),
-        ("Per-recip. O(256) KG", "22.6% (71% ref.)", GRAPHITE),
-    ]
-    col_edges = np.linspace(0.018, 0.982, 5)
-    for i, (k, v, col) in enumerate(stats):
-        cx = 0.5 * (col_edges[i] + col_edges[i + 1])
-        if i > 0:
-            ax.plot([col_edges[i], col_edges[i]], [0.014, 0.068], color=RULE, lw=0.85, zorder=1)
-        ax.text(cx, 0.056, k, ha="center", va="center", fontsize=7.5, fontweight="bold", color=col)
-        ax.text(cx, 0.024, v, ha="center", va="center", fontsize=7.6, color=SLATE)
+    circle(ax, hx, hy, ry * 1.06, asp, fc=COBALT_FILL, ec="none", lw=0.0, z=1.5, alpha=0.85)
+    circle(ax, hx, hy, ry, asp, fc="#FFFFFF", ec=COBALT, lw=1.45, z=2.0)
 
-    fig.savefig(OUT, format="pdf", bbox_inches=None)
+    # Simple faint orthogonal axes inside circle
+    ax.plot([hx - 0.76 * rx, hx + 0.76 * rx], [hy, hy], color=CARD_BORDER, lw=0.85, zorder=2.5)
+    ax.plot([hx, hx], [hy - 0.76 * ry, hy + 0.76 * ry], color=CARD_BORDER, lw=0.85, zorder=2.5)
+
+    # 3 cleanly separated entity points (France, Jaws, Gold) — zero collisions
+    fr_x, fr_y = hx + 0.36 * rx, hy + 0.28 * ry
+    ax.plot([hx, fr_x], [hy, fr_y], color=COBALT, lw=1.25, alpha=0.85, zorder=3.5)
+    ax.scatter([fr_x], [fr_y], s=26, color=COBALT, zorder=4.5)
+    ax.text(fr_x + 0.06 * rx, fr_y + 0.12 * ry, "France", ha="center", va="bottom",
+            fontsize=7.5, fontweight="bold", color=COBALT, zorder=4.5)
+
+    jw_x, jw_y = hx - 0.40 * rx, hy + 0.24 * ry
+    ax.scatter([jw_x], [jw_y], s=18, color=CHARCOAL, zorder=4.5)
+    ax.text(jw_x, jw_y + 0.12 * ry, "Jaws", ha="center", va="bottom",
+            fontsize=7.4, color=CHARCOAL, zorder=4.5)
+
+    gd_x, gd_y = hx - 0.32 * rx, hy - 0.32 * ry
+    ax.scatter([gd_x], [gd_y], s=18, color=CHARCOAL, zorder=4.5)
+    ax.text(gd_x, gd_y - 0.12 * ry, "Gold", ha="center", va="top",
+            fontsize=7.4, color=CHARCOAL, zorder=4.5)
+
+    # Concentric curved blue rotation arrow R_m in O(256) (Lower-Right quadrant)
+    rot_arc = FancyArrowPatch(
+        (hx + 0.36 * rx, hy - 0.09 * ry),
+        (hx + 0.12 * rx, hy - 0.33 * ry),
+        connectionstyle="arc3,rad=0.36",
+        arrowstyle="-|>",
+        color=COBALT,
+        lw=1.25,
+        mutation_scale=7.5,
+        zorder=4.5,
+    )
+    ax.add_patch(rot_arc)
+    ax.text(hx + 0.44 * rx, hy - 0.46 * ry, r"$R_m \in O(256)$", ha="center", va="center",
+            fontsize=6.4, fontweight="bold", color=COBALT, zorder=4.5)
+
+    # =========================================================================
+    # Column 3: Recipient Model (Right)
+    # =========================================================================
+    # Top output pill: ~~Berlin~~ -> [Paris]
+    pill_y = 0.806
+    pill_h = 0.056
+    pill_w = 0.194
+    rbox(ax, c3_cx - pill_w / 2.0, pill_y, pill_w, pill_h,
+         fc=COBALT_FILL, ec=COBALT_BORDER, lw=0.9, r=0.024, z=2)
+    bx = c3_cx - 0.052
+    by = pill_y + pill_h / 2.0
+    ax.text(bx, by, "Berlin", ha="center", va="center", fontsize=7.5, color=SLATE, zorder=3)
+    ax.plot([bx - 0.025, bx + 0.025], [by, by], color=CHARCOAL, lw=0.95, zorder=4)
+    ax.text(c3_cx - 0.008, by, r"$\to$", ha="center", va="center",
+            fontsize=8.2, fontweight="bold", color=COBALT, zorder=3)
+    rbox(ax, c3_cx + 0.012, pill_y + 0.007, 0.074, pill_h - 0.014,
+         fc=COBALT, ec=COBALT, lw=0.5, r=0.018, z=3)
+    ax.text(c3_cx + 0.049, by, "Paris", ha="center", va="center",
+            fontsize=7.6, fontweight="bold", color="white", zorder=4)
+
+    # Layer stack geometry (L0 at bottom -> L31 at top)
+    stack3_w = 0.156
+    stack3_x = c3_cx - stack3_w / 2.0 - 0.008  # [0.782, 0.938]
+    stack3_cx = stack3_x + stack3_w / 2.0       # 0.860
+
+    # Soft blue lower-half tint ("Open causal window") — flush top edge at closure_y
+    open_y0, open_y1 = 0.246, 0.542
+    ax.add_patch(Rectangle(
+        (stack3_x, open_y0 + 0.010), stack3_w, (open_y1 - open_y0) - 0.010,
+        facecolor=COBALT_FILL, edgecolor="none", zorder=1.4,
+    ))
+    rbox(ax, stack3_x, open_y0, stack3_w, 0.030,
+         fc=COBALT_FILL, ec="none", lw=0.0, r=0.010, z=1.4)
+
+    # Vertical spines (broken cleanly around "Open causal window" with arrow into \hat{z}_B)
+    ys_b = [0.261, 0.403, 0.478, 0.635, 0.700]
+    hs_b = [0.032, 0.048, 0.032, 0.032, 0.032]
+    arr_y_b = ys_b[1] + hs_b[1] / 2.0  # 0.427
+
+    ax.annotate("", xy=(stack3_cx, ys_b[0]), xytext=(stack3_cx, 0.214),
+                arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=1.0, mutation_scale=7.0), zorder=2)
+    ax.plot([stack3_cx, stack3_cx], [ys_b[0] + hs_b[0], 0.312], color=SLATE, lw=1.0, zorder=2)
+    ax.annotate("", xy=(stack3_cx, ys_b[1]), xytext=(stack3_cx, 0.360),
+                arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=1.0, mutation_scale=6.8), zorder=2)
+    ax.annotate("", xy=(stack3_cx, pill_y - 0.003), xytext=(stack3_cx, ys_b[1] + hs_b[1]),
+                arrowprops=dict(arrowstyle="-|>", color=COBALT, lw=1.25, mutation_scale=7.5), zorder=2)
+
+    for idx, (yy, hh) in enumerate(zip(ys_b, hs_b)):
+        if idx == 1:
+            rbox(ax, stack3_x, yy, stack3_w, hh, fc=COBALT, ec=COBALT, lw=0.9, r=0.008, z=3.5)
+            ax.text(stack3_cx, yy + hh / 2.0, r"$\hat{z}_B$", ha="center", va="center",
+                    fontsize=8.2, fontweight="bold", color="white", zorder=4.5)
+        elif idx < 3:
+            rbox(ax, stack3_x, yy, stack3_w, hh, fc="white", ec=COBALT_BORDER, lw=0.75, r=0.006, z=3)
+        else:
+            rbox(ax, stack3_x, yy, stack3_w, hh, fc=BAR_MUTED, ec=CARD_BORDER, lw=0.7, r=0.006, z=3)
+
+    # Clean opaque soft-blue pill for "Open causal window" inside broken flow gap
+    rbox(ax, stack3_x + 0.008, 0.317, stack3_w - 0.016, 0.038,
+         fc=COBALT_FILL, ec="none", lw=0.0, r=0.010, z=5)
+    ax.text(stack3_cx, 0.336, "Open causal window", ha="center", va="center",
+            fontsize=6.3, color=COBALT, fontweight="medium", zorder=6)
+
+    # Exact-width horizontal crimson dashed line (ZERO stubs poking out!)
+    closure_y = open_y1
+    ax.plot([stack3_x, stack3_x + stack3_w], [closure_y, closure_y],
+            color=CRIMSON, lw=1.25, ls="--", zorder=5)
+
+    # Opaque clean label badge right above the closure line (symmetric vertical padding)
+    rbox(ax, stack3_x + 0.008, closure_y + 0.018, stack3_w - 0.016, 0.056,
+         fc=CRIMSON_FILL, ec=CRIMSON_BORDER, lw=0.75, r=0.010, z=6)
+    ax.text(stack3_cx, closure_y + 0.046, "Window closes\n(53–72%)",
+            ha="center", va="center", fontsize=6.7, fontweight="bold",
+            color=CRIMSON, linespacing=1.15, zorder=7)
+
+    # Layer depth labels on right of stack
+    ax.text(stack3_x + stack3_w + 0.008, ys_b[0] + hs_b[0] / 2.0, "L0", ha="left", va="center",
+            fontsize=7.1, color=SLATE, zorder=3)
+    ax.text(stack3_x + stack3_w + 0.008, arr_y_b, r"$\ell_B$", ha="left", va="center",
+            fontsize=8.0, fontweight="bold", color=COBALT, zorder=3)
+    ax.text(stack3_x + stack3_w + 0.008, ys_b[-1] + hs_b[-1] / 2.0, "L31", ha="left", va="center",
+            fontsize=7.1, color=SLATE, zorder=3)
+
+    # Clean prompt at bottom of Column 3
+    p3_y = 0.178
+    ax.text(stack3_cx - 0.046, p3_y, "Capital of", ha="right", va="center", fontsize=7.0, color=CHARCOAL)
+    rbox(ax, stack3_cx - 0.042, p3_y - 0.022, 0.084, 0.044, fc="white", ec=SLATE, lw=0.85, r=0.008, z=3)
+    ax.text(stack3_cx, p3_y, "Germany", ha="center", va="center", fontsize=7.0, fontweight="bold", color=GRAPHITE, zorder=4)
+    ax.text(stack3_cx + 0.046, p3_y, "is", ha="left", va="center", fontsize=7.0, color=CHARCOAL)
+
+    # =========================================================================
+    # Clean Connecting Arrows & Open-Whitespace Equations
+    # =========================================================================
+    # 1) Source A -> Hub (encode) — centered cleanly in Gap 1 [0.290, 0.418]
+    arr_enc = FancyArrowPatch(
+        (c1_x + c1_w + 0.004, arr_y_a),
+        (hx - rx - 0.008, hy + 0.24 * ry),
+        connectionstyle="arc3,rad=-0.06",
+        arrowstyle="-|>",
+        color=GRAPHITE,
+        lw=1.35,
+        mutation_scale=9.5,
+        zorder=4,
+    )
+    ax.add_patch(arr_enc)
+
+    fx = 0.5 * (c1_x + c1_w + hx - 1.06 * rx)  # ~0.354, centered in open gap
+    ax.text(fx, 0.700, "encode:", ha="center", va="center",
+            fontsize=7.6, fontweight="bold", color=GRAPHITE)
+    ax.text(fx, 0.646, r"$u = R_A\,\frac{P_A^\top(z_A - \mu_A)}{s_A}$", ha="center", va="center",
+            fontsize=7.3, color=CHARCOAL)
+
+    # Crisp train-only filter pill attached cleanly via subtle stem into the encode arrow
+    ax.plot([fx, fx], [0.554, 0.596], color=CRIMSON_BORDER, lw=1.0, ls="-", zorder=2.5)
+    rbox(ax, fx - 0.056, 0.498, 0.112, 0.056, fc=CRIMSON_FILL, ec=CRIMSON_BORDER, lw=0.70, r=0.011, z=3)
+    ax.text(fx, 0.526, "train-only filter\n(≤5× med)", ha="center", va="center",
+            fontsize=6.1, color=CRIMSON, fontweight="medium", linespacing=1.15, zorder=4)
+
+    # 2) Source B -> Hub (dashed Cobalt O(256)) — label cleanly clear of curve
+    arr_kg = FancyArrowPatch(
+        (c1_x + c1_w + 0.004, 0.174),
+        (hx - 0.50 * rx, hy - 0.89 * ry),
+        connectionstyle="arc3,rad=0.22",
+        arrowstyle="-|>",
+        color=COBALT,
+        lw=1.3,
+        ls="--",
+        mutation_scale=9.0,
+        zorder=4,
+    )
+    ax.add_patch(arr_kg)
+    ax.text(0.415, 0.192, r"$O(256)$", ha="center", va="center",
+            fontsize=8.0, fontweight="bold", color=COBALT)
+
+    # 3) Hub -> Recipient (decode) — centered cleanly in Gap 2 [0.630, 0.782]
+    arr_dec = FancyArrowPatch(
+        (hx + rx + 0.008, hy - 0.18 * ry),
+        (stack3_x - 0.008, arr_y_b),
+        connectionstyle="arc3,rad=-0.10",
+        arrowstyle="-|>",
+        color=COBALT,
+        lw=1.35,
+        mutation_scale=9.5,
+        zorder=4,
+    )
+    ax.add_patch(arr_dec)
+
+    dx = 0.5 * (hx + 1.06 * rx + stack3_x)  # ~0.706, centered in open gap
+    ax.text(dx, 0.556, "decode:", ha="center", va="center",
+            fontsize=7.6, fontweight="bold", color=COBALT)
+    ax.text(dx, 0.514, r"$\hat{z}_B = \mu_B + s_B P_B R_B^\top u$", ha="center", va="center",
+            fontsize=6.9, color=COBALT)
+
+    fig.savefig(OUT, format="pdf", bbox_inches=None, facecolor=CANVAS)
     plt.close(fig)
     print(f"Saved {OUT}")
 
