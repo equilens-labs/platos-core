@@ -50,5 +50,7 @@ preferred-citation:
       affiliation: Equilens Research
       orcid: https://orcid.org/0009-0000-6772-1046
   year: 2026
-  url: https://github.com/equilens-labs/platos-core
-  journal: "Equilens Research Preprint"
+  month: 12
+  doi: 10.2139/ssrn.7825258
+  url: https://doi.org/10.2139/ssrn.7825258
+  journal: "SSRN Preprint 7825258 (Equilens Research)"

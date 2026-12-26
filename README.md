@@ -4,6 +4,8 @@
 
 Canonical public repository accompanying *Plato's Core: Causal Representational Convergence Across Architectures and Scale* by **Jordi Arranz-Garcia** (Equilens Research; ORCID [`0009-0000-6772-1046`](https://orcid.org/0009-0000-6772-1046)).
 
+**Preprint (SSRN / DOI):** [`10.2139/ssrn.7825258`](https://doi.org/10.2139/ssrn.7825258) · **Illustrated summary:** [`equilens.io/research/platos-core/`](https://equilens.io/research/platos-core/)
+
 This repository provides the closed-form rigid-alignment mathematics (`platos_core`), SHA-256 manifest verification utilities, experiment scripts, entity-disjoint split manifests, raw evaluation summaries, and the full LaTeX paper source spanning **19 independently trained open-weight models** across **8 families**, **7 neural architectures**, and a **~66× parameter span (`0.49B → 32.5B`)**, plus an **anonymous, zero-text Wikidata5M knowledge graph** — evaluated with zero gradient descent at alignment time.
 
 ## Scope
@@ -119,10 +121,12 @@ See [`CITATION.cff`](CITATION.cff) or cite:
 
 ```bibtex
 @misc{arranzgarcia2026platoscore,
-  title  = {Plato's Core: Causal Representational Convergence Across Architectures and Scale},
-  author = {Arranz-Garcia, Jordi},
-  year   = {2026},
-  url    = {https://github.com/equilens-labs/platos-core},
-  note   = {Equilens Research preprint}
+  title        = {Plato's Core: Causal Representational Convergence Across Architectures and Scale},
+  author       = {Arranz-Garcia, Jordi},
+  year         = {2026},
+  month        = dec,
+  doi          = {10.2139/ssrn.7825258},
+  url          = {https://doi.org/10.2139/ssrn.7825258},
+  howpublished = {SSRN Preprint 7825258, Equilens Research}
 }
 ```
