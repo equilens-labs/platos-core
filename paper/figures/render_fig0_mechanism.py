@@ -119,8 +119,8 @@ def main() -> None:
             fontsize=9.5, fontweight="bold", color=GRAPHITE)
     ax.text(hx, y_hdr, r"2 · Rigid $\mathbf{Core_{256}}$ Hub", ha="center", va="center",
             fontsize=9.5, fontweight="bold", color=GRAPHITE)
-    ax.text(hx, y_sub, r"SVD · $O(256)$ · zero gradient", ha="center", va="center",
-            fontsize=7.5, color=SLATE)
+    ax.text(hx, y_sub, r"Neural GPA · $O(256)$ · zero gradient", ha="center", va="center",
+            fontsize=7.3, color=SLATE)
     ax.text(c3_cx, y_hdr, "3 · Recipient Model", ha="center", va="center",
             fontsize=9.5, fontweight="bold", color=GRAPHITE)
     ax.text(c3_cx, y_sub, "Disjoint tokeniser & weights", ha="center", va="center",
@@ -183,8 +183,8 @@ def main() -> None:
 
     ax.text(c1_cx, 0.330, "Zero-Text Symbolic Graph", ha="center", va="center",
             fontsize=8.2, fontweight="bold", color=GRAPHITE, zorder=3)
-    ax.text(c1_cx, 0.290, "Anonymous Wikidata · 0 words · 0 SGD", ha="center", va="center",
-            fontsize=6.25, color=SLATE, zorder=3)
+    ax.text(c1_cx, 0.290, "Wikidata · 0 words (SVD: 0 SGD)", ha="center", va="center",
+            fontsize=6.1, color=SLATE, zorder=3)
 
     # Clean 4-node miniature graph icon
     n_coords = [
@@ -368,10 +368,10 @@ def main() -> None:
     ax.text(fx, 0.526, "train-only filter\n(≤5× med)", ha="center", va="center",
             fontsize=6.1, color=CRIMSON, fontweight="medium", linespacing=1.15, zorder=4)
 
-    # 2) Source B -> Hub (dashed Cobalt O(256)) — label cleanly clear of curve
+    # 2) Source B -> Recipient directly (dashed Cobalt per-recipient O(256), bypassing neural hub)
     arr_kg = FancyArrowPatch(
         (c1_x + c1_w + 0.004, 0.174),
-        (hx - 0.50 * rx, hy - 0.89 * ry),
+        (stack3_x - 0.008, arr_y_b - 0.015),
         connectionstyle="arc3,rad=0.22",
         arrowstyle="-|>",
         color=COBALT,
@@ -381,14 +381,16 @@ def main() -> None:
         zorder=4,
     )
     ax.add_patch(arr_kg)
-    ax.text(0.415, 0.192, r"$O(256)$", ha="center", va="center",
-            fontsize=8.0, fontweight="bold", color=COBALT)
+    ax.text(hx, 0.135, r"per-recipient $O(256)$", ha="center", va="center",
+            fontsize=7.4, fontweight="bold", color=COBALT)
+    ax.text(hx, 0.088, "direct map (bypasses neural hub)", ha="center", va="center",
+            fontsize=6.3, color=SLATE)
 
     # 3) Hub -> Recipient (decode) — centered cleanly in Gap 2 [0.630, 0.782]
     arr_dec = FancyArrowPatch(
-        (hx + rx + 0.008, hy - 0.18 * ry),
-        (stack3_x - 0.008, arr_y_b),
-        connectionstyle="arc3,rad=-0.10",
+        (hx + rx + 0.008, hy - 0.14 * ry),
+        (stack3_x - 0.008, arr_y_b + 0.012),
+        connectionstyle="arc3,rad=-0.08",
         arrowstyle="-|>",
         color=COBALT,
         lw=1.35,
