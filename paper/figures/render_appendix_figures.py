@@ -2,7 +2,7 @@
 """Reproducible generator for all five appendix figures of the PlatosCore flagship paper.
 
 Every single number is read directly from archived JSON summaries under
-`summaries/` (or `--summaries-dir`). Palette, typography
+`release/platos-core/summaries/` (or `--summaries-dir`). Palette, typography
 (DejaVu Sans, Type-42 vector fonts), and native 1:1 print width (6.30 in)
 match the redesigned main manuscript figures identically.
 
@@ -59,7 +59,17 @@ SPINE = "#94A3B8"
 
 
 def _default_summaries_dir() -> Path:
-    return HERE.parents[1] / "summaries"
+    """Auto-detect summaries directory in both release bundle and flagship repo."""
+    candidates = [
+        HERE.parents[1] / "summaries",                              # paper/figures/../../summaries
+        HERE.parents[2] / "release" / "platos-core" / "summaries",  # repo root release bundle
+        HERE.parents[2] / "summaries",                              # alternate repo layout
+    ]
+    for c in candidates:
+        if c.is_dir():
+            return c
+    tried = ", ".join(str(c) for c in candidates)
+    raise FileNotFoundError(f"Could not locate summaries directory (tried: {tried})")
 
 
 def _load_json(path: Path) -> dict:
@@ -326,25 +336,25 @@ def build_fig2_sinks_and_hub(summaries: Path, out_dir: Path):
 
     for i, (label, haar, full, k256, hub, self_v, ret) in enumerate(hub_rows):
         y = yb[i]
-        # Consistent upper sub-lane for Direct full-rank across all 6 rows
+        # Consistent upper sub-lane for Direct untruncated rigid across all 6 rows
         y_full = y + 0.23
         # Frozen 3-way Hub sits cleanly inside Pairwise k=256 ring only when within 0.4 pp;
         # otherwise move Hub to lower sub-lane so it never straddles the ring stroke.
         y_hub = y if abs(k256 - hub) <= 0.4 else y - 0.26
 
-        # Clean thin stem from Haar null to Self-swap ceiling + light vertical ties for sub-lanes
+        # Clean thin stem from Haar null to Self-swap reference + light vertical ties for sub-lanes
         ax2.plot([haar, max(self_v, full, k256, hub)], [y, y], color=TRACK, lw=1.6, zorder=2)
         ax2.plot([full, full], [y, y_full], color=TRACK, lw=1.0, zorder=2.5)
         if y_hub != y:
             ax2.plot([hub, hub], [y, y_hub], color=TRACK, lw=1.0, zorder=2.5)
 
-        # Self-swap ceiling tick
+        # Self-swap reference tick
         ax2.plot([self_v, self_v], [y - 0.22, y + 0.22], color=SLATE, lw=1.9,
                  solid_capstyle="butt", zorder=3)
         # Random null diamond
         ax2.scatter([haar], [y], s=26, marker="D", color=CRIMSON,
                     edgecolors="white", linewidths=0.5, zorder=4)
-        # Direct full-rank square (upper sub-lane)
+        # Direct untruncated rigid square (upper sub-lane)
         ax2.scatter([full], [y_full], s=24, marker="s", color=CHARCOAL,
                     edgecolors="white", linewidths=0.55, zorder=4.5)
         # Pairwise k=256 larger open Cobalt ring
@@ -374,9 +384,9 @@ def build_fig2_sinks_and_hub(summaries: Path, out_dir: Path):
         Line2D([0], [0], ls="none", marker="o", ms=7.2, mfc="white", mec=COBALT, mew=1.4,
                label=r"Pairwise $k=256$"),
         Line2D([0], [0], ls="none", marker="s", ms=4.8, mfc=CHARCOAL, mec="white",
-               label="Direct full-rank"),
+               label="Direct untruncated"),
         Line2D([0], [0], ls="none", marker="|", ms=7.2, mec=SLATE, mew=1.8,
-               label="Self-swap ceiling"),
+               label="Self-swap reference"),
         Line2D([0], [0], ls="none", marker="D", ms=4.6, mfc=CRIMSON, mec="white",
                label="Random null"),
     ]
@@ -500,7 +510,7 @@ def build_fig5_steering_probes(summaries: Path, out_dir: Path):
     panel_title(ax1, "a", "Factual-only base steering (4 pairs)", pad=22, x=-0.16)
 
     handles_a = [
-        Line2D([0], [0], ls="none", marker="s", ms=4.8, mfc=CHARCOAL, mec="white", label="Full-rank"),
+        Line2D([0], [0], ls="none", marker="s", ms=4.8, mfc=CHARCOAL, mec="white", label="Untruncated"),
         Line2D([0], [0], ls="none", marker="o", ms=5.0, mfc=COBALT, mec="white", label="k=256"),
         Line2D([0], [0], ls="none", marker="D", ms=4.6, mfc=CRIMSON, mec="white", label="Random null"),
     ]
@@ -630,9 +640,9 @@ def build_fig6_twohop_vs_code(summaries: Path, out_dir: Path):
     add_zebra(ax1, ya, height=0.76)
     t1 = blended_transform_factory(ax1.transAxes, ax1.transData)
 
-    col_f1, col_f2 = 1.145, 1.300
-    ax1.text(col_f1, 3.62, "Full", transform=t1, ha="right", va="bottom",
-             fontsize=7.8, fontweight="bold", color=CHARCOAL, clip_on=False)
+    col_f1, col_f2 = 1.155, 1.310
+    ax1.text(col_f1, 3.62, "Untrunc.", transform=t1, ha="right", va="bottom",
+             fontsize=7.6, fontweight="bold", color=CHARCOAL, clip_on=False)
     ax1.text(col_f2, 3.62, "k=256", transform=t1, ha="right", va="bottom",
              fontsize=7.8, fontweight="bold", color=COBALT, clip_on=False)
     ax1.plot([1.03, col_f2], [3.48, 3.48], transform=t1, color=GRID, lw=0.8, clip_on=False)
@@ -675,9 +685,9 @@ def build_fig6_twohop_vs_code(summaries: Path, out_dir: Path):
     panel_title(ax1, "a", "Cross-relation 2-hop completions (20-country & n=1–6 caveats)", pad=23, x=-0.38)
 
     handles_a = [
-        Line2D([0], [0], ls="none", marker="s", ms=4.8, mfc=CHARCOAL, mec="white", label="Re-centred full"),
+        Line2D([0], [0], ls="none", marker="s", ms=4.8, mfc=CHARCOAL, mec="white", label="Re-centred untruncated"),
         Line2D([0], [0], ls="none", marker="o", ms=5.0, mfc=COBALT, mec="white", label="k=256"),
-        Line2D([0], [0], ls="none", marker="|", ms=7.2, mec=SLATE, mew=1.8, label="Self-swap ceiling"),
+        Line2D([0], [0], ls="none", marker="|", ms=7.2, mec=SLATE, mew=1.8, label="Self-swap reference"),
         Line2D([0], [0], ls="none", marker="D", ms=4.6, mfc=CRIMSON, mec="white", label="Random (k=256)"),
     ]
     ax1.legend(handles=handles_a, loc="lower left", bbox_to_anchor=(-0.08, 1.015),
@@ -1019,8 +1029,8 @@ def build_fig10_ultra_aliens(summaries: Path, out_dir: Path):
         ylabels.append(lbl + ("*" if is_flagged else ""))
 
         # Dedicated 2-lane row geometry whenever any pair sits within 3.0 pp:
-        #   Upper lane (y + 0.18): Full-rank rigid & 5-seed Haar null
-        #   Lower lane (y - 0.18): Frozen 3-way hub & Raw L0 embed
+        #   Upper lane (y + 0.18): Untruncated rigid & 5-seed Haar null
+        #   Lower lane (y - 0.18): Frozen 3-way hub & Input embeddings (Emb)
         pts = [haar_v, l0_v, rig_v, hub_v, self_v]
         any_close = any(
             abs(pts[a] - pts[b]) <= 3.0
@@ -1044,16 +1054,16 @@ def build_fig10_ultra_aliens(summaries: Path, out_dir: Path):
         x_end = max(self_v, rig_v, hub_v)
         ax1.plot([haar_v, x_end], [y, y], color=TRACK, lw=1.35, zorder=2)
 
-        # Self-swap ceiling tick
+        # Self-swap reference tick
         ax1.plot([self_v, self_v], [self_lo, self_hi], color=SLATE, lw=1.75,
                  solid_capstyle="butt", zorder=3)
         # 5-seed Haar null
         ax1.scatter([haar_v], [y_haar], s=17, marker="D", color=CRIMSON,
                     edgecolors="white", linewidths=0.4, zorder=4)
-        # Raw L0 embed control
+        # Input embeddings (Emb) control
         ax1.scatter([l0_v], [y_l0], s=19, marker="s", facecolors="white",
                     edgecolors=SLATE, linewidths=1.0, zorder=4.5)
-        # Full-rank rigid O(d)
+        # Untruncated rigid O(d)
         ax1.scatter([rig_v], [y_rig], s=21, marker="o", color=CHARCOAL,
                     edgecolors="white", linewidths=0.45, zorder=5)
         # Frozen 3-way hub
@@ -1078,10 +1088,10 @@ def build_fig10_ultra_aliens(summaries: Path, out_dir: Path):
     panel_title(ax1, "a", "Zero-attention RNNs & masked diffusion vs. Transformers (0% collapse)", pad=36, x=-0.27)
 
     handles_a = [
-        Line2D([0], [0], ls="none", marker="o", ms=5.0, mfc=CHARCOAL, mec="white", label=r"Full-rank rigid $O(d)$"),
+        Line2D([0], [0], ls="none", marker="o", ms=5.0, mfc=CHARCOAL, mec="white", label="Untruncated rigid"),
         Line2D([0], [0], ls="none", marker="o", ms=5.0, mfc=COBALT, mec="white", label="Frozen 3-way hub"),
-        Line2D([0], [0], ls="none", marker="|", ms=7.2, mec=SLATE, mew=1.7, label="Self-swap ceiling"),
-        Line2D([0], [0], ls="none", marker="s", ms=4.6, mfc="white", mec=SLATE, mew=1.0, label="Raw L0 embed"),
+        Line2D([0], [0], ls="none", marker="|", ms=7.2, mec=SLATE, mew=1.7, label="Self-swap reference"),
+        Line2D([0], [0], ls="none", marker="s", ms=4.6, mfc="white", mec=SLATE, mew=1.0, label="Input embeddings (Emb)"),
         Line2D([0], [0], ls="none", marker="D", ms=4.4, mfc=CRIMSON, mec="white", label="5-seed Haar null"),
     ]
     ax1.legend(handles=handles_a, loc="lower left", bbox_to_anchor=(-0.01, 1.018),
@@ -1110,7 +1120,7 @@ def build_fig10_ultra_aliens(summaries: Path, out_dir: Path):
                 ),
                 zorder=3,
             )
-        # Raw L0 embed cleanly below the arrow track with subtle vertical tick up to track
+        # Input embeddings (Emb) cleanly below the arrow track with subtle vertical tick up to track
         y_l0_b = y - 0.28
         ax2.plot([l0_v, l0_v], [y_l0_b, y], color=CRIMSON_BORDER, lw=1.05, zorder=2.5)
         ax2.scatter([l0_v], [y_l0_b], s=24, marker="s", facecolors="white",
@@ -1130,7 +1140,7 @@ def build_fig10_ultra_aliens(summaries: Path, out_dir: Path):
         if is_disjoint:
             note = f"{full_v:.1f}→{pref_v:.1f}%   {fmt_sci_p(p_val)}"
         else:
-            note = f"{full_v:.1f}→{pref_v:.1f}%   (L0 vocab overlap)"
+            note = f"{full_v:.1f}→{pref_v:.1f}%   (Emb vocab overlap)"
         ax2.text(49.2, y, note, ha="left", va="center", fontsize=7.8,
                  color=CRIMSON if is_disjoint else SLATE,
                  fontweight="bold" if is_disjoint else "normal")
@@ -1147,7 +1157,7 @@ def build_fig10_ultra_aliens(summaries: Path, out_dir: Path):
     handles_b = [
         Line2D([0], [0], ls="none", marker="o", ms=5.2, mfc=CHARCOAL, mec="white", label="Full prompt"),
         Line2D([0], [0], ls="none", marker="o", ms=5.2, mfc=COBALT, mec="white", label="Subject prefix only"),
-        Line2D([0], [0], ls="none", marker="s", ms=5.0, mfc="white", mec=CRIMSON, mew=1.2, label="Raw L0 embed"),
+        Line2D([0], [0], ls="none", marker="s", ms=5.0, mfc="white", mec=CRIMSON, mew=1.2, label="Input embeddings (Emb)"),
     ]
     ax2.legend(handles=handles_b, loc="lower left", bbox_to_anchor=(-0.01, 1.015),
                ncol=3, frameon=False, fontsize=7.7, handletextpad=0.3, columnspacing=1.0)

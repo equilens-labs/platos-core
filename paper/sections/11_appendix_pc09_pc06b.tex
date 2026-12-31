@@ -1,11 +1,11 @@
 \section{Complete Large-Scale and Sparse MoE Matrices (Phase~9)}
 \label{app:pc09_tables}
 
-Tables~\ref{tab:app_pc09_joint}--\ref{tab:app_pc09_rank} archive all 31 pre-registered directed pairs from our $0.5\text{B}\to 32\text{B}$ dense and 128-expert Sparse MoE (\texttt{Qwen3-30B-A3B-Base}) sweep ($6$ recipients, $51$ condition-blocks including $20$ dual-condition \texttt{all\_train} sensitivity runs; derangement audit $0/0/0$ violations in $51/51$ blocks; 8-token collapse $\le 2.5\%$ throughout). All $12/12$ primary pairs pass on code-registered \texttt{joint} (Track~9A Holm $p \le 5.94\times 10^{-39}$; Track~9B Holm $p \le 6.24\times 10^{-39}$), and $18/19$ secondary pairs clear every threshold (\texttt{Qwen-0.5B}$\to$\texttt{Qwen-14B} is partial at $47.0\%$ of self-swap). Because $16/31$ frozen 3-way hub runs patched canonical layers (\texttt{SYM\_LAYERS}: Llama~L7, Mistral~L9, Qwen~L12) differing from the pairwise optimal layers $(L_A^*, L_B^*)$, and the hub never significantly beat direct untruncated rigid on any of the 31 pairs (e.g., \texttt{30B-MoE}$\to$\texttt{Llama-8B} hub $36.4\%$ at L7 vs.\ rigid $33.4\%$ at L5, McNemar $p=0.142$, reversing to $-8.8\pp$ on \texttt{all\_train}), we do not claim multi-family hub denoising.
+Tables~\ref{tab:app_pc09_joint}--\ref{tab:app_pc09_rank} archive all 31 predeclared directed pairs from our $0.5\text{B}\to 32\text{B}$ dense and 128-expert Sparse MoE (\texttt{Qwen3-30B-A3B-Base}) sweep ($6$ recipients, $51$ condition-blocks including $20$ dual-condition \texttt{all\_train} sensitivity runs; derangement audit $0/0/0$ violations in $51/51$ blocks; main rigid-transfer collapse $0.0\%\text{--}0.67\%$ [at most $3/451$ on \texttt{Qwen2.5-7B}$\to$\texttt{Qwen3-30B-A3B} in \texttt{joint} and $3/500 = 0.60\%$ on \texttt{Qwen2.5-3B}$\to$\texttt{Qwen3-30B-A3B} in \texttt{all\_train}], and separate 40-prompt 8-token coherence collapse $\le 2.5\%$ throughout). All $12/12$ primary pairs pass on code-declared \texttt{joint} (Track~9A Holm $p \le 5.94\times 10^{-39}$; Track~9B Holm $p \le 6.24\times 10^{-39}$), and $18/19$ secondary pairs clear every threshold (\texttt{Qwen-0.5B}$\to$\texttt{Qwen-14B} is partial at $47.0\%$ of self-swap). Because $16/31$ frozen 3-way hub runs patched canonical layers (\texttt{SYM\_LAYERS}: Llama~L7, Mistral~L9, Qwen~L12) differing from the pairwise optimal layers $(L_A^*, L_B^*)$, and the hub never significantly beat direct untruncated rigid on any of the 31 pairs (e.g., \texttt{30B-MoE}$\to$\texttt{Llama-8B} hub $36.4\%$ at L7 vs.\ rigid $33.4\%$ at L5, McNemar $p=0.142$, reversing to $-8.8\pp$ on \texttt{all\_train}), we do not claim multi-family hub denoising.
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Complete 31-pair large-scale dense and 128-expert Sparse MoE matrix (\texttt{joint} primary condition).} All $12/12$ primary pairs (*) and $18/19$ secondary pairs clear every pre-registered gate.}
+\caption{\textbf{Complete 31-pair large-scale dense and 128-expert Sparse MoE matrix (\texttt{joint} primary condition).} All $12/12$ primary pairs (*) and $18/19$ secondary pairs clear every predeclared gate.}
 \label{tab:app_pc09_joint}
 \scriptsize
 \setlength{\tabcolsep}{3.3pt}
@@ -124,13 +124,13 @@ Boot MIXED / CAP & --- & --- & 64.1\% / 0.0\% & 34.7\% / 0.0\% & 90.3\% / 0.0\% 
 \addlinespace[3pt]
 \bottomrule
 \end{tabular}
-\tabnote{Consistent capacity inflation ($32\text{B}/14\text{B} > 1.40$ at fixed $d{=}5120$) is not supported across the four ladders (point ratios $0.78\text{--}1.14$; composite pre-registered \texttt{CAPACITY\_SCALING} bootstrap rate $\le 3.8\%$, though the \texttt{joint} Qwen-7B 95\% CI $[0.73, 1.70]$ includes $1.40$), whilst width-versus-ceiling scaling remains unresolved (primary ladder flips to \texttt{MIXED} in $64.1\%$ of bootstraps and $3/6$ leave-one-rung-out tests).}
+\tabnote{Consistent capacity inflation ($32\text{B}/14\text{B} > 1.40$ at fixed $d{=}5120$) is not supported across the four ladders (point ratios $0.78\text{--}1.14$; composite predeclared \texttt{CAPACITY\_SCALING} bootstrap rate $\le 3.8\%$, though the \texttt{joint} Qwen-7B 95\% CI $[0.73, 1.70]$ includes $1.40$), whilst width-versus-ceiling scaling remains unresolved (primary ladder flips to \texttt{MIXED} in $64.1\%$ of bootstraps and $3/6$ leave-one-rung-out tests).}
 \end{table}
 
 \section{Complete Entity-Binding Battery (Slices A--D) and Audit Disclosures}
 \label{app:pc06b_tables}
 
-To test entity-level binding across incompatible architectures, we evaluated four slices on the frozen pair \texttt{Llama-3.1-8B (L7)} $\leftrightarrow$ \texttt{Falcon-Mamba-7B (L20)} using a CounterFact-fitted rigid map ($N=2{,}400$ train rows, zero training on the evaluation bank of $149$ CounterFact-disjoint entities): Slice~A (cross-relation, known relations), Slice~B (held-out relations), Slice~C (surface-disjoint aliases), and Slice~D (matched same-donor-answer double-switches; Section~\ref{sec:mech_entity}). The pre-registered overall battery verdict was \textsc{Boundary} ($5/8$ slice $\times$ direction cells passing strictly zero-shot). Crucially, independent audit identified that Slices~A--C evaluated only $2\text{--}9$ unique donor entities (Slices~A/B truncated by the 120-pair cap in deterministic entity order; Slice~C limited by Llama's native recall of only $8$ alias prompts, leaving Mamba$\to$Llama Slice~C at $n=42 < 80$ pre-registered minimum), and two Mamba$\to$Llama cells (A and C) exceeded the $5\%$ Haar-5 mean gate ($6.5\%$ and $6.7\%$) due to elevated answer priors on low-diversity targets (e.g., $11/42$ items expecting \texttt{English}). Consequently, Slices~A--C are archived here for completeness and are \emph{not} cited as population-level generalisation evidence; the main-text claim rests strictly on Slice~D ($55\text{--}57$ unique entities).
+To test entity-level binding across incompatible architectures, we evaluated four slices on the frozen pair \texttt{Llama-3.1-8B (L7)} $\leftrightarrow$ \texttt{Falcon-Mamba-7B (L20)} using a CounterFact-fitted rigid map ($N=2{,}400$ train rows, zero training on the evaluation bank of $149$ CounterFact-disjoint entities): Slice~A (cross-relation, known relations), Slice~B (held-out relations), Slice~C (surface-disjoint aliases), and Slice~D (matched same-donor-answer double-switches; Section~\ref{sec:mech_entity}). The predeclared overall battery verdict was \textsc{Boundary} ($5/8$ slice $\times$ direction cells passing strictly zero-shot). Crucially, internal audit identified that Slices~A--C evaluated only $2\text{--}9$ unique donor entities (Slices~A/B truncated by the 120-pair cap in deterministic entity order; Slice~C limited by Llama's native recall of only $8$ alias prompts, leaving Mamba$\to$Llama Slice~C at $n=42 < 80$ predeclared minimum), and two Mamba$\to$Llama cells (A and C) exceeded the $5\%$ Haar-5 mean gate ($6.5\%$ and $6.7\%$) due to elevated answer priors on low-diversity targets (e.g., $11/42$ items expecting \texttt{English}). Consequently, Slices~A--C are archived here for completeness and are \emph{not} cited as population-level generalisation evidence; the main-text claim rests strictly on Slice~D ($55\text{--}57$ unique entities).
 
 \begin{table}[htbp]
 \centering
@@ -157,7 +157,7 @@ Mamba $\to$ Llama & D & 120 (57) & 85.0\% & 45.8\% & 51.7\% & 24.2\% & 4.2\% & 2
 \addlinespace[3pt]
 \bottomrule
 \end{tabular}
-\tabnote{Raw zero-shot \texttt{full\_rigid} is primary; secondary transductive \texttt{\_rc} uses un-re-centred controls. \texttt{Emb} denotes the CounterFact-fitted input token-embedding Procrustes control (distinct from zero-indexed block outputs $\text{L}\ell$). $^\dagger$Below pre-registered $n \ge 80$ target; $^\ddagger$Slice~D uses crossed same-answer siblings as its wrong-donor check.}
+\tabnote{Raw zero-shot \texttt{full\_rigid} is primary; secondary transductive \texttt{\_rc} uses un-re-centred controls. \texttt{Emb} denotes the CounterFact-fitted input token-embedding Procrustes control (distinct from zero-indexed block outputs $\text{L}\ell$). $^\dagger$Below predeclared $n \ge 80$ target; $^\ddagger$Slice~D uses crossed same-answer siblings as its wrong-donor check.}
 \end{table}
 
 \begin{table}[htbp]
@@ -177,7 +177,7 @@ Mamba $\to$ Llama & D & 120 (57) & 85.0\% & 45.8\% & 51.7\% & 24.2\% & 4.2\% & 2
 \midrule
 \addlinespace[3pt]
 Unpatched host & 0.0\% & 0.0\% & 100.0\% & 0.0\% & 0.0\% & 100.0\% \\
-Self-swap ceiling & 71.7\% & 98.3\% & 3.3\% & 76.3\% & 98.3\% & 3.4\% \\
+Self-swap reference & 71.7\% & 98.3\% & 3.3\% & 76.3\% & 98.3\% & 3.4\% \\
 Untruncated rigid (0-shot) & 25.0\% & 66.7\% & 13.3\% & 6.8\% & 61.0\% & 22.0\% \\
 Untruncated rigid (re-cent., 2nd) & 31.7\% & 71.7\% & 18.3\% & 15.3\% & 59.3\% & 15.3\% \\
 $k{=}256$ (strictly 0-shot) & 11.7\% & 36.7\% & 30.0\% & 0.0\% & 18.6\% & 25.4\% \\

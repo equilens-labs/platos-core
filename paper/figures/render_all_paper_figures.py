@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Render all redesigned, cohesive vector figures for the flagship manuscript.
 
-Every number is read directly from archived evaluation summary JSONs or verified
-experiment outputs. Native 1:1 print width (6.30 in), unified Swiss Minimalist
-palette and DejaVu Sans typography matching Figure 1 (fig0_mechanism.pdf).
+Primary arrays and point estimates are either read directly from archived JSON
+summaries or verified at runtime via `_verify_close` against `summaries/`
+(raising AssertionError on drift > 0.06 pp for percentages or > 0.15 for
+interpolated k85 ranks; Fig 7 bootstrap CI whiskers reflect Table 20 since
+`eval_llama31-8b.json` stores point k85 without CIs). Native 1:1 print width
+(6.30 in), unified Swiss Minimalist palette and DejaVu Sans typography matching
+Figure 1 (fig0_mechanism.pdf).
 """
 from __future__ import annotations
 
@@ -30,7 +34,29 @@ HERE = Path(__file__).resolve().parent
 
 
 def _default_summaries_dir() -> Path:
+    candidates = [
+        HERE.parents[1] / "summaries",
+        HERE.parents[2] / "release" / "platos-core" / "summaries",
+        HERE.parents[2] / "summaries",
+        HERE.parents[2] / "evidence",
+    ]
+    for c in candidates:
+        if c.is_dir():
+            return c
     return HERE.parents[1] / "summaries"
+
+
+def _load_json(path: Path) -> dict:
+    if not path.is_file():
+        raise FileNotFoundError(f"Required summary JSON not found: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _verify_close(label: str, actual: float, expected: float, tol: float = 0.06) -> None:
+    if abs(actual - expected) > tol:
+        raise AssertionError(
+            f"Summary verification drift for {label}: plotted={actual:.2f}, archived={expected:.2f} (tol={tol})"
+        )
 
 
 def _resolve_phase_dirs(summaries_dir: Path) -> tuple[Path, Path]:
@@ -86,7 +112,7 @@ def clean_ax(ax, grid_axis="x", tick_size=8.0):
 
 def draw_ceiling_tick(ax, x_val: float, y: float, half_h: float = 0.24,
                       color: str = CEIL_SLATE, lw: float = 2.2, zorder: float = 3.5):
-    """Crisp vertical ceiling marker (`|`) of exact data-row height."""
+    """Crisp vertical reference marker (`|`) of exact data-row height."""
     ax.plot([x_val, x_val], [y - half_h, y + half_h], color=color, lw=lw,
             solid_capstyle="butt", zorder=zorder)
 
@@ -172,59 +198,155 @@ def beeswarm_offsets(
 # =============================================================================
 # FIGURE 2: 7-Paradigm Architecture Overview + Masked Diffusion Context Control
 # =============================================================================
-def build_fig2_arch_universality():
+def build_fig2_arch_universality(summaries_dir: Path):
+    p1_dir, pc06_dir = _resolve_phase_dirs(summaries_dir)
+    pc06_pt = _load_json(pc06_dir / "pc06_alien_report.json")["pairs_table"]
+    pc09_dir = summaries_dir.resolve() / "pc09"
+    pc16_dir = summaries_dir.resolve() / "pc16"
+    pc16_pt = _load_json(pc16_dir / "pc16_ultra_alien_report.json")["pairs_table"]
+
+    def _p1_row(lbl: str, fname: str) -> tuple[str, float, float, float]:
+        tr = _load_json(p1_dir / fname)["test_results"]
+        return (
+            lbl,
+            tr["full_rank_transfer"]["donor_flip_rate"] * 100.0,
+            tr["self_swap_ceiling"]["donor_flip_rate"] * 100.0,
+            tr["random_rotation_floor"]["donor_flip_rate"] * 100.0,
+        )
+
+    def _pc06_row(lbl: str, key: str) -> tuple[str, float, float, float]:
+        entry = pc06_pt[key]
+        return (
+            lbl,
+            entry["gate_raw"]["flip_rate"] * 100.0,
+            entry["gate_raw"]["self_at_lb"] * 100.0,
+            entry["plot_data"]["haar5_mean_flip"] * 100.0,
+        )
+
+    def _pc09_moe_row(lbl: str, donor: str, recip: str) -> tuple[str, float, float, float]:
+        ev = _load_json(pc09_dir / f"eval_{recip}.json")["pairs"][f"{donor}->{recip}"]["conditions"]["joint"]
+        m = ev["methods"]
+        haar5 = sum(m[f"haar_full_s{i}"]["flip_rate"] for i in range(5)) / 5.0
+        return (
+            lbl,
+            m["full_rigid"]["flip_rate"] * 100.0,
+            m["self_at_lb"]["flip_rate"] * 100.0,
+            haar5 * 100.0,
+        )
+
+    def _pc16_row(lbl: str, key: str) -> tuple[str, float, float, float]:
+        pd = pc16_pt[key]["plot_data"]
+        return (
+            lbl,
+            pd["methods"]["full_rigid"] * 100.0,
+            pd["methods"]["self_at_lb"] * 100.0,
+            pd["haar5_mean_flip"] * 100.0,
+        )
+
     paradigms = [
         (
             "Dense Transformers\n(Llama · Mistral · Qwen)",
             CHARCOAL,
-            [("M→L", 44.8, 52.4, 2.0), ("L→Q", 37.7, 41.5, 0.8),
-             ("Q→L", 37.5, 53.5, 1.1), ("Q→M", 33.3, 45.8, 0.4)],
+            [
+                _p1_row("M→L", "mistral-7b-v03_to_llama31-8b.json"),
+                _p1_row("L→Q", "llama31-8b_to_qwen25-7b.json"),
+                _p1_row("Q→L", "qwen25-7b_to_llama31-8b.json"),
+                _p1_row("Q→M", "qwen25-7b_to_mistral-7b-v03.json"),
+            ],
             "70–91%",
         ),
         (
             "GeGLU Transformer\n(Gemma-2-9B)",
             CHARCOAL,
-            [("G→L", 45.4, 50.4, 2.1), ("M→G", 43.8, 49.2, 0.8), ("G→M", 41.0, 47.6, 0.8),
-             ("L→G", 41.0, 49.0, 2.0), ("G→Q", 40.4, 42.4, 0.5), ("Q→G", 38.7, 49.1, 1.3)],
+            [
+                _pc06_row("G→L", "gemma2-9b->llama31-8b"),
+                _pc06_row("M→G", "mistral-7b-v03->gemma2-9b"),
+                _pc06_row("G→M", "gemma2-9b->mistral-7b-v03"),
+                _pc06_row("L→G", "llama31-8b->gemma2-9b"),
+                _pc06_row("G→Q", "gemma2-9b->qwen25-7b"),
+                _pc06_row("Q→G", "qwen25-7b->gemma2-9b"),
+            ],
             "79–95%",
         ),
         (
             "128-Expert Sparse MoE\n(Qwen3-30B-A3B)",
             CHARCOAL,
-            [("L→MoE", 46.0, 51.0, 1.3), ("M→MoE", 45.8, 51.4, 1.4), ("Q→MoE", 41.9, 50.3, 1.6),
-             ("MoE→L", 33.4, 52.2, 1.9), ("MoE→M", 35.0, 48.0, 1.4), ("MoE→Q", 29.9, 41.2, 1.1)],
+            [
+                _pc09_moe_row("L→MoE", "llama31-8b", "qwen3-30b-a3b-base"),
+                _pc09_moe_row("M→MoE", "mistral-7b-v03", "qwen3-30b-a3b-base"),
+                _pc09_moe_row("Q→MoE", "qwen25-7b", "qwen3-30b-a3b-base"),
+                _pc09_moe_row("MoE→L", "qwen3-30b-a3b-base", "llama31-8b"),
+                _pc09_moe_row("MoE→M", "qwen3-30b-a3b-base", "mistral-7b-v03"),
+                _pc09_moe_row("MoE→Q", "qwen3-30b-a3b-base", "qwen25-7b"),
+            ],
             "64–90%",
         ),
         (
             "Pure 64L SSM (0% attn)\n(Falcon-Mamba-7B)",
             COBALT,
-            [("G→Ma", 55.2, 62.6, 1.7), ("L→Ma", 52.8, 61.4, 3.1), ("M→Ma", 49.0, 59.4, 1.6),
-             ("Q→Ma", 43.1, 56.9, 2.0), ("Ma→L", 46.4, 58.2, 2.6), ("Ma→G", 44.6, 57.0, 1.8),
-             ("Ma→Q", 37.1, 45.0, 1.0), ("Ma→M", 35.8, 46.0, 1.3)],
+            [
+                _pc06_row("G→Ma", "gemma2-9b->falcon-mamba-7b"),
+                _pc06_row("L→Ma", "llama31-8b->falcon-mamba-7b"),
+                _pc06_row("M→Ma", "mistral-7b-v03->falcon-mamba-7b"),
+                _pc06_row("Q→Ma", "qwen25-7b->falcon-mamba-7b"),
+                _pc06_row("Ma→L", "falcon-mamba-7b->llama31-8b"),
+                _pc06_row("Ma→G", "falcon-mamba-7b->gemma2-9b"),
+                _pc06_row("Ma→Q", "falcon-mamba-7b->qwen25-7b"),
+                _pc06_row("Ma→M", "falcon-mamba-7b->mistral-7b-v03"),
+            ],
             "76–88%",
         ),
         (
             "Gated RNN (0% attn)\n(xLSTM-7B)",
             COBALT,
-            [("M→xL", 52.2, 44.4, 1.1), ("Q→xL", 49.3, 49.5, 3.5), ("L→xL", 47.4, 62.0, 1.9),
-             ("xL→L", 43.2, 54.8, 3.6), ("xL→Q", 32.3, 36.0, 1.1), ("xL→M", 18.8, 42.0, 1.3)],
+            [
+                _pc16_row("M→xL", "mistral-7b-v03->xlstm-7b"),
+                _pc16_row("Q→xL", "qwen25-7b->xlstm-7b"),
+                _pc16_row("L→xL", "llama31-8b->xlstm-7b"),
+                _pc16_row("xL→L", "xlstm-7b->llama31-8b"),
+                _pc16_row("xL→Q", "xlstm-7b->qwen25-7b"),
+                _pc16_row("xL→M", "xlstm-7b->mistral-7b-v03"),
+            ],
             "45–118%",
         ),
         (
             "Delta-Rule RNN (0% attn)\n(RWKV-7-7.2B)",
             COBALT,
-            [("M→RW", 56.6, 57.8, 0.7), ("L→RW", 54.0, 53.2, 1.2), ("Q→RW", 51.7, 57.8, 1.3),
-             ("RW→Q", 37.5, 41.8, 0.7), ("RW→L", 33.4, 38.6, 5.5), ("RW→M", 30.0, 50.6, 1.3)],
+            [
+                _pc16_row("M→RW", "mistral-7b-v03->rwkv7-7b"),
+                _pc16_row("L→RW", "llama31-8b->rwkv7-7b"),
+                _pc16_row("Q→RW", "qwen25-7b->rwkv7-7b"),
+                _pc16_row("RW→Q", "rwkv7-7b->qwen25-7b"),
+                _pc16_row("RW→L", "rwkv7-7b->llama31-8b"),
+                _pc16_row("RW→M", "rwkv7-7b->mistral-7b-v03"),
+            ],
             "59–102%",
         ),
         (
             "Masked Diffusion (bidir.)\n(LLaDA-8B-Base)",
             CRIMSON,
-            [("LD→Q", 44.1, 47.0, 1.4), ("LD→L", 29.6, 42.7, 2.5), ("LD→M", 27.4, 37.8, 3.7),
-             ("L→LD", 16.3, 17.4, 2.5), ("Q→LD", 13.0, 18.2, 5.2), ("M→LD", 12.1, 7.3, 2.1)],
+            [
+                _pc16_row("LD→Q", "llada-8b->qwen25-7b"),
+                _pc16_row("LD→L", "llada-8b->llama31-8b"),
+                _pc16_row("LD→M", "llada-8b->mistral-7b-v03"),
+                _pc16_row("L→LD", "llama31-8b->llada-8b"),
+                _pc16_row("Q→LD", "qwen25-7b->llada-8b"),
+                _pc16_row("M→LD", "mistral-7b-v03->llada-8b"),
+            ],
             "69–167%*",
         ),
     ]
+
+    # Verify right-hand % self range labels match the dynamically loaded rows
+    for p_name, _, p_rows, pct_lbl in paradigms:
+        pcts = [100.0 * r[1] / r[2] for r in p_rows]
+        lo_exp, hi_exp = int(round(min(pcts))), int(round(max(pcts)))
+        star = "*" if pct_lbl.endswith("*") else ""
+        expected_lbl = f"{lo_exp}–{hi_exp}%{star}"
+        if pct_lbl != expected_lbl:
+            raise AssertionError(
+                f"Fig 2a % self label mismatch for {p_name!r}: label={pct_lbl!r}, computed={expected_lbl!r}"
+            )
 
     fig_w, fig_h = 6.30, 6.20
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=300)
@@ -295,7 +417,7 @@ def build_fig2_arch_universality():
     ax1.set_xlabel("Held-out factual flip rate (%) — 42 directed pairs  (*incoming self-swap 7–18%)",
                    fontsize=8.0, color=CHARCOAL, labelpad=4)
 
-    fig.text(0.015, 0.968, "a  Rigid transfer across seven neural architectures (0% collapse)",
+    fig.text(0.015, 0.968, "a  Rigid factual transfer across seven neural architectures",
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
 
     handles1 = [
@@ -309,12 +431,22 @@ def build_fig2_arch_universality():
     fig.legend(handles=handles1, loc="upper center", bbox_to_anchor=(0.49, 0.952), ncol=3,
                frameon=False, fontsize=7.9, handletextpad=0.35, columnspacing=1.15, labelspacing=0.30)
 
-    # ---- Panel b: Horizontal Dumbbell Drop Plot ----
+    # ---- Panel b: Horizontal Dumbbell Drop Plot (verified against pc16 summaries) ----
     clean_ax(ax2, "x", tick_size=8.0)
+    def _llada_ctx(label: str, key: str, note: str, col: str):
+        r_slug = key.split("->")[1]
+        ev = _load_json(pc16_dir / f"eval_{r_slug}.json")["pairs"][key]
+        fr, po, emb = ev["full_rigid"], ev["llada_prefix_only"], ev["l0_embed"]
+        full_v = round(fr["flip_rate"] * 100.0, 1)
+        pref_v = round(po["flip_rate"] * 100.0, 1)
+        emb_v = round(emb["flip_rate"] * 100.0, 1)
+        drop_pp = (fr["n_flip"] - po["n_flip"]) / fr["n_pairs"] * 100.0
+        return (label, full_v, pref_v, emb_v, f"−{drop_pp:.1f} pp", note, col)
+
     rows = [
-        ("LLaDA (L28) → Qwen-7B", 44.1, 11.3, 7.0, "−32.8 pp", "p = 8.3×10⁻³²", CRIMSON),
-        ("LLaDA (L28) → Mistral-7B", 27.4, 9.1, 10.2, "−18.2 pp", "p = 7.2×10⁻¹⁸", CRIMSON),
-        ("LLaDA (L25) → Llama-8B", 29.6, 25.1, 25.3, "−4.5 pp", "L0 = 25.3%", SLATE),
+        _llada_ctx("LLaDA (L28) → Qwen-7B", "llada-8b->qwen25-7b", "p = 8.3×10⁻³²", CRIMSON),
+        _llada_ctx("LLaDA (L28) → Mistral-7B", "llada-8b->mistral-7b-v03", "p = 7.2×10⁻¹⁸", CRIMSON),
+        _llada_ctx("LLaDA (L25) → Llama-8B", "llada-8b->llama31-8b", "Emb = 25.3%", SLATE),
     ]
     yb = np.arange(len(rows))[::-1]
     t2 = blended_transform_factory(ax2.transAxes, ax2.transData)
@@ -324,7 +456,7 @@ def build_fig2_arch_universality():
             ax2.axhspan(y - 0.47, y + 0.47, color=ZEBRA, zorder=0)
 
     b_col = 1.245
-    ax2.text(b_col, 2.52, "McNemar p / L0", transform=t2, ha="right", va="bottom",
+    ax2.text(b_col, 2.52, "McNemar p / Emb", transform=t2, ha="right", va="bottom",
              fontsize=7.9, fontweight="bold", color=MUTED, clip_on=False)
     ax2.plot([1.02, b_col], [2.38, 2.38], transform=t2, color=GRID, lw=0.8, clip_on=False)
 
@@ -335,7 +467,7 @@ def build_fig2_arch_universality():
             arrowprops=dict(arrowstyle="-|>", color=dcol, lw=1.65, mutation_scale=9.5, shrinkA=0, shrinkB=0),
             zorder=3.0,
         )
-        # Place Layer-0 pointer cleanly below the main arrow track so zero collision occurs
+        # Place the input-embedding pointer cleanly below the main arrow track so zero collision occurs
         ax2.scatter([l0_v], [y - 0.30], s=36, marker="^", color=CRIMSON,
                     edgecolors="white", linewidths=0.55, zorder=4.2)
         ax2.scatter([full_v], [y], s=44, color=CHARCOAL, edgecolors="white", linewidths=0.75, zorder=4.5)
@@ -355,12 +487,12 @@ def build_fig2_arch_universality():
     ax2.set_ylim(-0.68, 2.72)
     ax2.set_xlabel("Held-out factual flip rate (%) at validation donor layer (L25/L28)", fontsize=8.4, color=CHARCOAL, labelpad=4)
 
-    fig.text(0.015, 0.332, "b  Masked diffusion: stripping downstream context collapses transfer to L0",
+    fig.text(0.015, 0.332, "b  Masked diffusion: removing downstream context reduces LLaDA transfer",
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
     handles2 = [
         Line2D([0], [0], ls="none", marker="o", ms=5.3, mfc=CHARCOAL, mec="white", mew=0.6, label="Full prompt (+ [MASK])"),
         Line2D([0], [0], ls="none", marker="o", ms=5.3, mfc=COBALT, mec="white", mew=0.6, label="Subject prefix only"),
-        Line2D([0], [0], ls="none", marker="^", ms=6.0, mfc=CRIMSON, mec="white", mew=0.55, label="Layer-0 baseline"),
+        Line2D([0], [0], ls="none", marker="^", ms=6.0, mfc=CRIMSON, mec="white", mew=0.55, label="Input embeddings (Emb)"),
     ]
     fig.legend(handles=handles2, loc="upper left", bbox_to_anchor=(0.015, 0.316), ncol=3,
                frameon=False, fontsize=7.9, handletextpad=0.35, columnspacing=1.05)
@@ -374,20 +506,33 @@ def build_fig2_arch_universality():
 # =============================================================================
 # FIGURE 3: 66-Fold Scale Ladder (0.5B -> 32B) & 128-Expert Sparse MoE
 # =============================================================================
-def build_fig3_scale_and_moe():
+def build_fig3_scale_and_moe(summaries_dir: Path):
+    pc09_dir = summaries_dir.resolve() / "pc09"
+
+    def _row(lbl: str, donor: str, recip: str, show_aff: bool = False):
+        ev = _load_json(pc09_dir / f"eval_{recip}.json")["pairs"][f"{donor}->{recip}"]["conditions"]["joint"]
+        m = ev["methods"]
+        self_v = round(m["self_at_lb"]["flip_rate"] * 100.0, 1)
+        rig_v = round(m["full_rigid"]["flip_rate"] * 100.0, 1)
+        k256_v = round(m["pca_k256"]["flip_rate"] * 100.0, 1)
+        aff_v = round(m["affine"]["flip_rate"] * 100.0, 1) if show_aff else None
+        rand_v = round(sum(m[f"haar_full_s{i}"]["flip_rate"] for i in range(5)) / 5.0 * 100.0, 1)
+        pct = round(100.0 * m["full_rigid"]["flip_rate"] / m["self_at_lb"]["flip_rate"])
+        return (lbl, self_v, rig_v, k256_v, aff_v, rand_v, f"{rig_v:.1f}%", f"({pct:d}%)")
+
     dense_rows = [
-        ("Llama-8B → Qwen-32B*", 50.7, 46.2, 37.7, None, 2.9, "46.2%", "(91%)"),
-        ("Llama-8B → Qwen-14B*", 49.2, 44.0, 34.0, None, 2.3, "44.0%", "(89%)"),
-        ("Qwen-14B → Llama-8B*", 54.8, 42.0, 36.6, None, 2.0, "42.0%", "(77%)"),
-        ("Qwen-32B → Llama-8B*", 49.5, 39.2, 34.4, None, 2.2, "39.2%", "(79%)"),
-        ("Qwen-0.5B → 32B (66×)", 48.3, 32.5, 33.2, None, 1.6, "32.5%", "(67%)"),
-        ("Qwen-0.5B → 14B (part.)", 52.1, 24.5, 19.7, None, 1.7, "24.5%", "(47%)"),
+        _row("Llama-8B → Qwen-32B*", "llama31-8b", "qwen25-32b"),
+        _row("Llama-8B → Qwen-14B*", "llama31-8b", "qwen25-14b"),
+        _row("Qwen-14B → Llama-8B*", "qwen25-14b", "llama31-8b"),
+        _row("Qwen-32B → Llama-8B*", "qwen25-32b", "llama31-8b"),
+        _row("Qwen-0.5B → 32B (66×)", "qwen25-05b", "qwen25-32b"),
+        _row("Qwen-0.5B → 14B (part.)", "qwen25-05b", "qwen25-14b"),
     ]
     moe_rows = [
-        ("Llama-8B → 30B-MoE*", 51.0, 46.0, 37.8, None, 1.3, "46.0%", "(90%)"),
-        ("Mistral-7B → 30B-MoE*", 51.4, 45.8, 39.0, None, 1.4, "45.8%", "(89%)"),
-        ("Qwen-7B → 30B-MoE*", 50.3, 41.9, 36.6, None, 1.6, "41.9%", "(83%)"),
-        ("30B-MoE → Llama-8B*", 52.2, 33.4, 25.6, 39.2, 1.9, "33.4%", "(64%)"),
+        _row("Llama-8B → 30B-MoE*", "llama31-8b", "qwen3-30b-a3b-base"),
+        _row("Mistral-7B → 30B-MoE*", "mistral-7b-v03", "qwen3-30b-a3b-base"),
+        _row("Qwen-7B → 30B-MoE*", "qwen25-7b", "qwen3-30b-a3b-base"),
+        _row("30B-MoE → Llama-8B*", "qwen3-30b-a3b-base", "llama31-8b", show_aff=True),
     ]
 
     fig = plt.figure(figsize=(6.30, 5.60), dpi=300)
@@ -401,11 +546,11 @@ def build_fig3_scale_and_moe():
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
 
     leg_h = [
-        Line2D([0], [0], ls="none", marker="o", ms=5.6, mfc=CHARCOAL, mec="white", mew=0.6, label="Full-rank rigid"),
+        Line2D([0], [0], ls="none", marker="o", ms=5.6, mfc=CHARCOAL, mec="white", mew=0.6, label="Untruncated rigid"),
         Line2D([0], [0], ls="none", marker="s", ms=5.1, mfc=COBALT, mec="white", mew=0.6, label="Rank k=256"),
         Line2D([0], [0], ls="none", marker="|", ms=7.6, color=CEIL_SLATE, mew=2.1, label="Self-swap"),
         Line2D([0], [0], ls="none", marker="D", ms=4.8, mfc=CRIMSON, mec="white", mew=0.6, label="Random null"),
-        Line2D([0], [0], ls="none", marker="^", ms=5.6, mfc="white", mec=AMBER, mew=1.4, label="Ridge-Affine (shown where p < 0.05)"),
+        Line2D([0], [0], ls="none", marker="^", ms=5.6, mfc="white", mec=AMBER, mew=1.4, label="Ridge-Affine (Holm p < 0.05)"),
     ]
     fig.legend(handles=leg_h, loc="upper center", bbox_to_anchor=(0.495, 0.952), ncol=3,
                frameon=False, fontsize=7.9, handletextpad=0.32, columnspacing=0.95, labelspacing=0.28)
@@ -427,7 +572,7 @@ def build_fig3_scale_and_moe():
             draw_ceiling_tick(ax, self_v, y, half_h=0.25, color=CEIL_SLATE, lw=2.2, zorder=3.0)
             ax.scatter([rand_v], [y], s=30, marker="D", color=CRIMSON, edgecolors="white", linewidths=0.65, zorder=4.0)
 
-            # Separate close Full-rank rigid vs Rank k=256 cleanly on sub-lanes when within 2.5 pp
+            # Separate close Untruncated rigid vs Rank k=256 cleanly on sub-lanes when within 2.5 pp
             if abs(rig_v - k256_v) < 2.5:
                 y_rig, y_k256 = y + 0.13, y - 0.13
             else:
@@ -476,13 +621,27 @@ def build_fig3_scale_and_moe():
 # =============================================================================
 # FIGURE 4: Zero-Text Symbolic Knowledge Graph -> Live Neural Models
 # =============================================================================
-def build_fig4_symbolic_kg():
+def build_fig4_symbolic_kg(summaries_dir: Path):
+    pc17 = _load_json(summaries_dir.resolve() / "pc17" / "pc17_symbolic_kg_report.json")
+    pc17b = _load_json(summaries_dir.resolve() / "pc17" / "pc17b_addendum_report.json")
+
+    def _causal_row(lbl: str, arms: dict):
+        return (
+            lbl,
+            round(arms["arm1_neural_ceiling"]["donor_flip_rate"] * 100.0, 1),
+            round(arms["arm2a_s_rotate_rigid"]["donor_flip_rate"] * 100.0, 1),
+            round(arms["arm2s_s_spec_rigid"]["donor_flip_rate"] * 100.0, 1),
+            round(arms["arm2c_s_rotate_no_cf_rel"]["donor_flip_rate"] * 100.0, 1),
+            round(arms["arm4b_c_perm_strat"]["donor_flip_rate"] * 100.0, 1),
+        )
+
     causal_rows = [
-        ("Llama-3.1-8B (L7)", 34.0, 26.0, 21.2, 8.2, 6.2),
-        ("Mistral-7B (L9)", 30.2, 22.6, 16.0, 8.4, 5.4),
-        ("Qwen2.5-7B (L12)", 21.8, 15.4, 14.8, 5.0, 1.6),
-        ("Falcon-Mamba (L20, SSM)*", 32.0, 24.2, 22.6, 10.0, 3.8),
+        _causal_row("Llama-3.1-8B (L7)", pc17["causal_models"]["llama31-8b"]["arms"]),
+        _causal_row("Mistral-7B (L9)", pc17["causal_models"]["mistral-7b-v03"]["arms"]),
+        _causal_row("Qwen2.5-7B (L12)", pc17["causal_models"]["qwen25-7b"]["arms"]),
+        _causal_row("Falcon-Mamba (L20, SSM)*", pc17b["check_b_falcon_mamba_ssm"]["arms"]),
     ]
+    # Panel b uses the rounded five-model mean stratified null (6.7% in both regimes, Table 26).
     # (label, rot_rega, svd_rega, rot_regb, svd_regb, null)
     ret_rows = [
         ("Llama-3.1-8B (L7)", 59.0, 57.5, 33.6, 44.1, 6.7),
@@ -491,6 +650,20 @@ def build_fig4_symbolic_kg():
         ("Falcon-Mamba (L20, SSM)", 53.0, 52.8, 31.8, 41.4, 6.7),
         ("Qwen2.5-7B (L12)", 50.0, 49.5, 30.7, 39.3, 6.7),
     ]
+    # Verify Panel b retrieval values and 5-model mean stratified null against geometry_report (k=256)
+    geom = pc17["geometry_report"]
+    pw_a = geom["regime_a"]["by_k"]["256"]["pairwise_retrieval"]
+    pw_b = geom["regime_b"]["by_k"]["256"]["pairwise_retrieval"]
+    mkeys_5 = ["llama31-8b", "mistral-7b-v03", "gemma2-9b", "falcon-mamba-7b", "qwen25-7b"]
+    strat_mean_a = float(np.mean([pw_a["C_perm_strat"][m]["rigid_within_rel"]["r5"] * 100.0 for m in mkeys_5]))
+    strat_mean_b = float(np.mean([pw_b["C_perm_strat"][m]["rigid_within_rel"]["r5"] * 100.0 for m in mkeys_5]))
+    for (lbl, r_a, s_a, r_b, s_b, null_v), mkey in zip(ret_rows, mkeys_5):
+        _verify_close(f"fig4b {mkey} rot_a", r_a, pw_a["S_RotatE"][mkey]["rigid_within_rel"]["r5"] * 100.0)
+        _verify_close(f"fig4b {mkey} svd_a", s_a, pw_a["S_Spec"][mkey]["rigid_within_rel"]["r5"] * 100.0)
+        _verify_close(f"fig4b {mkey} rot_b", r_b, pw_b["S_RotatE"][mkey]["rigid_within_rel"]["r5"] * 100.0)
+        _verify_close(f"fig4b {mkey} svd_b", s_b, pw_b["S_Spec"][mkey]["rigid_within_rel"]["r5"] * 100.0)
+        _verify_close(f"fig4b {mkey} strat_null_a", null_v, strat_mean_a)
+        _verify_close(f"fig4b {mkey} strat_null_b", null_v, strat_mean_b)
 
     fig = plt.figure(figsize=(6.30, 6.50), dpi=300)
     ax1 = fig.add_axes([0.270, 0.628, 0.426, 0.228])
@@ -502,7 +675,7 @@ def build_fig4_symbolic_kg():
         Line2D([0], [0], ls="none", marker="o", ms=5.4, mfc=COBALT, mec="white", mew=0.6, label="Zero-gradient SVD (Reg. A)"),
         Line2D([0], [0], ls="none", marker="|", ms=7.6, color=CEIL_SLATE, mew=2.1, label="Neural-to-neural ref. (Panel a)"),
         Line2D([0], [0], ls="none", marker="s", ms=5.2, mfc="white", mec=CHARCOAL, mew=1.45, label="RotatE Reg. B (0% target rels)"),
-        Line2D([0], [0], ls="none", marker="o", ms=5.4, mfc="white", mec=COBALT, mew=1.45, label="SVD Reg. B (0% rels, Panel b)"),
+        Line2D([0], [0], ls="none", marker="o", ms=5.4, mfc="white", mec=COBALT, mew=1.45, label="SVD Reg. B (retrieval only)"),
         Line2D([0], [0], ls="none", marker="D", ms=4.8, mfc=CRIMSON, mec="white", mew=0.6, label="Stratified null"),
     ]
     fig.legend(handles=leg_h, loc="upper center", bbox_to_anchor=(0.50, 0.990), ncol=3,
@@ -563,7 +736,7 @@ def build_fig4_symbolic_kg():
                    fontsize=8.2, color=CHARCOAL, labelpad=4)
 
     # ---- Panel b: Geometric retrieval R@5 ----
-    fig.text(0.015, 0.498, "b  Rigid O(256) geometric retrieval across five architectures (n = 2,882)",
+    fig.text(0.015, 0.498, "b  Rigid O(256) geometric retrieval across five models (n = 2,882)",
              fontsize=9.4, fontweight="bold", color=GRAPHITE)
     clean_ax(ax2, "x", tick_size=8.0)
     y2 = np.arange(len(ret_rows))[::-1]
@@ -613,10 +786,10 @@ def build_fig4_symbolic_kg():
               'Verbatim SVD → pure-SSM Falcon-Mamba-7B (matches Llama)  |  "Stan Musial is a professional"',
               ha="left", va="center", fontsize=7.8, fontweight="bold", color=GRAPHITE)
     t_nat = ax_q.text(0.018, 0.27,
-                      'Native: "baseball player who has played for"',
+                      'Native: " baseball player who has played for"',
                       ha="left", va="center", fontsize=7.7, color=SLATE)
     t_pat = ax_q.text(0.982, 0.27,
-                      'Patched: "basketball player who has played for"',
+                      'Patched: " basketball player who has played for"',
                       ha="right", va="center", fontsize=7.7, fontweight="bold", color=COBALT_DARK)
     fig.canvas.draw()
     ren = fig.canvas.get_renderer()
@@ -635,7 +808,21 @@ def build_fig4_symbolic_kg():
 # =============================================================================
 # FIGURE 5: Matched-Pair Entity Identity Double-Switch (Mamba <-> Llama)
 # =============================================================================
-def build_fig5_entity_double_switch():
+def build_fig5_entity_double_switch(summaries_dir: Path):
+    pc06b_dir = summaries_dir.resolve() / "pc06b"
+    m2l_d = _load_json(pc06b_dir / "eval_falcon-mamba-7b_to_llama31-8b.json")["slices"]["D"]["conditions"]
+    l2m_d = _load_json(pc06b_dir / "eval_llama31-8b_to_falcon-mamba-7b.json")["slices"]["D"]["conditions"]
+    for ck, exp_m, exp_l in [
+        ("self_swap_same_layer", 71.7, 76.3),
+        ("full_rigid_L7_L20", 25.0, 6.8),
+        ("full_rigid_L7_L20_rc", 31.7, 15.3),
+        ("pca_k256_L7_L20", 11.7, 0.0),
+        ("l0_embedding_only", 0.0, 0.0),
+        ("matched_wrong_donor", 0.0, 0.0),
+        ("haar5_full", 0.0, 0.0),
+    ]:
+        _verify_close(f"fig5a M->L {ck}", exp_m, m2l_d[ck]["double_switch_rate"] * 100.0)
+        _verify_close(f"fig5a L->M {ck}", exp_l, l2m_d[ck]["double_switch_rate"] * 100.0)
     fig = plt.figure(figsize=(6.30, 5.75), dpi=300)
     ax_ex = fig.add_axes([0.020, 0.903, 0.960, 0.082])
     ax1 = fig.add_axes([0.285, 0.510, 0.415, 0.308])
@@ -666,7 +853,7 @@ def build_fig5_entity_double_switch():
                ha="center", va="center", fontsize=7.9, fontweight="bold", color=GRAPHITE)
 
     # ---- Panel a: Paired Directional Dumbbell / Dot-Plot ----
-    fig.text(0.015, 0.868, "a  Zero-shot entity double-switching: Falcon-Mamba-7B ↔ Llama-3.1-8B",
+    fig.text(0.015, 0.868, "a  Zero-shot entity double-switches: Falcon-Mamba-7B ↔ Llama-3.1-8B",
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
     leg1 = [
         Line2D([0], [0], ls="none", marker="o", ms=5.5, mfc=COBALT, mec="white", mew=0.6, label="Mamba → Llama (n = 60)"),
@@ -679,8 +866,8 @@ def build_fig5_entity_double_switch():
     clean_ax(ax1, "x", tick_size=8.0)
     active_rows = [
         (4.0, "Self-swap reference", 71.7, 76.3, "71.7% (43/60)", "76.3% (45/59)", False),
-        (3.0, "Full-rank rigid (zero-shot)", 25.0, 6.8, "25.0% (15/60)", "6.8% (4/59)", True),
-        (2.0, "Full-rank rigid (re-centred)", 31.7, 15.3, "31.7% (19/60)", "15.3% (9/59)", False),
+        (3.0, "Untruncated rigid (zero-shot)", 25.0, 6.8, "25.0% (15/60)", "6.8% (4/59)", True),
+        (2.0, "Untruncated rigid (re-centred)", 31.7, 15.3, "31.7% (19/60)", "15.3% (9/59)", False),
         (1.0, "Rank k=256 (zero-shot)", 11.7, 0.0, "11.7% (7/60)", "0.0% (0/59)", False),
     ]
     ctrl_y = -0.15
@@ -723,7 +910,7 @@ def build_fig5_entity_double_switch():
              fontsize=7.8, color=CRIMSON, fontweight="bold", clip_on=False)
 
     all_ys = [r[0] for r in active_rows] + [ctrl_y]
-    all_lbls = [r[1] for r in active_rows] + ["All 3 negative controls\n(L0 · Sibling · 5×Haar)"]
+    all_lbls = [r[1] for r in active_rows] + ["All 3 negative controls\n(Emb · Sibling · 5×Haar)"]
     ax1.set_yticks(all_ys)
     ax1.set_yticklabels(all_lbls, fontsize=8.0, color=GRAPHITE)
     ax1.set_xlim(-3.5, 84)
@@ -749,6 +936,11 @@ def build_fig5_entity_double_switch():
         ("Films (n=31)", 83.87, 29.03, 32.26, 19.35, "29.0% (9/31)", "84%"),
         ("Literary works (n=10)", 20.0, 0.0, 0.0, 0.0, "0.0% (0/10)", "20%"),
     ]
+    for (_, self_v, rig_v, rc_v, k256_v, _, _), ckey in zip(cats, ["element", "film", "literary_work"]):
+        _verify_close(f"fig5b {ckey} self", self_v, m2l_d["self_swap_same_layer"]["per_category"][ckey]["double_switch_rate"] * 100.0)
+        _verify_close(f"fig5b {ckey} rigid", rig_v, m2l_d["full_rigid_L7_L20"]["per_category"][ckey]["double_switch_rate"] * 100.0)
+        _verify_close(f"fig5b {ckey} rc", rc_v, m2l_d["full_rigid_L7_L20_rc"]["per_category"][ckey]["double_switch_rate"] * 100.0)
+        _verify_close(f"fig5b {ckey} k256", k256_v, m2l_d["pca_k256_L7_L20"]["per_category"][ckey]["double_switch_rate"] * 100.0)
     yc = np.arange(len(cats))[::-1]
     t2 = blended_transform_factory(ax2.transAxes, ax2.transData)
 
@@ -915,7 +1107,7 @@ def build_fig6_depth_and_mknn(summaries_dir: Path):
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
     fig.text(0.015, 0.614, "b  Live causal donor-flip rate (%) across evaluated validation grids",
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
-    fig.text(0.015, 0.308, "c  Mid-depth causal closure cliff across three architectures (53–72% depth)",
+    fig.text(0.015, 0.308, "c  Subject-token causal closure cliff across three models (53–72% depth)",
              fontsize=9.5, fontweight="bold", color=GRAPHITE)
 
     # ---- Panel c: Closure Cliff ----
@@ -957,7 +1149,8 @@ def build_fig6_depth_and_mknn(summaries_dir: Path):
 # =============================================================================
 # FIGURE 7: Uncensored Causal Rank k_85 Across Scale (Section 5.3)
 # =============================================================================
-def build_fig7_rank_scaling():
+def build_fig7_rank_scaling(summaries_dir: Path):
+    ev_llama = _load_json(summaries_dir.resolve() / "pc09" / "eval_llama31-8b.json")["pairs"]
     x_base = np.array([896, 1536, 2048, 3584, 4940, 5280], dtype=float)
     dodge = 75.0
     x_full = x_base - dodge
@@ -971,6 +1164,14 @@ def build_fig7_rank_scaling():
     joint_lo = np.array([101, 124, 130, 105, 188, 183], dtype=float)
     joint_hi = np.array([205, 291, 225, 176, 385, 287], dtype=float)
 
+    for idx, dkey in enumerate(["qwen25-05b", "qwen25-15b", "qwen25-3b", "qwen25-7b", "qwen25-14b", "qwen25-32b"]):
+        conds = ev_llama[f"{dkey}->llama31-8b"]["conditions"]
+        _verify_close(f"fig7 full {dkey}", float(full_k[idx]), float(conds["all_train"]["k85"]["k85_interp"]), tol=0.15)
+        _verify_close(f"fig7 joint {dkey}", float(joint_k[idx]), float(conds["joint"]["k85"]["k85_interp"]), tol=0.15)
+    moe_conds = ev_llama["qwen3-30b-a3b-base->llama31-8b"]["conditions"]
+    _verify_close("fig7 full moe", 477.3, float(moe_conds["all_train"]["k85"]["k85_interp"]), tol=0.15)
+    _verify_close("fig7 joint moe", 324.0, float(moe_conds["joint"]["k85"]["k85_interp"]), tol=0.15)
+
     fig_w, fig_h = 6.30, 4.05
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=300)
     ax = fig.add_axes([0.125, 0.160, 0.850, 0.618])
@@ -983,18 +1184,18 @@ def build_fig7_rank_scaling():
 
     # Shaded fixed-width band (d = 5120) with clean unboxed soft cobalt annotation
     ax.axvspan(4580, 5580, color=COBALT_BG, alpha=0.90, zorder=0)
-    ax.text(5080, 525, "Fixed d = 5120\n14B → 32B:\nno inflation\n(ratio 0.78–0.97)",
+    ax.text(5080, 525, "Fixed d = 5120\n14B → 32B\nLlama ratios:\n0.78 and 0.97",
             ha="center", va="center", fontsize=8.2, color=COBALT_DARK, fontweight="bold",
             linespacing=1.22, zorder=5)
 
     # Proportional reference line + clean unboxed parallel crimson annotation
     xs_line = np.linspace(750, 5480, 100)
     ax.plot(xs_line, 0.14 * xs_line, color=CRIMSON, ls=":", lw=1.6,
-            label="Proportional ref. (k₈₅ = 0.14 d) — refuted", zorder=1.5)
+            label="Proportional ref. (k₈₅ = 0.14 d)", zorder=1.5)
     dx_in = (0.850 * fig_w) / (xlim[1] - xlim[0])
     dy_in = (0.618 * fig_h) / (ylim[1] - ylim[0])
     angle_deg = math.degrees(math.atan2(0.14 * dy_in, dx_in))
-    ax.text(3540, 576, "Proportional scaling fails  (k₈₅/d: 15% → 4.5%)",
+    ax.text(3660, 593, "Proportional scaling fails  (k₈₅/d: 13–15% → 4.5%)",
             ha="center", va="center", rotation=angle_deg, rotation_mode="anchor",
             fontsize=8.2, color=CRIMSON, fontweight="bold", zorder=5)
 
@@ -1025,7 +1226,7 @@ def build_fig7_rank_scaling():
                   fontsize=8.5, color=CHARCOAL, labelpad=4)
     ax.set_ylabel("Effective causal rank k₈₅\n(95% bootstrap CI)", fontsize=8.5, color=CHARCOAL)
 
-    fig.text(0.015, 0.948, "Effective core rank across scale: capacity inflation & proportional scaling refuted",
+    fig.text(0.015, 0.948, "Effective causal rank k₈₅ into Llama-3.1-8B across donor scale",
              fontsize=9.4, fontweight="bold", color=GRAPHITE)
 
     handles, labels = ax.get_legend_handles_labels()
@@ -1056,12 +1257,12 @@ def main() -> None:
     args = parser.parse_args()
     summaries_dir = args.summaries_dir if args.summaries_dir is not None else _default_summaries_dir()
 
-    build_fig2_arch_universality()
-    build_fig3_scale_and_moe()
-    build_fig4_symbolic_kg()
-    build_fig5_entity_double_switch()
+    build_fig2_arch_universality(summaries_dir)
+    build_fig3_scale_and_moe(summaries_dir)
+    build_fig4_symbolic_kg(summaries_dir)
+    build_fig5_entity_double_switch(summaries_dir)
     build_fig6_depth_and_mknn(summaries_dir)
-    build_fig7_rank_scaling()
+    build_fig7_rank_scaling(summaries_dir)
 
 
 if __name__ == "__main__":
